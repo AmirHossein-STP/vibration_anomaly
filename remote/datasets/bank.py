@@ -78,7 +78,26 @@ def rev_times_from_pulses(p: np.ndarray, fs: float, min_gap_s: float = 0.004) ->
             keep.append(i)
     i = np.asarray(keep)
     frac = -y[i] / (y[i + 1] - y[i])
-    return (i + frac) / fs
+    t = (i + frac) / fs
+    return drop_spurious_pulses(t)
+
+
+def drop_spurious_pulses(t: np.ndarray, ratio: float = 0.5, half: int = 5) -> np.ndarray:
+    """Remove pulses that make a revolution shorter than `ratio` x the median
+    of the neighbouring revolutions (a glitch, not a speed change: shaft
+    speed cannot double within one revolution)."""
+    t = np.asarray(t, dtype=np.float64)
+    while len(t) > 3:
+        d = np.diff(t)
+        med = np.array([np.median(d[max(0, k - half): k + half + 1]) for k in range(len(d))])
+        bad = np.flatnonzero(d < ratio * med)
+        if bad.size == 0:
+            break
+        k = bad[0]
+        # drop whichever end of the short gap leaves the more regular spacing
+        drop = k + 1 if k + 2 >= len(t) or k == 0 or (t[k + 2] - t[k]) <= 1.5 * med[k] else k
+        t = np.delete(t, drop)
+    return t
 
 
 class Bank:

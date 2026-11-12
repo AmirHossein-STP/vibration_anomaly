@@ -1,0 +1,73 @@
+diff --git a/remote/datasets/bank.py b/remote/datasets/bank.py
+index 813d0fd..678d3c8 100644
+--- a/remote/datasets/bank.py
++++ b/remote/datasets/bank.py
+@@ -78,7 +78,26 @@ def rev_times_from_pulses(p: np.ndarray, fs: float, min_gap_s: float = 0.004) ->
+             keep.append(i)
+     i = np.asarray(keep)
+     frac = -y[i] / (y[i + 1] - y[i])
+-    return (i + frac) / fs
++    t = (i + frac) / fs
++    return drop_spurious_pulses(t)
++
++
++def drop_spurious_pulses(t: np.ndarray, ratio: float = 0.5, half: int = 5) -> np.ndarray:
++    """Remove pulses that make a revolution shorter than `ratio` x the median
++    of the neighbouring revolutions (a glitch, not a speed change: shaft
++    speed cannot double within one revolution)."""
++    t = np.asarray(t, dtype=np.float64)
++    while len(t) > 3:
++        d = np.diff(t)
++        med = np.array([np.median(d[max(0, k - half): k + half + 1]) for k in range(len(d))])
++        bad = np.flatnonzero(d < ratio * med)
++        if bad.size == 0:
++            break
++        k = bad[0]
++        # drop whichever end of the short gap leaves the more regular spacing
++        drop = k + 1 if k + 2 >= len(t) or k == 0 or (t[k + 2] - t[k]) <= 1.5 * med[k] else k
++        t = np.delete(t, drop)
++    return t
+ 
+ 
+ class Bank:
+diff --git a/remote/datasets/condense_sqv.py b/remote/datasets/condense_sqv.py
+index 509b2fa..09376eb 100644
+--- a/remote/datasets/condense_sqv.py
++++ b/remote/datasets/condense_sqv.py
+@@ -6,7 +6,8 @@ README Table 1). Each record REC<id> has two Crystal Instruments text exports:
+ _ch2 = vibration (g), _ch3 = the once-per-revolution speed pulse
+ (SpeedExtraction/SpeedExtraction.py reads ch3 as the pulse). 25.6 kHz, each run
+ accelerates from standstill, holds and decelerates (README §3). The
+-revolution times come from the pulse. One bearing per state: unit = rig.
++revolution times come from the pulse (spurious extra pulses removed); records
++shorter than 5 s are dropped. One bearing per state: unit = rig.
+ """
+ from __future__ import annotations
+ 
+@@ -20,6 +21,7 @@ from bank import Bank, common_args, jobs_arg, rev_times_from_pulses, write_recor
+ 
+ FOLDER = re.compile(r"^(?P<s>NC|IF|OF)(?:_(?P<sev>\d))?$")
+ LABEL = {"NC": 0, "IF": 1, "OF": 2}
++MIN_S = 5.0   # IF_1/REC3603 is a 1.5 s fragment whose pulse channel holds no pulse train
+ 
+ 
+ def read_export(p: Path) -> tuple[np.ndarray, float]:
+@@ -42,6 +44,9 @@ def job(item: tuple[Path, Path], out: Path) -> list[dict]:
+     p, fs2 = read_export(pulse)
+     if fs != fs2 or len(p) != len(x):
+         raise SystemExit(f"{vib}: channel mismatch ({fs}/{fs2}, {len(x)}/{len(p)})")
++    if len(x) < MIN_S * fs:
++        print(f"  drop {vib.parent.name}/{vib.name}: {len(x) / fs:.2f} s fragment", flush=True)
++        return []
+     revs = rev_times_from_pulses(p, fs)
+     s = m["s"]
+     rec = f"{vib.parent.name}_{vib.name.split('_')[0]}"
+untracked: notes/34_p4_bank_and_folds.md
+untracked: reports/R04_cross_domain_bearing_fault_diagnosis_literature_review.pdf
+untracked: reports/R04_cross_domain_bearing_fault_diagnosis_literature_review.tex
+untracked: scripts/analysis/p4_baselines.py
+untracked: scripts/analysis/p4_cache.py
+untracked: test_tbl.aux
+untracked: test_tbl.log
+untracked: test_tbl.tex
+untracked: tests/test_bank.py

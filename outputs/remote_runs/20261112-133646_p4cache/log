@@ -1,0 +1,29 @@
+[jnu] 12/12 records usable
+[jnu] 348 windows in 1 s -> outputs/p4/cache/jnu_geofree_f8863ed3329c.csv.gz
+[dlr] 28/28 records usable
+[dlr] 1652 windows in 1 s -> outputs/p4/cache/dlr_geofree_a086b9cb1466.csv.gz
+[pla] 21/64 records usable
+[pla] 1239 windows in 1 s -> outputs/p4/cache/pla_geofree_7ea3854e0bbc.csv.gz
+[dirg] 119/119 records usable
+[dirg] 2261 windows in 2 s -> outputs/p4/cache/dirg_geofree_6cfedc6e0c46.csv.gz
+[sqv] 51/51 records usable
+[sqv] 2751 windows in 4 s -> outputs/p4/cache/sqv_geofree_f32a2dd54653.csv.gz
+[upm_a] 45/45 records usable
+[upm_a] 2655 windows in 2 s -> outputs/p4/cache/upm_a_geofree_0d2fa7be77bf.csv.gz
+[upm_b] 45/45 records usable
+[upm_b] 4005 windows in 3 s -> outputs/p4/cache/upm_b_geofree_9819bd5bc75e.csv.gz
+[upm_c] 15/15 records usable
+[upm_c] 1725 windows in 2 s -> outputs/p4/cache/upm_c_geofree_d94b74496331.csv.gz
+[uos_a] 24/192 records usable
+[uos_a] 3816 windows in 4 s -> outputs/p4/cache/uos_a_geofree_327018188257.csv.gz
+[uos_b] 24/192 records usable
+[uos_b] 3816 windows in 4 s -> outputs/p4/cache/uos_b_geofree_d3e0d08dcdfa.csv.gz
+[uos_c] 24/192 records usable
+[uos_c] 3816 windows in 4 s -> outputs/p4/cache/uos_c_geofree_634185ff691e.csv.gz
+[mafaulda] 344/1120 records usable
+[mafaulda] 3096 windows in 3 s -> outputs/p4/cache/mafaulda_geofree_cc4a742d4c53.csv.gz
+[sdust] 250/381 records usable
+[sdust] 20250 windows in 18 s -> outputs/p4/cache/sdust_geofree_ca9d1547bd52.csv.gz
+[saarland] 1151/1151 records usable
+[saarland] 67909 windows in 50 s -> outputs/p4/cache/saarland_geofree_3e64b8d81b0b.csv.gz
+duplicates: 0 records share a full-signal hash, 0 share the first 5 s of channel 0

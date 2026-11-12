@@ -6,7 +6,8 @@ README Table 1). Each record REC<id> has two Crystal Instruments text exports:
 _ch2 = vibration (g), _ch3 = the once-per-revolution speed pulse
 (SpeedExtraction/SpeedExtraction.py reads ch3 as the pulse). 25.6 kHz, each run
 accelerates from standstill, holds and decelerates (README §3). The
-revolution times come from the pulse. One bearing per state: unit = rig.
+revolution times come from the pulse (spurious extra pulses removed); records
+shorter than 5 s are dropped. One bearing per state: unit = rig.
 """
 from __future__ import annotations
 
@@ -20,6 +21,7 @@ from bank import Bank, common_args, jobs_arg, rev_times_from_pulses, write_recor
 
 FOLDER = re.compile(r"^(?P<s>NC|IF|OF)(?:_(?P<sev>\d))?$")
 LABEL = {"NC": 0, "IF": 1, "OF": 2}
+MIN_S = 5.0   # IF_1/REC3603 is a 1.5 s fragment whose pulse channel holds no pulse train
 
 
 def read_export(p: Path) -> tuple[np.ndarray, float]:
@@ -42,6 +44,9 @@ def job(item: tuple[Path, Path], out: Path) -> list[dict]:
     p, fs2 = read_export(pulse)
     if fs != fs2 or len(p) != len(x):
         raise SystemExit(f"{vib}: channel mismatch ({fs}/{fs2}, {len(x)}/{len(p)})")
+    if len(x) < MIN_S * fs:
+        print(f"  drop {vib.parent.name}/{vib.name}: {len(x) / fs:.2f} s fragment", flush=True)
+        return []
     revs = rev_times_from_pulses(p, fs)
     s = m["s"]
     rec = f"{vib.parent.name}_{vib.name.split('_')[0]}"
