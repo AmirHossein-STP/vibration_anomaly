@@ -161,3 +161,29 @@ def fit_level_model(levels: np.ndarray, state: np.ndarray) -> dict:
 def level_z(model: dict, level: float, state: np.ndarray) -> float:
     x = np.r_[1.0, np.asarray(state, dtype=np.float64).ravel()]
     return float((level - x @ np.asarray(model["coef"])) / model["resid_sd"])
+
+
+# --- v1.1.1 geometry-free scoring (notes/38 P1) ----------------------------------
+
+EMPTY_SD = 1e-4     # a bin whose reference sd is below this held no energy at the reference resolution
+
+
+def fit_geofree(bins: np.ndarray, groups: np.ndarray, mask_empty: bool = True):
+    """v1.1.1: v1.1's cross-fitted max z over the geometry-free bins (read with
+    features.geofree2), leaving out bins that are empty in the reference.
+    Returns (score(bins) -> max z, conformal threshold at ALPHA). With no empty
+    bin this is exactly fit_baseline(...).score and its threshold."""
+    lc = log_lines(bins)
+    groups = np.asarray(groups)
+    if len(np.unique(groups)) < 2:
+        raise ValueError("cross-fitting needs at least 2 groups (recordings or time blocks)")
+    mu, sd = lc.mean(0), lc.std(0) + 1e-12
+    valid = sd > EMPTY_SD if mask_empty else np.ones(lc.shape[1], bool)
+    if not valid.any():
+        valid[:] = True
+    cal = np.empty(len(lc))
+    for g in np.unique(groups):
+        m = groups == g
+        mu_g, sd_g = lc[~m].mean(0), lc[~m].std(0) + 1e-12
+        cal[m] = ((lc[m] - mu_g) / sd_g)[:, valid].max(1)
+    return (lambda x: ((log_lines(x) - mu) / sd)[:, valid].max(1)), conformal_threshold(cal)

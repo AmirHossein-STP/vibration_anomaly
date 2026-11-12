@@ -362,7 +362,7 @@ def run_condenser(name: str, cfg: dict, ddir: Path, raw_dir: Path, scratch: Path
         shutil.rmtree(work)
     cmd = [sys.executable, str(HERE / f"{cfg['condense']}.py"), "--raw-dir", str(raw_dir),
            "--out", str(out_tmp), "--work", str(work), "--src", str(repo / "src"),
-           "--jobs", str(max(1, (os.cpu_count() or 2) - 1))]
+           "--jobs", str(max(1, (os.cpu_count() or 2) - 1)), *map(str, cfg.get("condense_args", []))]
     print(f"  condensing: {' '.join(cmd)}", flush=True)
     # cwd = repo, never a data directory (a planted module there would be imported)
     subprocess.run(cmd, check=True, cwd=repo)

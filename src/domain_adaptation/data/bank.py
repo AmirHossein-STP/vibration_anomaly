@@ -21,14 +21,14 @@ import pandas as pd
 
 from domain_adaptation.data.public_datasets import Recording
 
-FORMAT = "p4bank-1"
+FORMATS = ("p4bank-1", "p4bank-2")   # 2: each record at its native rate (notes/40)
 FS = 12000
 
 
 def info(root: Path) -> dict:
     meta = json.loads((Path(root) / "bank.json").read_text())
-    if meta.get("format") != FORMAT:
-        raise ValueError(f"{root}: format {meta.get('format')!r}, expected {FORMAT}")
+    if meta.get("format") not in FORMATS:
+        raise ValueError(f"{root}: format {meta.get('format')!r}, expected one of {FORMATS}")
     return meta
 
 
@@ -36,6 +36,15 @@ def records(root: Path) -> pd.DataFrame:
     info(root)
     df = pd.read_csv(Path(root) / "records.csv", keep_default_na=False, dtype={"rec_id": str})
     return df
+
+
+def rate(row) -> float:
+    """Sample rate of a record: its own `fs` column (p4bank-2), else 12 kHz (p4bank-1)."""
+    v = row.get("fs", "") if hasattr(row, "get") else ""
+    try:
+        return float(v) if str(v) not in ("", "nan") else float(FS)
+    except (TypeError, ValueError):
+        return float(FS)
 
 
 def load_signal(root: Path, row, channel: int | None = 0) -> np.ndarray:
@@ -52,7 +61,7 @@ def phase_revs(root: Path, row, n: int) -> np.ndarray | None:
     if not int(row.get("has_revs", 0) or 0):
         return None
     t_rev = np.load(Path(root) / "revs" / f"{row['rec_id']}.npy", allow_pickle=False)
-    t = np.arange(n) / FS
+    t = np.arange(n) / rate(row)
     ph = np.interp(t, t_rev, np.arange(len(t_rev), dtype=np.float64))
     # outside the first/last pulse: extrapolate at the local speed
     if len(t_rev) > 1:
@@ -86,5 +95,5 @@ def recordings(root: Path, channel: int = 0, include_other: bool = False,
                                   "damage_mode", "other_fault", "position", "repeat", "rpm_min", "rpm_max")}
         meta["channel"] = str(r["channels"]).split(";")[channel]
         yield Recording(dataset=r["dataset"], unit=r["unit"], condition=str(r["condition"]), recording=r["rec_id"],
-                        label=int(r["label"]), state="healthy" if int(r["label"]) == 0 else "faulty", fs=float(FS),
+                        label=int(r["label"]), state="healthy" if int(r["label"]) == 0 else "faulty", fs=rate(r),
                         signal=x, rpm=_num(r["rpm"]), phase_revs=ph, meta=meta)

@@ -418,3 +418,185 @@ datasets:
         record: 15376389
         include: '^(Data\.zip|info\.csv|readdata\.py|Metadata\.zip)$'
     condense: condense_saarland
+
+  # --- Phase 5 WP31b (notes/40): the same sets at their native rate (p4bank-2), for the
+  # bandwidth study. Same sources and condensers, --fs-out native.
+
+  jnu_hr:
+    version: github-main-native
+    role: dev
+    stage: ssd
+    expected_gb: 0.1
+    license: None stated (public GitHub release)
+    citation: Li K. et al., Jiangnan University bearing dataset; GitHub ClarkGableWang/JNU-Bearing-Dataset
+    sources:
+    - kind: github_tree
+      repo: ClarkGableWang/JNU-Bearing-Dataset
+      ref: main
+      include: \.(csv|md)$
+    condense: condense_jnu
+    condense_args:
+    - --fs-out
+    - native
+    notes: Native-rate copy (p4bank-2) for WP31.
+
+  dlr_hr:
+    version: mendeley-chwhh9n3bf-v2-native
+    role: dev
+    stage: ssd
+    expected_gb: 0.1
+    license: CC BY 4.0
+    citation: Vibration Data for Axial Ball Bearings and Spall Faults, Mendeley Data v2, doi:10.17632/chwhh9n3bf.2
+    sources:
+    - kind: mendeley
+      dataset: chwhh9n3bf
+      version: 2
+      include: \.mat$
+    condense: condense_dlr
+    condense_args:
+    - --fs-out
+    - native
+    notes: Native-rate copy (p4bank-2) for WP31.
+
+  dirg_hr:
+    version: zenodo-3559553-vsl-native
+    role: dev
+    stage: ssd
+    expected_gb: 0.3
+    license: CC BY 4.0
+    citation: 'Daga, Fasana, Marchesiello, Garibaldi, The Politecnico di Torino rolling bearing test rig: description and analysis of open access data, MSSP 120 (2019) 252-273; Zenodo 3559553'
+    notes: VariableSpeedAndLoad only; the 230 h endurance test (EnduranceTest.zip, 1.5 GB) is not taken. Native-rate copy (p4bank-2) for WP31.
+    sources:
+    - kind: zenodo
+      record: 3559553
+      include: ^(VariableSpeedAndLoad\.zip|Description and analysis of open access data\.pdf)$
+    condense: condense_dirg
+    condense_args:
+    - --fs-out
+    - native
+
+  sqv_hr:
+    version: github-main-native
+    role: dev
+    stage: ssd
+    expected_gb: 0.1
+    license: None stated (public; cite the paper)
+    citation: Liu, Chen, He, Shi, Zhou, Few-shot learning under domain shift ... sharp speed variation, MSSP 189 (2023) 110071; GitHub shenliuuu/SQ-dataset-with-variable-speed-for-fault-diagnosis
+    sources:
+    - kind: github_tree
+      repo: shenliuuu/SQ-dataset-with-variable-speed-for-fault-diagnosis
+      ref: main
+      include: ^((NC|IF_\d|OF_\d)/REC\d+_ch[23]\.txt|README\.md|SpeedExtraction/SpeedExtraction\.py)$
+    condense: condense_sqv
+    condense_args:
+    - --fs-out
+    - native
+    notes: Native-rate copy (p4bank-2) for WP31.
+
+  upm_a_hr:
+    version: zenodo-3898941-native
+    role: dev
+    stage: ssd
+    expected_gb: 0.15
+    license: CC BY 4.0
+    citation: Soto Ocampo, Induced failure test data on rolling elements of a spherical roller bearing (FAG 22205E1KC3), Zenodo 3898941
+    sources:
+    - kind: zenodo
+      record: 3898941
+      include: \.(mat|pdf)$
+    condense: condense_upm
+    condense_args:
+    - --fs-out
+    - native
+    notes: Native-rate copy (p4bank-2) for WP31.
+
+  upm_b_hr:
+    version: zenodo-5084404-native
+    role: dev
+    stage: ssd
+    expected_gb: 0.25
+    license: CC BY 4.0
+    citation: Soto Ocampo, Bearing database - combined failure (OR + RE), FAG 22205E1KC3, Zenodo 5084404
+    sources:
+    - kind: zenodo
+      record: 5084404
+      include: \.(mat|pdf)$
+    condense: condense_upm
+    condense_args:
+    - --fs-out
+    - native
+    notes: Native-rate copy (p4bank-2) for WP31.
+
+  upm_c_hr:
+    version: zenodo-8241763-native
+    role: dev
+    stage: ssd
+    expected_gb: 0.1
+    license: CC BY 4.0
+    citation: Soto Ocampo, Bearing database - evaluation of isolated cases (OR, IR, RE), FAG 22205E1KC3, Zenodo 8241763
+    sources:
+    - kind: zenodo
+      record: 8241763
+      include: \.(mat|pdf)$
+    condense: condense_upm
+    condense_args:
+    - --fs-out
+    - native
+    notes: Native-rate copy (p4bank-2) for WP31.
+
+  mafaulda_hr:
+    version: ufrj-bearing-parts-native
+    role: dev
+    stage: ssd
+    expected_gb: 1.2
+    license: None stated (public research database, cite UFRJ SMT)
+    citation: MAFAULDA Machinery Fault Database, Signals, Multimedia and Telecommunications Lab, UFRJ, http://www02.smt.ufrj.br/~offshore/mfs/page_01.html
+    notes: 'normal, underhang and overhang bearing-fault archives only (no imbalance/misalignment archives). No publisher checksum: sha256 recorded at first download. Native-rate copy (p4bank-2) for WP31.'
+    sources:
+    - kind: url
+      files:
+      - name: normal.zip
+        url: https://www02.smt.ufrj.br/~offshore/mfs/database/mafaulda/normal.zip
+      - name: underhang.zip
+        url: https://www02.smt.ufrj.br/~offshore/mfs/database/mafaulda/underhang.zip
+      - name: overhang.zip
+        url: https://www02.smt.ufrj.br/~offshore/mfs/database/mafaulda/overhang.zip
+    condense: condense_mafaulda
+    condense_args:
+    - --fs-out
+    - native
+
+  sdust_hr:
+    version: github-main-bearing-native
+    role: dev
+    stage: ssd
+    expected_gb: 1.7
+    license: None stated (public; cite the papers listed in the dataset PDF)
+    citation: Wang J. et al., Attention guided multi-wavelet adversarial network for cross domain fault diagnosis, KBS 284 (2024) 111285; GitHub JRWang-SDUST/SDUST-Dataset
+    notes: Bearing folder only (381 .mat, 19.2 GB raw); the planetary gearbox set is not taken. Native-rate copy (p4bank-2) for WP31.
+    sources:
+    - kind: github_tree
+      repo: JRWang-SDUST/SDUST-Dataset
+      ref: main
+      include: ^(轴承数据集/.*\.mat|.*\.pdf)$
+    condense: condense_sdust
+    condense_args:
+    - --fs-out
+    - native
+
+  saarland_hr:
+    version: zenodo-15376389-native
+    role: dev
+    stage: ssd
+    expected_gb: 2.9
+    license: CC BY 4.0
+    citation: A Machine Learning Dataset of Artificial Inner Ring Damages on Cylindrical Roller Bearings Measured Under Varying Cross-Influences, Saarland University / ZeMA, Zenodo 15376389 (doi 10.5281/zenodo.11108503)
+    notes: 38.8 GB Data.zip is downloaded to the SSD, condensed (2 axes, first 30 s) and deleted. Native-rate copy (p4bank-2) for WP31.
+    sources:
+    - kind: zenodo
+      record: 15376389
+      include: ^(Data\.zip|info\.csv|readdata\.py|Metadata\.zip)$
+    condense: condense_saarland
+    condense_args:
+    - --fs-out
+    - native

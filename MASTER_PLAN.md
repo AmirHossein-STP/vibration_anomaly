@@ -81,6 +81,54 @@ Work packages WP20–WP26 are in §5. In short:
 Compute: the owner rents the box and storage server per need. Each step that needs it is
 announced first (§5 compute rule).
 
+**Phase 4 results, 2026-11-12** (branch `phase4-data-bank`, notes/34–38).
+
+**Data.** WP20 bank: 14 new sets, 18 scorable together with the originals.
+
+**Detection.** WP21: v1.1 on 18 sets gives AUC 0.869 with a same-speed reference. With a
+lowest-speed-only reference (condition gap, CG) it gives AUC 0.779 and FA 0.33.
+
+**Transfer by learning, all fail their gates:**
+- WP25-A B1, per-bin speed slopes learned across bearings (notes/36);
+- B3, threshold transfer (notes/36);
+- B4, an MLP that reads the reference (notes/37).
+
+The speed response of a healthy spectrum is rig-specific.
+
+**A defect found and fixed: v1.1.1.**
+- Geometry-free bins were empty at low speed (bin narrower than the FFT resolution) and
+  above Nyquist at high speed.
+- v1.1.1 interpolates empty bins and masks bins empty in the reference (notes/38).
+- **Adopted:** SC AUC unchanged at 0.869; CG FA 0.33 → 0.13, worst unit 0.455 → 0.236;
+  parity bit-exact on the original sets.
+
+**A healthy reference recorded at two speeds and pooled:** CG AUC 0.838, FA 0.022, worst unit
+0.039 (notes/38 P2). The per-unit speed slope is worse than pooling.
+
+**Phase 5 planned 2026-11-12: find the faults with a healthy-only target.** Owner questions:
+- "there must be a way";
+- "two or three healthy speeds is an assumption, we must know";
+- the sensor rate is free to choose;
+- geometry is usually known.
+
+New papers read (HRPD, Sci. Rep. 2026, is the closest). None solves healthy-only detection
+across speeds, or typing without target faults, at the bearing level.
+
+**Work packages (§5):**
+- **WP30:** what healthy data is needed (1/2/3 speeds, spacing, minutes, an abstain rule).
+- **WP31:** what bandwidth is needed (12 / 25.6 / 51.2 kHz, multi-band demodulation), which
+  gives the sensor recommendation.
+- **WP32:** typing that transfers:
+  - sourced geometry for every set;
+  - physics typing v2;
+  - a typer trained on real fault residuals transplanted onto the target's healthy data;
+  - the HRPD baseline.
+- **WP33:** a learned model across bearings, second attempt, with the new inputs and the
+  transplant augmentation, gated against the best hand method.
+- **WP34:** more data.
+- **WP35:** freeze and exam.
+- **WP36:** an owner-facing requirements report.
+
 Decisions recorded with the owner on 2026-10-15:
 
 | Question | Decision |
@@ -413,6 +461,57 @@ In order. Each has a gate. **The compute line on each WP is binding.**
 > then stop and say what the box is for, roughly how many hours, and whether the vault is
 > needed. The owner rents it and gives the IP. I run `remote/box up <ip>` → run →
 > `remote/box pull` and commit the run record.
+
+### Phase 5 (written 2026-11-12): measure the requirements, then detect and type
+The full plan is in the 2026-11-12 plan; the result notes are 39 onward. The rules from
+Phase 4 still apply:
+- no target fault anywhere;
+- pre-registration before any score is read;
+- leave-one-group-out for anything learned across bearings;
+- parity rows first.
+
+#### WP30. Healthy-data requirement (notes/39)
+- **Reference designs:** 1, 2 or 3 speeds, at different spacings. Each is scored pooled and
+  speed-local (nearest-speed reference).
+- **Outputs:**
+  - AUC and worst-unit FA versus the distance to the nearest reference speed, inside vs
+    outside the reference range;
+  - a minutes-per-speed budget curve;
+  - an abstain rule for test speeds outside coverage.
+- **Box:** CPU, 2–3 h.
+
+#### WP31. Bandwidth requirement (notes/40)
+- **(a)** A head-room audit: a supervised within-set oracle on the 12 kHz features
+  (diagnostic only).
+- **(b)** A native-rate bank, `*_hr`, format p4bank-2.
+- **(c)** Fixed demodulation bands, scored as max z over band × bin, at 12 / 25.6 / 51.2 kHz.
+- **Recommendation:** the smallest rate that gains ≥ 0.03 SC AUC, with no set below −0.02 and
+  two-speed FA no more than 0.02 worse.
+
+#### WP32. Typing that transfers (notes/41)
+- **(a)** Sourced geometry for every set, plus a data-quality rule for documented-speed
+  errors, as found on SDUST.
+- **(b)** Physics typing v2: multi-band; sidebands, ball, cage and 1× families; "unknown"
+  allowed.
+- **(c)** A real-residual transplant typer:
+  - library residuals from the source sets, warped to the target's fault orders;
+  - added to the target's healthy windows;
+  - read by a cosine-prototype head;
+  - leave-one-group-out.
+- **(d)** The HRPD reference code as an external baseline.
+- **Gate:** +0.05 balanced accuracy over v1.1 physics typing, no set −0.05.
+
+#### WP33. Learned model across bearings, second attempt (notes/42, GPU)
+- Inputs: multi-band z against a multi-speed reference; real faults plus transplanted
+  residuals on every source healthy unit; 5 seeds; leave-one-group-out.
+- Gate: notes/33 §6 against the best hand method of WP31/32.
+
+#### WP34–WP36
+- **WP34, more data:** UNSW, HUST-Huazhong (via the Mac), Tier 2 multi-speed sets, and speed
+  from vibration for varying-speed records.
+- **WP35:** freeze v1.2, run the field-realism sets, then the sealed exam once.
+- **WP36:** the owner report: speeds, minutes, sensor rate, expected detection and false
+  alarms, abstain behaviour.
 
 ### Phase 4 (written 2026-10-29): learning the problem from many bearings
 
@@ -928,6 +1027,11 @@ In `src/serving_core/services/bearing.py`, using the registry in
 | `notes/29_p3_meta_learning.md`, `notes/30_p3_trigger.md`, `notes/31_p3_foundation_model.md` | Phase 3 evidence: meta-learning, trigger as sequential test, foundation-model embeddings |
 | `notes/32_p4_literature_and_datasets.md` | Phase 4 evidence: literature on cross-machine / healthy-only-target learning, DCASE, foundation models; catalogue of public bearing datasets; options compared |
 | `notes/33_p4_protocol.md` | Phase 4 pre-registration: leave-one-lab-out, condition-gap folds, metrics, gate, readings |
+| `notes/34_p4_bank_and_folds.md` | WP20 bank v2 contents (14 new sets, format p4bank-1) and fold rules for the new sets |
+| `notes/35_p4_wp21_baselines.md` | WP21: v1.1 on 18 sets, SC vs condition gap; typing; the SDUST speed finding |
+| `notes/36_p4_wp25_condition_transfer.md` | WP25-A: learned speed transfer (B1, B3) fails; slopes are rig-specific |
+| `notes/37_p4_b4_reference_reading.md` | B4 (reads the reference) fails; the empty-bin defect of v1.1 |
+| `notes/38_p4_v111_and_two_speed.md` | v1.1.1 adopted; a two-speed pooled reference |
 | `remote/README.md` | **How to use a rented server** (`remote/box`), the vault, the dataset registry |
 | `notes/11_gpu_server_runbook.md`, `ephemeral_server_manual.md` | History: the hand-run server setup |
 | `reports/turbomachinery_roadmap.html` | Non-technical summary (L0–L5). To be updated at WP11 |

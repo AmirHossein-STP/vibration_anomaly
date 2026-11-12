@@ -92,3 +92,19 @@ def test_bad_rec_id_refused(tmp_path):
     (tmp_path / "sig").mkdir()
     with pytest.raises(ValueError):
         W.write_record(tmp_path, "../x", np.zeros(100), 12000, {}, ["a"])
+
+
+def test_native_mode_keeps_the_rate(tmp_path):
+    fs = 51200
+    x = np.random.default_rng(3).normal(0, 1, (fs * 2, 1))
+    W.configure("native")
+    try:
+        b = W.Bank(tmp_path, "toy", {})
+        b.finish([W.write_record(tmp_path, "r1", x, fs, {"source_file": "r1", "dataset": "toy", "unit": "u",
+                                                         "condition": "c", "varying_speed": 0, "rpm": 600,
+                                                         "label": 0, "other_fault": ""}, ["a"])])
+    finally:
+        W.configure(W.FS)
+    assert R.info(tmp_path)["format"] == "p4bank-2"
+    rec = next(R.recordings(tmp_path))
+    assert rec.fs == fs and len(rec.signal) == 2 * fs

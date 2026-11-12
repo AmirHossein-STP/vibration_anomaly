@@ -31,10 +31,17 @@ from scipy.signal import resample_poly
 
 FS = 12000
 FORMAT = "p4bank-1"
+OUT_FS: int | None = FS     # None = keep each record's native rate (format p4bank-2, notes/40)
+
+
+def configure(fs_out) -> None:
+    """--fs-out: an integer rate, or 'native' (p4bank-2: no resampling, int16 only)."""
+    global OUT_FS
+    OUT_FS = None if str(fs_out) == "native" else int(fs_out)
 COLUMNS = [
     "rec_id", "source_file", "dataset", "lab", "rig", "unit", "bearing_id", "bearing_model", "condition",
     "rpm", "rpm_min", "rpm_max", "varying_speed", "load", "load_unit", "label", "fault_raw", "severity",
-    "damage_mode", "other_fault", "position", "repeat", "channels", "fs_raw", "n", "duration_s",
+    "damage_mode", "other_fault", "position", "repeat", "channels", "fs_raw", "fs", "n", "duration_s",
     "has_revs", "scale", "note",
 ]
 
@@ -44,9 +51,10 @@ def to_bank_rate(x: np.ndarray, fs: float) -> np.ndarray:
     x = np.asarray(x, dtype=np.float64)
     if x.ndim == 1:
         x = x[:, None]
-    if int(round(fs)) == FS:
+    target = int(round(fs)) if OUT_FS is None else OUT_FS
+    if int(round(fs)) == target:
         return x
-    r = Fraction(FS, int(round(fs))).limit_denominator(1000)
+    r = Fraction(target, int(round(fs))).limit_denominator(1000)
     return resample_poly(x, r.numerator, r.denominator, axis=0)
 
 
@@ -137,7 +145,8 @@ class Bank:
         df.to_csv(self.out / "records.csv", index=False)
         if not any((self.out / "revs").iterdir()):
             (self.out / "revs").rmdir()
-        meta = {"format": FORMAT, "fs_hz": FS, "dataset": self.dataset, "records": len(df),
+        meta = {"format": FORMAT if OUT_FS is not None else "p4bank-2",
+                "fs_hz": OUT_FS if OUT_FS is not None else "native", "dataset": self.dataset, "records": len(df),
                 "hours": round(float(df["duration_s"].sum()) / 3600, 3), **self.info}
         (self.out / "bank.json").write_text(json.dumps(meta, indent=1, default=str))
         print(f"{self.dataset}: {len(df)} records, {meta['hours']} h at 12 kHz -> {self.out}", flush=True)
@@ -166,19 +175,37 @@ def write_record(out: Path, rec_id: str, x: np.ndarray, fs: float, row: dict,
         row.setdefault("rpm_max", float(np.percentile(rpm_inst, 99)))
         if not row.get("rpm"):
             row["rpm"] = float(np.median(rpm_inst))
-    row.update({"rec_id": rec_id, "channels": ";".join(channels), "fs_raw": float(fs), "n": int(q.shape[0]),
-                "duration_s": round(q.shape[0] / FS, 3), "has_revs": int(has_revs),
+    fs_out = float(fs) if OUT_FS is None else float(OUT_FS)
+    row.update({"rec_id": rec_id, "channels": ";".join(channels), "fs_raw": float(fs), "fs": fs_out,
+                "n": int(q.shape[0]), "duration_s": round(q.shape[0] / fs_out, 3), "has_revs": int(has_revs),
                 "scale": ";".join(f"{s:.9g}" for s in scale)})
     return row
 
 
 def dataset_name(raw_dir: Path) -> str:
     """fetch.py stages raw files at <scratch>/<name>/<version>/raw."""
-    return Path(raw_dir).resolve().parent.parent.name
+    name = Path(raw_dir).resolve().parent.parent.name
+    return name[:-3] if name.endswith("_hr") else name      # native-rate copies keep the set's name
 
 
 def jobs_arg(v: int | None) -> int:
     return max(1, v or (os.cpu_count() or 2) - 1)
+
+
+class _Parser:
+    """argparse wrapper: --fs-out is applied (configure) as soon as arguments are parsed,
+    before any worker process forks."""
+
+    def __init__(self, ap):
+        self.ap = ap
+
+    def add_argument(self, *a, **k):
+        return self.ap.add_argument(*a, **k)
+
+    def parse_args(self, *a, **k):
+        ns = self.ap.parse_args(*a, **k)
+        configure(ns.fs_out)
+        return ns
 
 
 def common_args(doc: str):
@@ -189,4 +216,5 @@ def common_args(doc: str):
     ap.add_argument("--work", type=Path)
     ap.add_argument("--src", help="unused; uniform condenser interface")
     ap.add_argument("--jobs", type=int)
-    return ap
+    ap.add_argument("--fs-out", default=str(FS), help="output rate in Hz, or 'native' (p4bank-2)")
+    return _Parser(ap)
