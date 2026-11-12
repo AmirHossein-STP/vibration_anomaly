@@ -54,6 +54,33 @@ meta-learning"). Each track was pre-registered in notes/28–31 before it ran.
 - Ball/cage coverage.
 - Real machine data, still the only real test.
 
+**Phase 4 planned 2026-10-29: learn the problem from many bearings.** The owner asked for a
+model that learns a large part of the problem itself from many bearings and conditions, with
+only "a little physics". The setting stays the same: labelled public sources, and a target with
+healthy data only at some conditions; detect and type faults under general conditions.
+
+The planning work:
+- a literature review and dataset catalogue (notes/32): about 60 more public sets, about 25 of
+  them useful;
+- a pre-registered protocol (notes/33):
+  - leave one lab out;
+  - a **condition-gap** fold, where the reference comes from the lowest-speed condition only;
+  - an adoption gate against v1.1.
+
+Work packages WP20–WP26 are in §5. In short:
+- **WP20, data bank v2:** Tier 1 adds 13 sets.
+- **WP21, baselines:** v1.1 and simple controls on the new rigs.
+- **WP22, M1:** a model on fault-order-aligned spectra, with an auxiliary-classification
+  embedding and kNN to the unit's own healthy bank (the DCASE recipe).
+- **WP23, M2:** a reference-conditioned residual model, trained on episodes whose references
+  come from a different condition than the query.
+- **WP24:** pretraining, only if the models are data-limited.
+- **WP25:** target-side calibration.
+- **WP26:** freeze, then the exam.
+
+Compute: the owner rents the box and storage server per need. Each step that needs it is
+announced first (§5 compute rule).
+
 Decisions recorded with the owner on 2026-10-15:
 
 | Question | Decision |
@@ -139,6 +166,13 @@ under-powered), or **retracted**. Sources are in the last column.
 bearing geometry and speed, calibrated on the target's own healthy data*.
 What does not cross machines is anything learned end to end from how a
 machine sounds.
+
+*Scope (2026-10-29).* The "does not cross machines" evidence comes from **single-source**
+models on spectrograms (CWRU→PU) and from learned comparisons on hand features (notes/29). Phase 4
+tests something different: learning from **many** sources on physics-aligned input.
+
+In the literature (notes/32 §2.2), the cross-machine successes all share that kind of input. For
+example, SES-CNN reaches 87–94% across bearings where STFT reaches 34%.
 
 ---
 
@@ -373,6 +407,87 @@ In order. Each has a gate. **The compute line on each WP is binding.**
 > **Update 2026-10-22.** The rented box is driven by `remote/box` (`remote/README.md`). Kaggle
 > is unreachable from it. The "ask first" rule applies again unless the owner restates the
 > 2026-10-22 autonomy instruction.
+>
+> **Update 2026-10-29 (owner).** "The computations are in a rented server with a storage server
+> connected to it. Every time you need it, tell it." Each heavy step is prepared on the Mac. I
+> then stop and say what the box is for, roughly how many hours, and whether the vault is
+> needed. The owner rents it and gives the IP. I run `remote/box up <ip>` → run →
+> `remote/box pull` and commit the run record.
+
+### Phase 4 (written 2026-10-29): learning the problem from many bearings
+
+Evidence and options: notes/32. Protocol, gate and readings: notes/33, pre-registered. **Box**
+marks a step that needs the rented server.
+
+#### WP20. Data bank v2
+- **Scope.** Tier 1 of notes/32 §4.3 (DIRG, UNSW, Saarland, UOS ×3, DLR, MAFAULDA, SDUST, SQV,
+  HUST-Huazhong, JNU, NLN-EMP, UPM ×3, Army PLA), then Tier 2 as space allows.
+- **Per set:**
+  - a registry entry in `remote/datasets/registry.yaml`;
+  - a `condense_<name>.py` where raw data would not fit the vault (about 16 GB free);
+  - a loader yielding `Recording`s, with universal labels and bearing/rig/lab IDs;
+  - geometry in the `bearings.py` catalog, with a test;
+  - a dataset card.
+- **Cache:** `scripts/analysis/p4_cache.py`. Order-envelope spectrum 0–20 orders (geometry-free
+  view) plus the fault-order-aligned view.
+- **Leakage report:** cross-set duplicate hashes, and bearing-level split checks.
+- **Gate:**
+  - the existing 9 sets reproduce their cache fingerprints;
+  - every new loader passes its tests;
+  - duplicates = 0 after dedupe.
+- **Box:** fetch, verify and manifests (1–3 h); cache (1–2 h).
+
+#### WP21. Baselines on the new bank (no learning)
+- v1.1 and physics typing on every new rig. This answers whether v1.1 holds beyond its
+  development data.
+- Controls: a spectrogram CNN (expected to fail), and a small model on the aligned view (SES-style).
+- Parity with `outputs/p3/a0_reference.json` first.
+- **Box:** about 1 h.
+
+#### WP22. M1: aligned multi-source model
+- **Model:**
+  - a 1-D CNN over both views, with speed/load FiLM;
+  - a type head, and an auxiliary ArcFace head over dataset × unit × condition bin × fault;
+  - detection = cosine 1-NN to the unit's own healthy bank, normalised per condition.
+- **Augmentation:**
+  - random EQ (transfer path);
+  - order jitter;
+  - mixup;
+  - synthetic impulse faults injected into healthy windows.
+- **Ablations, one change each:** no aligned view; no auxiliary loss; no synthetic faults;
+  DANN across sources; AdaBN.
+- **Gate:** notes/33 §6.
+- **Box:** GPU, 4–8 h.
+
+#### WP23. M2: reference-conditioned residual model
+- **Input:** a query plus K healthy windows of the same unit, drawn from a **different
+  condition** in training episodes.
+- **Architecture:** M1's encoder, a set encoder over the references, the residual to the nearest
+  reference, and cross-attention.
+- **Outputs:** anomaly score + type.
+- **Rule:** runs once, under the same gate.
+- **Box:** GPU, 6–10 h.
+
+#### WP24. (Conditional) self-supervised pretraining
+- **Runs only if** WP22/23 gains still grow with the number of source groups.
+- Masked-autoencoder pretraining on every window, including unlabelled run-to-failure data
+  (VibFM recipe), used as initialisation.
+- **Box:** GPU, 10–20 h.
+
+#### WP25. Target-side calibration
+- **Pieces:**
+  - per-condition score normalisation;
+  - a speed/load-conditioned healthy model that carries the reference to conditions it was not
+    recorded at;
+  - per-unit synthetic-fault calibration of the typer.
+- Each piece is measured on condition-gap folds.
+
+#### WP26. Freeze and exam
+- **Freeze:** the simplest model that passed, as v2.0 (fingerprints of code, cache and weights).
+- **Field-realism sets, once:** SCA, wind-turbine HSS.
+- **Then the sealed sets:** Ferrara/KAIST, under a protocol written from the published articles
+  first.
+- If nothing passed, v1.1 stays and the exam is not spent.
 
 ### Phase 2 (written 2026-10-22): from candidate method to frozen method to pilot
 
@@ -739,7 +854,8 @@ In `src/serving_core/services/bearing.py`, using the registry in
 ## 6. What we stop doing
 
 - Spectrogram (or raw-signal-image) networks trained on one machine and
-  expected to work on another.
+  expected to work on another. Phase 4 keeps one only as a control (WP21). Its learned models
+  read order-envelope spectra from many sources.
 - DANN, CORAL, MMD or pseudo-labelling over the target marginal. They do not
   apply to healthy-only targets as published.
 - Single-seed claims, and any number without its spread.
@@ -810,6 +926,8 @@ In `src/serving_core/services/bearing.py`, using the registry in
 | `notes/21_wp6_sensitivity_curve.md` | Evidence: WP6 synthetic-fault sensitivity curve (does not predict real detection) |
 | `notes/28_phase3_exam_sealed.md` | Phase 3: Ferrara + KAIST sealed by checksum (the next exam) |
 | `notes/29_p3_meta_learning.md`, `notes/30_p3_trigger.md`, `notes/31_p3_foundation_model.md` | Phase 3 evidence: meta-learning, trigger as sequential test, foundation-model embeddings |
+| `notes/32_p4_literature_and_datasets.md` | Phase 4 evidence: literature on cross-machine / healthy-only-target learning, DCASE, foundation models; catalogue of public bearing datasets; options compared |
+| `notes/33_p4_protocol.md` | Phase 4 pre-registration: leave-one-lab-out, condition-gap folds, metrics, gate, readings |
 | `remote/README.md` | **How to use a rented server** (`remote/box`), the vault, the dataset registry |
 | `notes/11_gpu_server_runbook.md`, `ephemeral_server_manual.md` | History: the hand-run server setup |
 | `reports/turbomachinery_roadmap.html` | Non-technical summary (L0–L5). To be updated at WP11 |
