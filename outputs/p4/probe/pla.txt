@@ -1,0 +1,88 @@
+== pla
+  source mendeley yrms2v89p7: 64 files, 1.19 GB
+  extensions: {'.csv': 64}
+      18,501,922  BF_1200.csv
+      18,266,886  BF_1800.csv
+      18,574,904  BF_200-2400-200.csv
+      18,125,068  BF_2400.csv
+      18,754,014  CF_1200.csv
+      18,478,386  CF_1800.csv
+      18,643,651  CF_200-2400-200.csv
+      18,272,359  CF_2400.csv
+      19,046,762  eccentric gear_1200.csv
+      18,572,646  eccentric gear_1800.csv
+      18,700,474  eccentric gear_200-2400-200.csv
+      18,269,639  eccentric gear_2400.csv
+      18,182,092  gear surface wear_1200.csv
+      18,474,777  gear surface wear_1800.csv
+      18,731,632  gear surface wear_200-2400-200.csv
+      18,226,828  gear surface wear_2400.csv
+      18,976,224  gear tooth break_1200.csv
+      18,510,568  gear tooth break_1800.csv
+      18,732,260  gear tooth break_200-2400-200.csv
+      18,206,645  gear tooth break_2400.csv
+      19,036,765  IF_1200.csv
+      18,624,426  IF_1800.csv
+      18,854,500  IF_200-2400-200.csv
+      18,364,473  IF_2400.csv
+      19,020,825  IF+eccentric gear_1200.csv
+      18,695,979  IF+eccentric gear_1800.csv
+      18,832,499  IF+eccentric gear_200-2400-200.csv
+      18,334,960  IF+eccentric gear_2400.csv
+      18,761,626  IF+gear surface wear_1200.csv
+      18,749,828  IF+gear surface wear_1800.csv
+      19,016,885  IF+gear surface wear_200-2400-200.csv
+      18,384,039  IF+gear surface wear_2400.csv
+      18,518,578  IF+gear tooth break_1200.csv
+      18,567,248  IF+gear tooth break_1800.csv
+      18,685,530  IF+gear tooth break_200-2400-200.csv
+      18,242,670  IF+gear tooth break_2400.csv
+      18,799,655  IF+OF_1200.csv
+      18,377,406  IF+OF_1800.csv
+      18,565,625  IF+OF_200-2400-200.csv
+      18,148,107  IF+OF_2400.csv
+      18,766,158  Normal_1200.csv
+      18,640,705  normal_1200.csv
+      18,824,400  Normal_1800.csv
+      18,382,427  normal_1800.csv
+      18,813,955  Normal_200-2400-200.csv
+      18,606,409  normal_200-2400-200.csv
+      18,436,126  Normal_2400.csv
+      18,017,151  normal_2400.csv
+      18,595,534  OF_1200.csv
+      18,294,479  OF_1800.csv
+      18,553,286  OF_200-2400-200.csv
+      18,090,594  OF_2400.csv
+      18,901,458  OF+eccentric gear_1200.csv
+      18,553,312  OF+eccentric gear_1800.csv
+      18,717,808  OF+eccentric gear_200-2400-200.csv
+      18,283,879  OF+eccentric gear_2400.csv
+      18,812,122  OF+gear surface wear_1200.csv
+      18,568,378  OF+gear surface wear_1800.csv
+      18,687,907  OF+gear surface wear_200-2400-200.csv
+      18,330,751  OF+gear surface wear_2400.csv
+   ... 4 more; last: OF+gear tooth break_2400.csv
+   sample BF_1200.csv:
+    lines=480001
+    | Time(s);CH 1;CH 2;CH 3;
+    | 0;0.10874;-0.052589;0.15399;
+    | 6.2500003E-5;0.034588;-0.0066536;-0.093058;
+    | 0.00012500001;0.058384;-0.02047;-0.42506;
+    | 0.0001875;-0.11449;-0.00049862;-0.22318;
+    | 0.00025000001;-0.0022159;0.0067145;-0.15489;
+   sample IF_1800.csv:
+    lines=480001
+    | Time(s);CH 1;CH 2;CH 3;
+    | 0;0.27913;-0.1561;-0.069329;
+    | 6.2500003E-5;0.21132;0.073628;0.029426;
+    | 0.00012500001;0.17027;-0.039767;-0.030299;
+    | 0.0001875;0.063966;-0.047019;-0.062293;
+    | 0.00025000001;0.04181;0.0083562;0.021124;
+   sample Normal_1800.csv:
+    lines=480001
+    | Time(s);CH 1;CH 2;CH 3;
+    | 0;0.032145;-0.007319;0.047119;
+    | 6.2500003E-5;0.1447;0.010326;0.14262;
+    | 0.00012500001;-0.057556;-0.010515;0.059174;
+    | 0.0001875;0.00649;-0.0072481;0.1076;
+    | 0.00025000001;-0.051368;-0.024877;0.029649;

@@ -1,0 +1,88 @@
+== sqv
+  source github_tree shenliuuu/SQ-dataset-with-variable-speed-for-fault-diagnosis: 121 files, 1.97 GB
+  extensions: {'.txt': 107, '.md': 1, '.jpg': 6, '.png': 3, '.py': 2, '.csv': 2}
+      15,453,501  IF_1/REC3597_ch2.txt
+      15,314,999  IF_1/REC3597_ch3.txt
+      15,453,131  IF_1/REC3598_ch2.txt
+      15,332,642  IF_1/REC3598_ch3.txt
+      15,445,583  IF_1/REC3599_ch2.txt
+      15,337,276  IF_1/REC3599_ch3.txt
+      25,720,876  IF_1/REC3600_ch2.txt
+      25,536,998  IF_1/REC3600_ch3.txt
+      25,717,398  IF_1/REC3601_ch2.txt
+      25,546,668  IF_1/REC3601_ch3.txt
+      25,719,181  IF_1/REC3602_ch2.txt
+      25,549,613  IF_1/REC3602_ch3.txt
+       1,266,961  IF_1/REC3603_ch2.txt
+       1,288,670  IF_1/REC3603_ch3.txt
+       8,581,396  IF_1/REC3604_ch2.txt
+       8,509,763  IF_1/REC3604_ch3.txt
+       8,594,578  IF_1/REC3605_ch2.txt
+       8,540,098  IF_1/REC3605_ch3.txt
+       8,580,637  IF_1/REC3606_ch2.txt
+       8,535,022  IF_1/REC3606_ch3.txt
+      15,447,222  IF_2/REC3619_ch2.txt
+      15,308,808  IF_2/REC3619_ch3.txt
+      15,442,951  IF_2/REC3620_ch2.txt
+      15,328,904  IF_2/REC3620_ch3.txt
+      15,445,578  IF_2/REC3621_ch2.txt
+      15,331,119  IF_2/REC3621_ch3.txt
+      25,732,001  IF_2/REC3623_ch2.txt
+      25,526,983  IF_2/REC3623_ch3.txt
+      25,729,646  IF_2/REC3624_ch2.txt
+      25,550,974  IF_2/REC3624_ch3.txt
+      25,722,212  IF_2/REC3625_ch2.txt
+      25,545,701  IF_2/REC3625_ch3.txt
+       8,573,162  IF_2/REC3626_ch2.txt
+       8,527,391  IF_2/REC3626_ch3.txt
+       8,578,638  IF_2/REC3627_ch2.txt
+       8,541,209  IF_2/REC3627_ch3.txt
+       8,581,706  IF_2/REC3628_ch2.txt
+       8,520,685  IF_2/REC3628_ch3.txt
+      17,159,496  IF_3/REC3532_ch2.txt
+      17,049,758  IF_3/REC3532_ch3.txt
+      17,173,473  IF_3/REC3533_ch2.txt
+      17,068,822  IF_3/REC3533_ch3.txt
+      17,164,423  IF_3/REC3534_ch2.txt
+      17,046,858  IF_3/REC3534_ch3.txt
+      25,724,517  IF_3/REC3535_ch2.txt
+      25,541,290  IF_3/REC3535_ch3.txt
+      25,723,460  IF_3/REC3536_ch2.txt
+      25,546,235  IF_3/REC3536_ch3.txt
+      25,712,009  IF_3/REC3537_ch2.txt
+      25,523,324  IF_3/REC3537_ch3.txt
+      15,454,502  NC/REC3642_ch2.txt
+      15,314,897  NC/REC3642_ch3.txt
+      15,446,763  NC/REC3643_ch2.txt
+      15,320,570  NC/REC3643_ch3.txt
+      15,432,026  NC/REC3644_ch2.txt
+      15,273,650  NC/REC3644_ch3.txt
+      25,728,141  NC/REC3645_ch2.txt
+      25,528,579  NC/REC3645_ch3.txt
+      25,707,929  NC/REC3646_ch2.txt
+      25,554,611  NC/REC3646_ch3.txt
+   ... 61 more; last: SpeedExtraction/time.csv
+   sample IF_1/REC3597_ch2.txt:
+    lines=460816
+    | Software Used:	Crystal Instruments EDM software Ver.3.1.5.6
+    | Instrument Used:	CoCo
+    | Test Notes:	Default Test
+    | Data Acquisition Time:	2015/10/30 21:19:26
+    | Signal Exported Time:	2015/10/30 21:34:22
+    | User:	Unknown User
+   sample IF_2/REC3627_ch3.txt:
+    lines=256016
+    | Software Used:	Crystal Instruments EDM software Ver.3.1.5.6
+    | Instrument Used:	CoCo
+    | Test Notes:	Default Test
+    | Data Acquisition Time:	2015/10/30 22:13:50
+    | Signal Exported Time:	2015/10/30 23:42:45
+    | User:	Unknown User
+   sample OF_1/REC3514_ch2.txt:
+    lines=512016
+    | Software Used:	Crystal Instruments EDM software Ver.3.1.5.6
+    | Instrument Used:	CoCo
+    | Test Notes:	Default Test
+    | Data Acquisition Time:	2015/10/24 20:10:10
+    | Signal Exported Time:	2015/10/26 19:01:09
+    | User:	Unknown User

@@ -1,0 +1,235 @@
+diff --git a/remote/datasets/registry.yaml b/remote/datasets/registry.yaml
+index 17c0f69..d12a6cd 100644
+--- a/remote/datasets/registry.yaml
++++ b/remote/datasets/registry.yaml
+@@ -217,3 +217,204 @@ datasets:
+         dataset: 5hcdd3tdvb
+         version: 6
+         include: '\.zip$'
++
++  # --- Phase 4 data bank v2 (WP20, notes/32 §4, notes/33). Probed from the box
++  # 2026-11-12 (scripts/analysis/p4_probe.py). All condensed into the common
++  # bank format (remote/datasets/bank.py): 12 kHz int16, records.csv, revs/.
++
++  jnu:
++    version: github-main
++    role: dev
++    stage: ssd
++    expected_gb: 0.03
++    license: "None stated (public GitHub release)"
++    citation: "Li K. et al., Jiangnan University bearing dataset; GitHub ClarkGableWang/JNU-Bearing-Dataset"
++    sources:
++      - kind: github_tree
++        repo: ClarkGableWang/JNU-Bearing-Dataset
++        ref: main
++        include: '\.(csv|md)$'
++    condense: condense_jnu
++
++  dlr:
++    version: mendeley-chwhh9n3bf-v2
++    role: dev
++    stage: ssd
++    expected_gb: 0.03
++    license: "CC BY 4.0"
++    citation: "Vibration Data for Axial Ball Bearings and Spall Faults, Mendeley Data v2, doi:10.17632/chwhh9n3bf.2"
++    sources:
++      - kind: mendeley
++        dataset: chwhh9n3bf
++        version: 2
++        include: '\.mat$'
++    condense: condense_dlr
++
++  pla:
++    version: mendeley-yrms2v89p7-v1
++    role: dev
++    stage: ssd
++    expected_gb: 0.15
++    license: "CC BY 4.0"
++    citation: "Mixed fault dataset of bearings and gearboxes under variable operating conditions, Mendeley Data v1, doi:10.17632/yrms2v89p7.1"
++    sources:
++      - kind: mendeley
++        dataset: yrms2v89p7
++        version: 1
++        include: '\.csv$'
++    condense: condense_pla
++
++  uos_a:
++    version: mendeley-53vtnjy6c6-v1-16k
++    role: dev
++    stage: ssd
++    expected_gb: 0.4
++    license: "CC BY 4.0"
++    citation: "Multi-domain vibration dataset with various bearing types under compound machine fault scenarios, subset 1 (6204), Mendeley Data doi:10.17632/53vtnjy6c6.1"
++    notes: "Only the 16 kHz files (80 s); the 8 kHz files are separate 160 s acquisitions of the same conditions."
++    sources:
++      - kind: mendeley
++        dataset: 53vtnjy6c6
++        version: 1
++        include: '_16_\w+_\d+\.mat$'
++    condense: condense_uos
++
++  uos_b:
++    version: mendeley-7trwzz77xh-v1-16k
++    role: dev
++    stage: ssd
++    expected_gb: 0.4
++    license: "CC BY 4.0"
++    citation: "Multi-domain vibration dataset ..., subset 2 (N204/NJ204 cylindrical roller), Mendeley Data doi:10.17632/7trwzz77xh.1"
++    sources:
++      - kind: mendeley
++        dataset: 7trwzz77xh
++        version: 1
++        include: '_16_\w+_\d+\.mat$'
++    condense: condense_uos
++
++  uos_c:
++    version: mendeley-2cygy6y4rk-v2-16k
++    role: dev
++    stage: ssd
++    expected_gb: 0.4
++    license: "CC BY 4.0"
++    citation: "Multi-domain vibration dataset ..., subset 3 (30204 tapered roller), Mendeley Data doi:10.17632/2cygy6y4rk.2"
++    sources:
++      - kind: mendeley
++        dataset: 2cygy6y4rk
++        version: 2
++        include: '_16_\w+_\d+\.mat$'
++    condense: condense_uos
++
++  upm_a:
++    version: zenodo-3898941
++    role: dev
++    stage: ssd
++    expected_gb: 0.1
++    license: "CC BY 4.0"
++    citation: "Soto Ocampo, Induced failure test data on rolling elements of a spherical roller bearing (FAG 22205E1KC3), Zenodo 3898941"
++    sources:
++      - kind: zenodo
++        record: 3898941
++        include: '\.(mat|pdf)$'
++    condense: condense_upm
++
++  upm_b:
++    version: zenodo-5084404
++    role: dev
++    stage: ssd
++    expected_gb: 0.15
++    license: "CC BY 4.0"
++    citation: "Soto Ocampo, Bearing database - combined failure (OR + RE), FAG 22205E1KC3, Zenodo 5084404"
++    sources:
++      - kind: zenodo
++        record: 5084404
++        include: '\.(mat|pdf)$'
++    condense: condense_upm
++
++  upm_c:
++    version: zenodo-8241763
++    role: dev
++    stage: ssd
++    expected_gb: 0.05
++    license: "CC BY 4.0"
++    citation: "Soto Ocampo, Bearing database - evaluation of isolated cases (OR, IR, RE), FAG 22205E1KC3, Zenodo 8241763"
++    sources:
++      - kind: zenodo
++        record: 8241763
++        include: '\.(mat|pdf)$'
++    condense: condense_upm
++
++  dirg:
++    version: zenodo-3559553-vsl
++    role: dev
++    stage: ssd
++    expected_gb: 0.06
++    license: "CC BY 4.0"
++    citation: "Daga, Fasana, Marchesiello, Garibaldi, The Politecnico di Torino rolling bearing test rig: description and analysis of open access data, MSSP 120 (2019) 252-273; Zenodo 3559553"
++    notes: "VariableSpeedAndLoad only; the 230 h endurance test (EnduranceTest.zip, 1.5 GB) is not taken."
++    sources:
++      - kind: zenodo
++        record: 3559553
++        include: '^(VariableSpeedAndLoad\.zip|Description and analysis of open access data\.pdf)$'
++    condense: condense_dirg
++
++  sdust:
++    version: github-main-bearing
++    role: dev
++    stage: ssd
++    expected_gb: 0.8
++    license: "None stated (public; cite the papers listed in the dataset PDF)"
++    citation: "Wang J. et al., Attention guided multi-wavelet adversarial network for cross domain fault diagnosis, KBS 284 (2024) 111285; GitHub JRWang-SDUST/SDUST-Dataset"
++    notes: "Bearing folder only (381 .mat, 19.2 GB raw); the planetary gearbox set is not taken."
++    sources:
++      - kind: github_tree
++        repo: JRWang-SDUST/SDUST-Dataset
++        ref: main
++        include: '^(轴承数据集/.*\.mat|.*\.pdf)$'
++    condense: condense_sdust
++
++  sqv:
++    version: github-main
++    role: dev
++    stage: ssd
++    expected_gb: 0.05
++    license: "None stated (public; cite the paper)"
++    citation: "Liu, Chen, He, Shi, Zhou, Few-shot learning under domain shift ... sharp speed variation, MSSP 189 (2023) 110071; GitHub shenliuuu/SQ-dataset-with-variable-speed-for-fault-diagnosis"
++    sources:
++      - kind: github_tree
++        repo: shenliuuu/SQ-dataset-with-variable-speed-for-fault-diagnosis
++        ref: main
++        include: '^((NC|IF_\d|OF_\d)/REC\d+_ch[23]\.txt|README\.md|SpeedExtraction/SpeedExtraction\.py)$'
++    condense: condense_sqv
++
++  mafaulda:
++    version: ufrj-bearing-parts
++    role: dev
++    stage: ssd
++    expected_gb: 0.5
++    license: "None stated (public research database, cite UFRJ SMT)"
++    citation: "MAFAULDA Machinery Fault Database, Signals, Multimedia and Telecommunications Lab, UFRJ, http://www02.smt.ufrj.br/~offshore/mfs/page_01.html"
++    notes: "normal, underhang and overhang bearing-fault archives only (no imbalance/misalignment archives). No publisher checksum: sha256 recorded at first download."
++    sources:
++      - kind: url
++        files:
++          - {name: normal.zip, url: "https://www02.smt.ufrj.br/~offshore/mfs/database/mafaulda/normal.zip"}
++          - {name: underhang.zip, url: "https://www02.smt.ufrj.br/~offshore/mfs/database/mafaulda/underhang.zip"}
++          - {name: overhang.zip, url: "https://www02.smt.ufrj.br/~offshore/mfs/database/mafaulda/overhang.zip"}
++    condense: condense_mafaulda
++
++  saarland:
++    version: zenodo-15376389
++    role: dev
++    stage: ssd
++    expected_gb: 1.8
++    license: "CC BY 4.0"
++    citation: "A Machine Learning Dataset of Artificial Inner Ring Damages on Cylindrical Roller Bearings Measured Under Varying Cross-Influences, Saarland University / ZeMA, Zenodo 15376389 (doi 10.5281/zenodo.11108503)"
++    notes: "38.8 GB Data.zip is downloaded to the SSD, condensed (2 axes, first 30 s) and deleted."
++    sources:
++      - kind: zenodo
++        record: 15376389
++        include: '^(Data\.zip|info\.csv|readdata\.py|Metadata\.zip)$'
++    condense: condense_saarland
+diff --git a/tests/test_remote_fetch.py b/tests/test_remote_fetch.py
+index 2bcdefd..6eea936 100644
+--- a/tests/test_remote_fetch.py
++++ b/tests/test_remote_fetch.py
+@@ -51,7 +51,7 @@ def test_registry_entries_are_complete():
+         for key in ("version", "role", "stage", "expected_gb", "sources", "license", "citation"):
+             assert key in cfg, f"{name} lacks {key}"
+         assert cfg["role"] in ("dev", "sealed")
+-        assert cfg["stage"] in ("vault", "ssd", "stream")
++        assert cfg["stage"] in ("vault", "ssd", "stream", "pin")
+         assert all(s["kind"] in fetch.RESOLVERS for s in cfg["sources"])
+         if cfg["stage"] == "stream":
+             assert cfg.get("group") and cfg.get("condense"), f"{name}: a stream needs a group regex and a condenser"
+untracked: remote/datasets/bank.py
+untracked: remote/datasets/condense_dirg.py
+untracked: remote/datasets/condense_dlr.py
+untracked: remote/datasets/condense_jnu.py
+untracked: remote/datasets/condense_mafaulda.py
+untracked: remote/datasets/condense_pla.py
+untracked: remote/datasets/condense_saarland.py
+untracked: remote/datasets/condense_sdust.py
+untracked: remote/datasets/condense_sqv.py
+untracked: remote/datasets/condense_uos.py
+untracked: remote/datasets/condense_upm.py
+untracked: scripts/analysis/p4_probe.py
+untracked: src/domain_adaptation/data/bank.py

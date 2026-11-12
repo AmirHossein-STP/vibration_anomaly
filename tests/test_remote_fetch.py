@@ -51,7 +51,7 @@ def test_registry_entries_are_complete():
         for key in ("version", "role", "stage", "expected_gb", "sources", "license", "citation"):
             assert key in cfg, f"{name} lacks {key}"
         assert cfg["role"] in ("dev", "sealed")
-        assert cfg["stage"] in ("vault", "ssd", "stream")
+        assert cfg["stage"] in ("vault", "ssd", "stream", "pin")
         assert all(s["kind"] in fetch.RESOLVERS for s in cfg["sources"])
         if cfg["stage"] == "stream":
             assert cfg.get("group") and cfg.get("condense"), f"{name}: a stream needs a group regex and a condenser"

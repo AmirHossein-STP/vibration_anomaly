@@ -1,0 +1,209 @@
+== mafaulda
+  source url : 3 files, 0.00 GB
+  extensions: {'.zip': 3}
+               0  normal.zip
+               0  underhang.zip
+               0  overhang.zip
+  [normal.zip] 50 members
+                0  normal/
+       17,642,507  normal/12.288.csv
+       17,526,716  normal/13.1072.csv
+       17,559,699  normal/14.336.csv
+       17,542,085  normal/15.1552.csv
+       17,564,431  normal/16.1792.csv
+       17,414,350  normal/17.2032.csv
+       17,431,979  normal/18.432.csv
+       17,502,972  normal/19.6608.csv
+       17,543,416  normal/20.2752.csv
+       17,566,903  normal/21.7088.csv
+       17,509,557  normal/22.3232.csv
+       17,507,686  normal/23.552.csv
+       17,549,615  normal/24.576.csv
+       17,519,504  normal/25.6.csv
+       17,524,790  normal/26.624.csv
+       17,440,845  normal/27.4432.csv
+       17,456,002  normal/28.8768.csv
+       17,363,369  normal/29.4912.csv
+       17,438,798  normal/30.72.csv
+       17,486,351  normal/31.744.csv
+       17,482,424  normal/32.9728.csv
+       17,491,770  normal/33.5872.csv
+       17,503,604  normal/34.2016.csv
+       17,485,616  normal/35.4304.csv
+       17,451,095  normal/36.4544.csv
+       17,442,409  normal/37.6832.csv
+       17,452,026  normal/38.2976.csv
+       17,345,330  normal/39.3216.csv
+       17,362,292  normal/40.3456.csv
+       17,409,075  normal/41.7792.csv
+       17,416,107  normal/42.3936.csv
+       17,404,634  normal/43.6224.csv
+       17,382,984  normal/44.6464.csv
+       17,372,674  normal/45.4656.csv
+       17,367,230  normal/46.2848.csv
+       17,325,512  normal/47.7184.csv
+       17,338,499  normal/48.9472.csv
+       17,438,439  normal/49.5616.csv
+       17,426,095  normal/51.8144.csv
+       17,500,316  normal/52.4288.csv
+       17,474,121  normal/53.8624.csv
+       17,466,975  normal/54.6816.csv
+       17,416,165  normal/55.7056.csv
+       17,457,220  normal/56.7296.csv
+       17,408,921  normal/57.9584.csv
+       17,385,454  normal/58.7776.csv
+       17,385,522  normal/59.5968.csv
+       17,349,631  normal/60.416.csv
+       17,413,303  normal/61.44.csv
+   sample member normal/47.7184.csv:
+    lines=250000
+    | -0.73599,0.55118,0.17028,0.28918,-0.55844,0.034262,-0.24228,-0.073986
+    | -0.71821,0.038786,-0.49866,0.24186,-0.72512,0.034865,-0.40734,0.010272
+    | -0.71689,0.11585,0.26479,0.28349,-0.64338,0.036072,-0.34132,-0.14345
+    | -0.70617,0.15525,-0.70369,0.31013,-0.71992,0.034198,-0.41592,0.08443
+    | -0.69857,0.13666,-0.049231,0.50239,-0.74015,0.033986,-0.43317,-0.17221
+    | -0.69836,0.40771,-0.45799,0.5853,-0.84293,0.032914,-0.51501,0.062939
+   sample member normal/36.4544.csv:
+    lines=250000
+    | -0.9147,0.53859,-0.62191,-0.058729,-0.472,-0.010956,0.43177,0.18142
+    | -0.75301,-0.73923,-0.4211,-0.072673,-0.47708,-0.0036205,0.40331,-0.087298
+    | -0.90194,0.75612,-0.10677,-0.041875,-0.285,-0.0068741,0.57339,0.040841
+    | -0.73629,-0.89393,-0.65873,-0.076051,-0.44993,-0.0062452,0.35659,0.038991
+    | -0.86553,0.83799,0.35178,0.12014,-0.22324,-0.0051607,0.46754,-0.10833
+    | -0.81221,-0.31031,-0.66609,0.079768,-0.38691,-0.0051029,0.18486,0.21196
+  [underhang.zip] 574 members
+                0  underhang/
+                0  underhang/ball_fault/
+                0  underhang/ball_fault/0g/
+       16,612,141  underhang/ball_fault/0g/22.7328.csv
+       16,500,753  underhang/ball_fault/0g/40.3456.csv
+       17,333,344  underhang/ball_fault/0g/13.1072.csv
+       17,281,854  underhang/ball_fault/0g/13.9264.csv
+       17,093,959  underhang/ball_fault/0g/15.1552.csv
+       16,928,100  underhang/ball_fault/0g/16.1792.csv
+       16,660,390  underhang/ball_fault/0g/16.9984.csv
+       16,620,158  underhang/ball_fault/0g/18.6368.csv
+       16,721,659  underhang/ball_fault/0g/19.456.csv
+       16,617,686  underhang/ball_fault/0g/20.0704.csv
+       16,406,112  underhang/ball_fault/0g/20.8896.csv
+       16,618,780  underhang/ball_fault/0g/23.552.csv
+       16,558,143  underhang/ball_fault/0g/23.9616.csv
+       16,613,699  underhang/ball_fault/0g/24.1664.csv
+       16,630,959  underhang/ball_fault/0g/25.1904.csv
+       16,579,155  underhang/ball_fault/0g/26.624.csv
+       16,607,538  underhang/ball_fault/0g/27.0336.csv
+       16,681,455  underhang/ball_fault/0g/28.2624.csv
+       16,692,418  underhang/ball_fault/0g/29.4912.csv
+       16,719,735  underhang/ball_fault/0g/29.9008.csv
+       16,709,968  underhang/ball_fault/0g/31.1296.csv
+       16,733,203  underhang/ball_fault/0g/32.3584.csv
+       16,768,851  underhang/ball_fault/0g/33.5872.csv
+       16,743,475  underhang/ball_fault/0g/34.816.csv
+       16,698,153  underhang/ball_fault/0g/35.84.csv
+       16,656,829  underhang/ball_fault/0g/36.6592.csv
+       16,603,797  underhang/ball_fault/0g/37.6832.csv
+       16,555,782  underhang/ball_fault/0g/38.5024.csv
+       16,526,432  underhang/ball_fault/0g/39.3216.csv
+       16,525,904  underhang/ball_fault/0g/41.3696.csv
+       16,557,819  underhang/ball_fault/0g/42.1888.csv
+       16,496,525  underhang/ball_fault/0g/43.2128.csv
+       16,411,960  underhang/ball_fault/0g/44.032.csv
+       16,048,218  underhang/ball_fault/0g/45.6704.csv
+       16,086,803  underhang/ball_fault/0g/46.08.csv
+       16,174,156  underhang/ball_fault/0g/47.3088.csv
+       16,146,842  underhang/ball_fault/0g/48.128.csv
+       16,150,708  underhang/ball_fault/0g/49.5616.csv
+       16,144,236  underhang/ball_fault/0g/50.5856.csv
+       16,132,757  underhang/ball_fault/0g/51.2.csv
+       15,950,154  underhang/ball_fault/0g/52.8384.csv
+       15,935,065  underhang/ball_fault/0g/53.0432.csv
+       15,961,035  underhang/ball_fault/0g/54.0672.csv
+       15,928,026  underhang/ball_fault/0g/55.0912.csv
+       15,871,364  underhang/ball_fault/0g/56.5248.csv
+       16,094,027  underhang/ball_fault/0g/57.344.csv
+       16,144,110  underhang/ball_fault/0g/58.9824.csv
+     ... last: underhang/outer_race/6g/61.6448.csv
+   sample member underhang/cage_fault/35g/56.1152.csv:
+    lines=250000
+    | -1.2473,-2.7444,0.27906,0.71245,-1.5333,0.16995,3.3308,0.16061
+    | -1.2997,-2.6851,0.73597,0.82876,-1.6414,0.17404,3.4926,-0.25849
+    | -1.2122,-2.9264,0.16903,1.0759,-1.7223,0.18142,3.4882,0.10738
+    | -1.302,-3.0202,0.062785,1.3631,-1.8208,0.18154,3.351,-0.15255
+    | -1.2537,-2.631,0.46591,1.5193,-1.8405,0.18509,3.1969,-0.01538
+    | -1.2305,-2.894,-0.27403,1.496,-1.9806,0.18367,2.9907,-0.026648
+   sample member underhang/cage_fault/20g/37.0688.csv:
+    lines=250000
+    | -0.67084,0.49987,0.12972,-0.32844,1.7841,-0.02227,-1.7237,-0.14391
+    | -0.67606,1.3555,-0.10211,-0.34024,1.7765,0.00085894,-1.7494,0.098181
+    | -0.67144,0.14722,-0.0020083,-0.40628,1.7349,-0.0053724,-1.8073,-0.064908
+    | -0.67302,1.5812,0.24654,-0.37168,1.7841,-0.0027284,-1.7977,-0.0048903
+    | -0.67549,0.1258,-0.30289,-0.40175,1.6823,-0.0076121,-1.9097,0.047679
+    | -0.67125,1.2759,0.51861,-0.27468,1.7331,-0.003967,-1.8609,-0.099905
+  [overhang.zip] 529 members
+                0  overhang/
+                0  overhang/ball_fault/
+                0  overhang/ball_fault/0g/
+       16,560,707  overhang/ball_fault/0g/22.3232.csv
+       16,163,966  overhang/ball_fault/0g/41.3696.csv
+       16,566,032  overhang/ball_fault/0g/12.9024.csv
+       16,534,404  overhang/ball_fault/0g/14.1312.csv
+       16,327,275  overhang/ball_fault/0g/15.7696.csv
+       16,370,965  overhang/ball_fault/0g/16.5888.csv
+       16,334,520  overhang/ball_fault/0g/17.6128.csv
+       16,401,052  overhang/ball_fault/0g/18.6368.csv
+       16,402,175  overhang/ball_fault/0g/19.6608.csv
+       16,498,502  overhang/ball_fault/0g/20.6848.csv
+       16,556,859  overhang/ball_fault/0g/21.504.csv
+       16,515,083  overhang/ball_fault/0g/23.552.csv
+       16,206,866  overhang/ball_fault/0g/24.3712.csv
+       16,274,589  overhang/ball_fault/0g/25.8048.csv
+       16,249,531  overhang/ball_fault/0g/26.4192.csv
+       16,347,117  overhang/ball_fault/0g/27.4432.csv
+       16,166,104  overhang/ball_fault/0g/28.8768.csv
+       16,143,934  overhang/ball_fault/0g/29.2864.csv
+       16,017,602  overhang/ball_fault/0g/30.1056.csv
+       15,911,796  overhang/ball_fault/0g/31.5392.csv
+       15,892,854  overhang/ball_fault/0g/32.768.csv
+       15,934,938  overhang/ball_fault/0g/33.5872.csv
+       15,917,634  overhang/ball_fault/0g/34.4064.csv
+       15,930,079  overhang/ball_fault/0g/35.6352.csv
+       15,974,952  overhang/ball_fault/0g/36.4544.csv
+       16,018,174  overhang/ball_fault/0g/37.4784.csv
+       16,070,712  overhang/ball_fault/0g/38.2976.csv
+       16,099,868  overhang/ball_fault/0g/39.5264.csv
+       16,115,306  overhang/ball_fault/0g/40.3456.csv
+       16,052,319  overhang/ball_fault/0g/42.3936.csv
+       15,993,962  overhang/ball_fault/0g/43.4176.csv
+       15,944,651  overhang/ball_fault/0g/44.032.csv
+       16,005,877  overhang/ball_fault/0g/45.2608.csv
+       16,034,485  overhang/ball_fault/0g/46.4896.csv
+       15,995,963  overhang/ball_fault/0g/47.5136.csv
+       15,961,355  overhang/ball_fault/0g/48.5376.csv
+       15,950,924  overhang/ball_fault/0g/49.5616.csv
+       15,942,922  overhang/ball_fault/0g/50.9952.csv
+       15,966,142  overhang/ball_fault/0g/51.8144.csv
+       15,995,118  overhang/ball_fault/0g/52.4288.csv
+       16,016,761  overhang/ball_fault/0g/53.0432.csv
+       16,024,421  overhang/ball_fault/0g/54.6816.csv
+       16,038,448  overhang/ball_fault/0g/55.7056.csv
+       16,046,279  overhang/ball_fault/0g/56.32.csv
+       16,034,229  overhang/ball_fault/0g/58.1632.csv
+       16,001,280  overhang/ball_fault/0g/58.7776.csv
+       15,980,923  overhang/ball_fault/0g/59.8016.csv
+     ... last: overhang/outer_race/6g/61.8496.csv
+   sample member overhang/ball_fault/6g/55.296.csv:
+    lines=250000
+    | -1.2412,11.621,-6.7473,-2.9892,-4.2017,2.668,2.5736,0.28692
+    | -1.2352,6.6857,-4.2439,-5.3147,-4.2309,2.709,2.8342,-0.097204
+    | -1.2323,1.552,-0.19309,-2.2692,-4.1829,2.7536,3.0246,0.037482
+    | -1.24,-1.6626,2.0981,4.977,-4.22,2.7461,2.9897,0.14725
+    | -1.2338,-1.0225,2.2476,12.371,-4.1442,2.8214,2.8739,-0.18166
+    | -1.2376,-1.9046,1.7085,16.178,-4.2371,2.8201,2.4692,0.28994
+   sample member overhang/outer_race/0g/53.248.csv:
+    lines=250000
+    | -0.79755,-1.4788,1.0471,-0.0066906,0.83892,-0.029618,-0.66834,0.38147
+    | -0.75973,-1.3324,0.98059,0.65379,0.93388,-0.022982,-0.69262,-0.21948
+    | -0.8855,-1.1516,0.65881,1.0166,0.95985,0.0029254,-0.72737,0.29089
+    | -0.8127,-1.6056,0.67519,0.97755,0.9404,-0.0092165,-0.81185,0.18375
+    | -0.92646,-0.91457,1.053,0.52026,1.1003,-0.0052313,-0.74468,-0.096133
+    | -0.79182,-2.0462,0.99927,-0.0044297,1.037,-0.007856,-0.84845,0.61913

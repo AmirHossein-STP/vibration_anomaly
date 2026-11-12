@@ -1,0 +1,39 @@
+== dlr
+  source mendeley chwhh9n3bf: 28 files, 0.16 GB
+  extensions: {'.mat': 28}
+       5,906,724  N5k_500_0.0.mat
+       5,973,513  N5k_500_1.0_inner.mat
+       5,964,395  N5k_500_1.4_outer.mat
+       5,974,140  N5k_500_2.1_inner.mat
+       5,971,338  N5k_500_2.4_outer.mat
+       5,974,131  N5k_500_3.8_inner.mat
+       5,962,589  N5k_500_4.0_outer.mat
+       5,662,699  N5k_60_0.0.mat
+       5,810,100  N5k_60_1.0_inner.mat
+       5,755,054  N5k_60_1.4_outer.mat
+       5,785,961  N5k_60_2.1_inner.mat
+       5,809,173  N5k_60_2.4_outer.mat
+       5,852,630  N5k_60_3.8_inner.mat
+       5,838,475  N5k_60_4.0_outer.mat
+       5,936,327  N8.8k_500_0.0.mat
+       5,967,833  N8.8k_500_1.0_inner.mat
+       5,971,783  N8.8k_500_1.4_outer.mat
+       5,976,191  N8.8k_500_2.1_inner.mat
+       5,963,708  N8.8k_500_2.4_outer.mat
+       5,969,054  N8.8k_500_3.8_inner.mat
+       5,971,955  N8.8k_500_4.0_outer.mat
+       5,673,526  N8.8k_60_0.0.mat
+       5,800,001  N8.8k_60_1.0_inner.mat
+       5,765,772  N8.8k_60_1.4_outer.mat
+       5,805,154  N8.8k_60_2.1_inner.mat
+       5,758,445  N8.8k_60_2.4_outer.mat
+       5,812,828  N8.8k_60_3.8_inner.mat
+       5,760,278  N8.8k_60_4.0_outer.mat
+   sample N5k_500_0.0.mat:
+    y_ini: (1, 768000) float64
+   sample N5k_60_0.0.mat:
+    y_ini: (1, 768000) float64
+   sample N8.8k_500_0.0.mat:
+    y_ini: (1, 768000) float64
+   sample N8.8k_60_0.0.mat:
+    y_ini: (1, 768000) float64

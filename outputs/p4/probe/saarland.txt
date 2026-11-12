@@ -1,0 +1,76 @@
+== saarland
+  source zenodo 15376389: 5 files, 38.84 GB
+  extensions: {'.py': 1, '.zip': 3, '.csv': 1}
+           4,633  readdata.py
+   38,823,790,575  Data.zip
+         166,132  info.csv
+      11,834,705  Metadata.zip
+          10,082  functions.zip
+  [Data.zip] 2035 members
+                0  Data/
+                0  Data/Inner_Ring/
+                0  Data/Inner_Ring/B10/
+                0  Data/Inner_Ring/B10/DNoD/
+                0  Data/Inner_Ring/B10/DNoD/R1/
+                0  Data/Inner_Ring/B10/DNoD/R1/PA/
+          234,126  Data/Inner_Ring/B10/DNoD/R1/PA/Pic_Inner_Ring_B10_DNoD_R1_PA.jpg
+       56,826,154  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F0_S201_W1.csv
+       56,189,191  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F0_S392_W1.csv
+       55,892,167  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F0_S592_W1.csv
+       55,879,955  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F0_S706_W1.csv
+       58,132,850  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F0_S85_W1.csv
+       55,796,493  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F0_S969_W1.csv
+       56,728,363  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F1_S201_W1.csv
+       56,138,145  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F1_S392_W1.csv
+       55,907,288  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F1_S592_W1.csv
+       55,844,463  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F1_S706_W1.csv
+       57,763,771  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F1_S85_W1.csv
+       55,767,153  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F1_S969_W1.csv
+       56,599,631  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F2_S201_W1.csv
+       56,124,937  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F2_S392_W1.csv
+       55,900,717  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F2_S592_W1.csv
+       55,829,106  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F2_S706_W1.csv
+       57,234,073  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F2_S85_W1.csv
+       55,765,801  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F2_S969_W1.csv
+       56,416,488  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F3_S201_W1.csv
+       56,083,015  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F3_S392_W1.csv
+       55,898,079  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F3_S592_W1.csv
+       55,816,193  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F3_S706_W1.csv
+       56,728,674  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F3_S85_W1.csv
+       55,760,567  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F3_S969_W1.csv
+                0  Data/Inner_Ring/B10/DNoD/R1/PB/
+          275,335  Data/Inner_Ring/B10/DNoD/R1/PB/Pic_Inner_Ring_B10_DNoD_R1_PB.jpg
+       55,879,955  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PA_F0_S392_W1.csv
+       55,879,955  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PA_F0_S592_W1.csv
+       55,879,955  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PA_F2_S201_W1.csv
+       55,879,955  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PA_F2_S706_W1.csv
+       56,627,349  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PB_F0_S201_W1.csv
+       56,150,017  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PB_F0_S392_W1.csv
+       55,932,415  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PB_F0_S592_W1.csv
+       55,840,598  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PB_F0_S706_W1.csv
+       57,127,531  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PB_F0_S85_W1.csv
+       55,745,147  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PB_F0_S969_W1.csv
+       56,246,995  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PB_F1_S201_W1.csv
+       56,037,993  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PB_F1_S392_W1.csv
+       55,876,100  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PB_F1_S592_W1.csv
+       55,806,110  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PB_F1_S706_W1.csv
+       56,383,248  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PB_F1_S85_W1.csv
+       55,739,754  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PB_F1_S969_W1.csv
+       56,128,705  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PB_F2_S201_W1.csv
+     ... last: Data/Pic_Testbed.jpg
+   sample member Data/Inner_Ring/B30/DNoD/R3/PD/Inner_Ring_B30_DNoD_R3_PD_F0_S706_W2.csv:
+    lines=1200001
+    | Mod1/ai0,Mod1/ai1,Mod1/ai2
+    | 0.05088863715,0.00050229088,0.226714324869
+    | -0.03144781485,0.000588687436,0.209442386817
+    | 0.00549841425,0.000194268376,0.254238187857
+    | 0.022262446425,0.000299446792,0.165364370844
+    | -0.028116043275,0.000517316368,0.122751989301
+   sample member Data/Inner_Ring/B10/DSmall/R1/PD/Inner_Ring_B10_DNoD_R1_PC_F1_S201_W1.csv:
+    lines=1200001
+    | Mod1/ai0,Mod1/ai1,Mod1/ai2
+    | -0.006840784875,-0.084624611384,0.034968003018
+    | -0.040736959275,-0.081728448572,0.037579838733
+    | -0.066542225025,-0.079121526404,-0.006896529162
+    | -0.0611896044,-0.057770307956,0.01665133068
+    | -0.046544083125,-0.04429244522,-0.028411290987

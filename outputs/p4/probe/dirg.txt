@@ -1,0 +1,119 @@
+== dirg
+  source zenodo 3559553: 4 files, 3.17 GB
+  extensions: {'.zip': 2, '.pdf': 2}
+   1,642,952,410  VariableSpeedAndLoad.zip
+       6,565,090  Description and analysis of open access data.pdf
+      15,662,909  DefectOnRoller_4A_Photos.pdf
+   1,502,726,565  EnduranceTest.zip
+  [VariableSpeedAndLoad.zip] 120 members
+       11,733,861  VariableSpeedAndLoad/C0A_100_000_1.mat
+       13,288,546  VariableSpeedAndLoad/C0A_100_505_1.mat
+       13,471,659  VariableSpeedAndLoad/C0A_100_706_1.mat
+       13,513,746  VariableSpeedAndLoad/C0A_100_899_1.mat
+       12,737,642  VariableSpeedAndLoad/C0A_200_000_1.mat
+       13,780,048  VariableSpeedAndLoad/C0A_200_505_1.mat
+       13,825,080  VariableSpeedAndLoad/C0A_200_706_1.mat
+       13,827,148  VariableSpeedAndLoad/C0A_200_899_1.mat
+       13,224,432  VariableSpeedAndLoad/C0A_300_000_1.mat
+       14,042,970  VariableSpeedAndLoad/C0A_300_505_1.mat
+       14,083,658  VariableSpeedAndLoad/C0A_300_706_1.mat
+       14,070,611  VariableSpeedAndLoad/C0A_300_899_1.mat
+       13,553,877  VariableSpeedAndLoad/C0A_400_000_1.mat
+       14,190,082  VariableSpeedAndLoad/C0A_400_505_1.mat
+       14,198,780  VariableSpeedAndLoad/C0A_400_706_1.mat
+       13,957,684  VariableSpeedAndLoad/C0A_500_000_1.mat
+       14,203,683  VariableSpeedAndLoad/C0A_500_505_1.mat
+       11,707,410  VariableSpeedAndLoad/C1A_100_000_2.mat
+       13,614,977  VariableSpeedAndLoad/C1A_100_502_2.mat
+       13,663,156  VariableSpeedAndLoad/C1A_100_702_2.mat
+       13,689,298  VariableSpeedAndLoad/C1A_100_898_2.mat
+       12,411,417  VariableSpeedAndLoad/C1A_200_000_2.mat
+       14,002,294  VariableSpeedAndLoad/C1A_200_502_2.mat
+       14,002,964  VariableSpeedAndLoad/C1A_200_702_2.mat
+       14,015,292  VariableSpeedAndLoad/C1A_200_898_2.mat
+       13,153,116  VariableSpeedAndLoad/C1A_300_000_2.mat
+       14,149,245  VariableSpeedAndLoad/C1A_300_502_2.mat
+       14,161,140  VariableSpeedAndLoad/C1A_300_702_2.mat
+       14,166,133  VariableSpeedAndLoad/C1A_300_898_2.mat
+       13,567,023  VariableSpeedAndLoad/C1A_400_000_2.mat
+       14,220,888  VariableSpeedAndLoad/C1A_400_502_2.mat
+       14,222,973  VariableSpeedAndLoad/C1A_400_702_2.mat
+       13,912,849  VariableSpeedAndLoad/C1A_500_000_2.mat
+       14,243,639  VariableSpeedAndLoad/C1A_500_502_2.mat
+       14,245,545  VariableSpeedAndLoad/C2A_100_000_1.mat
+       14,258,134  VariableSpeedAndLoad/C2A_100_506_1.mat
+       14,261,365  VariableSpeedAndLoad/C2A_100_701_1.mat
+       14,264,103  VariableSpeedAndLoad/C2A_100_901_1.mat
+       14,277,021  VariableSpeedAndLoad/C2A_200_000_1.mat
+       14,271,903  VariableSpeedAndLoad/C2A_200_506_1.mat
+       14,269,225  VariableSpeedAndLoad/C2A_200_701_1.mat
+       14,264,579  VariableSpeedAndLoad/C2A_200_901_1.mat
+       14,263,182  VariableSpeedAndLoad/C2A_300_000_1.mat
+       14,266,523  VariableSpeedAndLoad/C2A_300_506_1.mat
+       14,268,449  VariableSpeedAndLoad/C2A_300_701_1.mat
+       14,272,142  VariableSpeedAndLoad/C2A_300_901_1.mat
+       14,254,111  VariableSpeedAndLoad/C2A_400_000_1.mat
+       14,253,064  VariableSpeedAndLoad/C2A_400_506_1.mat
+       14,254,683  VariableSpeedAndLoad/C2A_400_701_1.mat
+       14,194,952  VariableSpeedAndLoad/C2A_500_000_1.mat
+     ... last: VariableSpeedAndLoad/FileNames.mat
+   sample member VariableSpeedAndLoad/FileNames.mat:
+    FileNames: (119,) <U17
+   sample member VariableSpeedAndLoad/C5A_300_900_1.mat:
+    C5A_300_900_1: (512000, 6) float64
+  [EnduranceTest.zip] 67 members
+       22,822,906  EnduranceTest/E4A_007.mat
+       22,816,940  EnduranceTest/E4A_013.mat
+       22,815,572  EnduranceTest/E4A_018.mat
+       22,819,388  EnduranceTest/E4A_021.mat
+       22,820,218  EnduranceTest/E4A_027.mat
+       22,818,304  EnduranceTest/E4A_033.mat
+       22,819,834  EnduranceTest/E4A_038.mat
+       22,818,360  EnduranceTest/E4A_044.mat
+       22,819,405  EnduranceTest/E4A_050.mat
+       22,819,306  EnduranceTest/E4A_057.mat
+       22,816,532  EnduranceTest/E4A_063.mat
+       22,816,477  EnduranceTest/E4A_068.mat
+       22,818,718  EnduranceTest/E4A_071.mat
+       22,818,104  EnduranceTest/E4A_077.mat
+       22,816,324  EnduranceTest/E4A_083.mat
+       22,816,907  EnduranceTest/E4A_087.mat
+       22,818,623  EnduranceTest/E4A_093.mat
+       22,818,023  EnduranceTest/E4A_099.mat
+       22,820,466  EnduranceTest/E4A101.mat
+       22,819,784  EnduranceTest/E4A107.mat
+       22,817,728  EnduranceTest/E4A113.mat
+       22,817,654  EnduranceTest/E4A118.mat
+       22,820,242  EnduranceTest/E4A124.mat
+       22,819,555  EnduranceTest/E4A130.mat
+       22,819,497  EnduranceTest/E4A134.mat
+       22,819,033  EnduranceTest/E4A140.mat
+       22,818,606  EnduranceTest/E4A146.mat
+       22,819,695  EnduranceTest/E4A149.mat
+       22,818,900  EnduranceTest/E4A155.mat
+       22,818,098  EnduranceTest/E4A161.mat
+       22,820,039  EnduranceTest/E4A163.mat
+       22,818,425  EnduranceTest/E4A169.mat
+       22,817,699  EnduranceTest/E4A175.mat
+       22,820,771  EnduranceTest/E4A183.mat
+       22,818,138  EnduranceTest/E4A186.mat
+       22,816,126  EnduranceTest/E4A189.mat
+       22,819,431  EnduranceTest/E4A191.mat
+       22,815,907  EnduranceTest/E4A194.mat
+       22,815,265  EnduranceTest/E4A197.mat
+       22,818,432  EnduranceTest/E4A199.mat
+       22,816,264  EnduranceTest/E4A202.mat
+       22,815,050  EnduranceTest/E4A205.mat
+       22,819,469  EnduranceTest/E4A207.mat
+       22,817,667  EnduranceTest/E4A209.mat
+       22,817,860  EnduranceTest/E4A210.mat
+       22,815,908  EnduranceTest/E4A213.mat
+       22,820,431  EnduranceTest/E4A216.mat
+       22,815,282  EnduranceTest/E4A222.mat
+       22,822,750  EnduranceTest/E4A225.mat
+       22,819,270  EnduranceTest/E4A228.mat
+     ... last: EnduranceTest/FileNamesEndurance.mat
+   sample member EnduranceTest/FileNamesEndurance.mat:
+    FileNamesEndurance: (66,) <U11
+   sample member EnduranceTest/E4A_093.mat:
+    E4A_093: (819200, 6) float64

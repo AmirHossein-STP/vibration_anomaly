@@ -1,0 +1,1671 @@
+== jnu
+  source github_tree ClarkGableWang/JNU-Bearing-Dataset: 13 files, 0.08 GB
+  extensions: {'.csv': 12, '.md': 1}
+       4,329,871  ib1000_2.csv
+       4,360,380  ib600_2.csv
+       4,385,354  ib800_2.csv
+      12,754,576  n1000_3_2.csv
+      13,619,397  n600_3_2.csv
+      12,914,313  n800_3_2.csv
+       4,257,863  ob1000_2.csv
+       4,493,623  ob600_2.csv
+       4,300,587  ob800_2.csv
+             540  readme.md
+       4,225,755  tb1000_2.csv
+       4,506,334  tb600_2.csv
+       4,437,160  tb800_2.csv
+   sample ib1000_2.csv:
+    lines=500500
+    | 0.21979
+    | 0.00625
+    | -0.47708
+    | 0.014167
+    | -0.19271
+    | -0.27646
+   sample ib600_2.csv:
+    lines=500500
+    | -0.00675
+    | -0.082917
+    | -0.2385
+    | 0.0075833
+    | -0.0745
+    | -0.19283
+   sample ib800_2.csv:
+    lines=500500
+    | -0.19312
+    | -0.13604
+    | -0.045417
+    | -0.059167
+    | -0.21438
+    | -0.19729
+   sample n1000_3_2.csv:
+    lines=1501500
+    | -0.018083
+    | 0.062417
+    | -0.11025
+    | 0.161
+    | -0.08475
+    | -0.0046667
+   sample n600_3_2.csv:
+    lines=1501500
+    | 0.0034583
+    | -0.00054167
+    | -0.032458
+    | -0.011792
+    | 0.037875
+    | 0.11188
+   sample n800_3_2.csv:
+    lines=1501500
+    | 0.04975
+    | 0.01175
+    | -0.15375
+    | -0.15642
+    | 0.44617
+    | -0.47233
+   sample ob1000_2.csv:
+    lines=500500
+    | 0.22417
+    | -0.18583
+    | -0.18417
+    | 0.1275
+    | -0.037083
+    | 0.055833
+   sample ob600_2.csv:
+    lines=500500
+    | -0.073333
+    | -0.15188
+    | -0.11563
+    | -0.14083
+    | -0.16771
+    | -0.097292
+   sample ob800_2.csv:
+    lines=500500
+    | -0.13583
+    | 0.0029167
+    | -0.040833
+    | -0.10917
+    | -0.077083
+    | -0.16917
+   sample readme.md:
+    Bearing fault dataset collected by Jiangnan University. The test rig uses the PCB MA352A60 acceleration sensor to collect vibration signals in the vertical direction. The sampling frequency is 50 kHz,
+   sample tb1000_2.csv:
+    lines=500500
+    | 0.10917
+    | 0.10792
+    | 0.22917
+    | 0.10833
+    | -0.07625
+    | 0.0875
+   sample tb600_2.csv:
+    lines=500500
+    | -0.00125
+    | 0.0035417
+    | 0.010417
+    | 0.12854
+    | 0.022292
+    | 0.0079167
+   sample tb800_2.csv:
+    lines=500500
+    | -0.18604
+    | -0.12792
+    | -0.125
+    | -0.15167
+    | -0.022708
+    | 0.0035417
+== dlr
+  source mendeley chwhh9n3bf: 28 files, 0.16 GB
+  extensions: {'.mat': 28}
+       5,906,724  N5k_500_0.0.mat
+       5,973,513  N5k_500_1.0_inner.mat
+       5,964,395  N5k_500_1.4_outer.mat
+       5,974,140  N5k_500_2.1_inner.mat
+       5,971,338  N5k_500_2.4_outer.mat
+       5,974,131  N5k_500_3.8_inner.mat
+       5,962,589  N5k_500_4.0_outer.mat
+       5,662,699  N5k_60_0.0.mat
+       5,810,100  N5k_60_1.0_inner.mat
+       5,755,054  N5k_60_1.4_outer.mat
+       5,785,961  N5k_60_2.1_inner.mat
+       5,809,173  N5k_60_2.4_outer.mat
+       5,852,630  N5k_60_3.8_inner.mat
+       5,838,475  N5k_60_4.0_outer.mat
+       5,936,327  N8.8k_500_0.0.mat
+       5,967,833  N8.8k_500_1.0_inner.mat
+       5,971,783  N8.8k_500_1.4_outer.mat
+       5,976,191  N8.8k_500_2.1_inner.mat
+       5,963,708  N8.8k_500_2.4_outer.mat
+       5,969,054  N8.8k_500_3.8_inner.mat
+       5,971,955  N8.8k_500_4.0_outer.mat
+       5,673,526  N8.8k_60_0.0.mat
+       5,800,001  N8.8k_60_1.0_inner.mat
+       5,765,772  N8.8k_60_1.4_outer.mat
+       5,805,154  N8.8k_60_2.1_inner.mat
+       5,758,445  N8.8k_60_2.4_outer.mat
+       5,812,828  N8.8k_60_3.8_inner.mat
+       5,760,278  N8.8k_60_4.0_outer.mat
+   sample N5k_500_0.0.mat:
+    y_ini: (1, 768000) float64
+   sample N5k_60_0.0.mat:
+    y_ini: (1, 768000) float64
+   sample N8.8k_500_0.0.mat:
+    y_ini: (1, 768000) float64
+   sample N8.8k_60_0.0.mat:
+    y_ini: (1, 768000) float64
+== pla
+  source mendeley yrms2v89p7: 64 files, 1.19 GB
+  extensions: {'.csv': 64}
+      18,501,922  BF_1200.csv
+      18,266,886  BF_1800.csv
+      18,574,904  BF_200-2400-200.csv
+      18,125,068  BF_2400.csv
+      18,754,014  CF_1200.csv
+      18,478,386  CF_1800.csv
+      18,643,651  CF_200-2400-200.csv
+      18,272,359  CF_2400.csv
+      19,046,762  eccentric gear_1200.csv
+      18,572,646  eccentric gear_1800.csv
+      18,700,474  eccentric gear_200-2400-200.csv
+      18,269,639  eccentric gear_2400.csv
+      18,182,092  gear surface wear_1200.csv
+      18,474,777  gear surface wear_1800.csv
+      18,731,632  gear surface wear_200-2400-200.csv
+      18,226,828  gear surface wear_2400.csv
+      18,976,224  gear tooth break_1200.csv
+      18,510,568  gear tooth break_1800.csv
+      18,732,260  gear tooth break_200-2400-200.csv
+      18,206,645  gear tooth break_2400.csv
+      19,036,765  IF_1200.csv
+      18,624,426  IF_1800.csv
+      18,854,500  IF_200-2400-200.csv
+      18,364,473  IF_2400.csv
+      19,020,825  IF+eccentric gear_1200.csv
+      18,695,979  IF+eccentric gear_1800.csv
+      18,832,499  IF+eccentric gear_200-2400-200.csv
+      18,334,960  IF+eccentric gear_2400.csv
+      18,761,626  IF+gear surface wear_1200.csv
+      18,749,828  IF+gear surface wear_1800.csv
+      19,016,885  IF+gear surface wear_200-2400-200.csv
+      18,384,039  IF+gear surface wear_2400.csv
+      18,518,578  IF+gear tooth break_1200.csv
+      18,567,248  IF+gear tooth break_1800.csv
+      18,685,530  IF+gear tooth break_200-2400-200.csv
+      18,242,670  IF+gear tooth break_2400.csv
+      18,799,655  IF+OF_1200.csv
+      18,377,406  IF+OF_1800.csv
+      18,565,625  IF+OF_200-2400-200.csv
+      18,148,107  IF+OF_2400.csv
+      18,766,158  Normal_1200.csv
+      18,640,705  normal_1200.csv
+      18,824,400  Normal_1800.csv
+      18,382,427  normal_1800.csv
+      18,813,955  Normal_200-2400-200.csv
+      18,606,409  normal_200-2400-200.csv
+      18,436,126  Normal_2400.csv
+      18,017,151  normal_2400.csv
+      18,595,534  OF_1200.csv
+      18,294,479  OF_1800.csv
+      18,553,286  OF_200-2400-200.csv
+      18,090,594  OF_2400.csv
+      18,901,458  OF+eccentric gear_1200.csv
+      18,553,312  OF+eccentric gear_1800.csv
+      18,717,808  OF+eccentric gear_200-2400-200.csv
+      18,283,879  OF+eccentric gear_2400.csv
+      18,812,122  OF+gear surface wear_1200.csv
+      18,568,378  OF+gear surface wear_1800.csv
+      18,687,907  OF+gear surface wear_200-2400-200.csv
+      18,330,751  OF+gear surface wear_2400.csv
+   ... 4 more; last: OF+gear tooth break_2400.csv
+   sample BF_1200.csv:
+    lines=480001
+    | Time(s);CH 1;CH 2;CH 3;
+    | 0;0.10874;-0.052589;0.15399;
+    | 6.2500003E-5;0.034588;-0.0066536;-0.093058;
+    | 0.00012500001;0.058384;-0.02047;-0.42506;
+    | 0.0001875;-0.11449;-0.00049862;-0.22318;
+    | 0.00025000001;-0.0022159;0.0067145;-0.15489;
+   sample IF_1800.csv:
+    lines=480001
+    | Time(s);CH 1;CH 2;CH 3;
+    | 0;0.27913;-0.1561;-0.069329;
+    | 6.2500003E-5;0.21132;0.073628;0.029426;
+    | 0.00012500001;0.17027;-0.039767;-0.030299;
+    | 0.0001875;0.063966;-0.047019;-0.062293;
+    | 0.00025000001;0.04181;0.0083562;0.021124;
+   sample Normal_1800.csv:
+    lines=480001
+    | Time(s);CH 1;CH 2;CH 3;
+    | 0;0.032145;-0.007319;0.047119;
+    | 6.2500003E-5;0.1447;0.010326;0.14262;
+    | 0.00012500001;-0.057556;-0.010515;0.059174;
+    | 0.0001875;0.00649;-0.0072481;0.1076;
+    | 0.00025000001;-0.051368;-0.024877;0.029649;
+== sqv
+  source github_tree shenliuuu/SQ-dataset-with-variable-speed-for-fault-diagnosis: 121 files, 1.97 GB
+  extensions: {'.txt': 107, '.md': 1, '.jpg': 6, '.png': 3, '.py': 2, '.csv': 2}
+      15,453,501  IF_1/REC3597_ch2.txt
+      15,314,999  IF_1/REC3597_ch3.txt
+      15,453,131  IF_1/REC3598_ch2.txt
+      15,332,642  IF_1/REC3598_ch3.txt
+      15,445,583  IF_1/REC3599_ch2.txt
+      15,337,276  IF_1/REC3599_ch3.txt
+      25,720,876  IF_1/REC3600_ch2.txt
+      25,536,998  IF_1/REC3600_ch3.txt
+      25,717,398  IF_1/REC3601_ch2.txt
+      25,546,668  IF_1/REC3601_ch3.txt
+      25,719,181  IF_1/REC3602_ch2.txt
+      25,549,613  IF_1/REC3602_ch3.txt
+       1,266,961  IF_1/REC3603_ch2.txt
+       1,288,670  IF_1/REC3603_ch3.txt
+       8,581,396  IF_1/REC3604_ch2.txt
+       8,509,763  IF_1/REC3604_ch3.txt
+       8,594,578  IF_1/REC3605_ch2.txt
+       8,540,098  IF_1/REC3605_ch3.txt
+       8,580,637  IF_1/REC3606_ch2.txt
+       8,535,022  IF_1/REC3606_ch3.txt
+      15,447,222  IF_2/REC3619_ch2.txt
+      15,308,808  IF_2/REC3619_ch3.txt
+      15,442,951  IF_2/REC3620_ch2.txt
+      15,328,904  IF_2/REC3620_ch3.txt
+      15,445,578  IF_2/REC3621_ch2.txt
+      15,331,119  IF_2/REC3621_ch3.txt
+      25,732,001  IF_2/REC3623_ch2.txt
+      25,526,983  IF_2/REC3623_ch3.txt
+      25,729,646  IF_2/REC3624_ch2.txt
+      25,550,974  IF_2/REC3624_ch3.txt
+      25,722,212  IF_2/REC3625_ch2.txt
+      25,545,701  IF_2/REC3625_ch3.txt
+       8,573,162  IF_2/REC3626_ch2.txt
+       8,527,391  IF_2/REC3626_ch3.txt
+       8,578,638  IF_2/REC3627_ch2.txt
+       8,541,209  IF_2/REC3627_ch3.txt
+       8,581,706  IF_2/REC3628_ch2.txt
+       8,520,685  IF_2/REC3628_ch3.txt
+      17,159,496  IF_3/REC3532_ch2.txt
+      17,049,758  IF_3/REC3532_ch3.txt
+      17,173,473  IF_3/REC3533_ch2.txt
+      17,068,822  IF_3/REC3533_ch3.txt
+      17,164,423  IF_3/REC3534_ch2.txt
+      17,046,858  IF_3/REC3534_ch3.txt
+      25,724,517  IF_3/REC3535_ch2.txt
+      25,541,290  IF_3/REC3535_ch3.txt
+      25,723,460  IF_3/REC3536_ch2.txt
+      25,546,235  IF_3/REC3536_ch3.txt
+      25,712,009  IF_3/REC3537_ch2.txt
+      25,523,324  IF_3/REC3537_ch3.txt
+      15,454,502  NC/REC3642_ch2.txt
+      15,314,897  NC/REC3642_ch3.txt
+      15,446,763  NC/REC3643_ch2.txt
+      15,320,570  NC/REC3643_ch3.txt
+      15,432,026  NC/REC3644_ch2.txt
+      15,273,650  NC/REC3644_ch3.txt
+      25,728,141  NC/REC3645_ch2.txt
+      25,528,579  NC/REC3645_ch3.txt
+      25,707,929  NC/REC3646_ch2.txt
+      25,554,611  NC/REC3646_ch3.txt
+   ... 61 more; last: SpeedExtraction/time.csv
+   sample IF_1/REC3597_ch2.txt:
+    lines=460816
+    | Software Used:	Crystal Instruments EDM software Ver.3.1.5.6
+    | Instrument Used:	CoCo
+    | Test Notes:	Default Test
+    | Data Acquisition Time:	2015/10/30 21:19:26
+    | Signal Exported Time:	2015/10/30 21:34:22
+    | User:	Unknown User
+   sample IF_2/REC3627_ch3.txt:
+    lines=256016
+    | Software Used:	Crystal Instruments EDM software Ver.3.1.5.6
+    | Instrument Used:	CoCo
+    | Test Notes:	Default Test
+    | Data Acquisition Time:	2015/10/30 22:13:50
+    | Signal Exported Time:	2015/10/30 23:42:45
+    | User:	Unknown User
+   sample OF_1/REC3514_ch2.txt:
+    lines=512016
+    | Software Used:	Crystal Instruments EDM software Ver.3.1.5.6
+    | Instrument Used:	CoCo
+    | Test Notes:	Default Test
+    | Data Acquisition Time:	2015/10/24 20:10:10
+    | Signal Exported Time:	2015/10/26 19:01:09
+    | User:	Unknown User
+== sdust
+  source github_tree JRWang-SDUST/SDUST-Dataset: 871 files, 36.39 GB
+  extensions: {'(none)': 1, '.md': 1, '.pdf': 1, '.mat': 867, '.m': 1}
+              66  .gitattributes
+             109  README.md
+         678,359  山东科技大学(SDUST)轴承齿轮数据集介绍.pdf
+      50,394,280  轴承数据集/IF0.2/IF0.2 1000 0.mat
+      50,394,280  轴承数据集/IF0.2/IF0.2 1000 20.mat
+      50,394,280  轴承数据集/IF0.2/IF0.2 1000 40.mat
+      50,394,280  轴承数据集/IF0.2/IF0.2 1000 60.mat
+      50,394,328  轴承数据集/IF0.2/IF0.2 1000~2000 0.mat
+      50,394,328  轴承数据集/IF0.2/IF0.2 1000~2000 20.mat
+      50,394,328  轴承数据集/IF0.2/IF0.2 1000~2000 40.mat
+      50,394,328  轴承数据集/IF0.2/IF0.2 1000~2000 60.mat
+      50,394,280  轴承数据集/IF0.2/IF0.2 1500 0.mat
+      50,394,280  轴承数据集/IF0.2/IF0.2 1500 20.mat
+      50,394,280  轴承数据集/IF0.2/IF0.2 1500 40.mat
+      50,394,280  轴承数据集/IF0.2/IF0.2 1500 60.mat
+      50,394,328  轴承数据集/IF0.2/IF0.2 1500~2500 0.mat
+      50,394,328  轴承数据集/IF0.2/IF0.2 1500~2500 20.mat
+      50,394,328  轴承数据集/IF0.2/IF0.2 1500~2500 40.mat
+      50,394,328  轴承数据集/IF0.2/IF0.2 1500~2500 60.mat
+      50,394,280  轴承数据集/IF0.2/IF0.2 1797 0.mat
+      50,394,280  轴承数据集/IF0.2/IF0.2 1800 0.mat
+      50,394,280  轴承数据集/IF0.2/IF0.2 1800 20.mat
+      50,394,280  轴承数据集/IF0.2/IF0.2 1800 40.mat
+      50,394,280  轴承数据集/IF0.2/IF0.2 1800 60.mat
+      50,394,280  轴承数据集/IF0.2/IF0.2 2000 0.mat
+      50,394,280  轴承数据集/IF0.2/IF0.2 2000 20.mat
+      50,394,280  轴承数据集/IF0.2/IF0.2 2000 40.mat
+      50,394,280  轴承数据集/IF0.2/IF0.2 2000 60.mat
+      50,394,280  轴承数据集/IF0.2/IF0.2 2500 0.mat
+      50,394,280  轴承数据集/IF0.2/IF0.2 2500 20.mat
+      50,394,280  轴承数据集/IF0.2/IF0.2 2500 40.mat
+      50,394,280  轴承数据集/IF0.2/IF0.2 2500 60.mat
+      50,394,280  轴承数据集/IF0.2/IF0.2 3000 0.mat
+      50,394,280  轴承数据集/IF0.2/IF0.2 3000 20.mat
+      50,394,280  轴承数据集/IF0.2/IF0.2 3000 40.mat
+      50,394,280  轴承数据集/IF0.2/IF0.2 3000 60.mat
+      50,394,328  轴承数据集/IF0.2/IF0.2 800~1500 0.mat
+      50,394,328  轴承数据集/IF0.2/IF0.2 800~1500 20.mat
+      50,394,328  轴承数据集/IF0.2/IF0.2 800~1500 40.mat
+      50,394,328  轴承数据集/IF0.2/IF0.2 800~1500 60.mat
+             179  轴承数据集/IF0.2/untitled.m
+      50,394,280  轴承数据集/IF0.4/IF0.4 1000 0.mat
+      50,394,280  轴承数据集/IF0.4/IF0.4 1000 20.mat
+      50,394,280  轴承数据集/IF0.4/IF0.4 1000 40.mat
+      50,394,280  轴承数据集/IF0.4/IF0.4 1000 60.mat
+      50,394,328  轴承数据集/IF0.4/IF0.4 1000~2000 0.mat
+      50,394,328  轴承数据集/IF0.4/IF0.4 1000~2000 20.mat
+      50,394,328  轴承数据集/IF0.4/IF0.4 1000~2000 40.mat
+      50,394,328  轴承数据集/IF0.4/IF0.4 1000~2000 60.mat
+      50,394,280  轴承数据集/IF0.4/IF0.4 1500 0.mat
+      50,394,280  轴承数据集/IF0.4/IF0.4 1500 20.mat
+      50,394,280  轴承数据集/IF0.4/IF0.4 1500 40.mat
+      50,394,280  轴承数据集/IF0.4/IF0.4 1500 60.mat
+      50,394,328  轴承数据集/IF0.4/IF0.4 1500~2500 0.mat
+      50,394,328  轴承数据集/IF0.4/IF0.4 1500~2500 20.mat
+      50,394,328  轴承数据集/IF0.4/IF0.4 1500~2500 40.mat
+      50,394,328  轴承数据集/IF0.4/IF0.4 1500~2500 60.mat
+      50,394,280  轴承数据集/IF0.4/IF0.4 1797 0.mat
+      50,394,280  轴承数据集/IF0.4/IF0.4 1800 0.mat
+      50,394,280  轴承数据集/IF0.4/IF0.4 1800 20.mat
+   ... 811 more; last: 齿轮数据集/行星磨损/planetraywear flu flu 2.mat
+   sample 轴承数据集/IF0.2/IF0.2 1000 0.mat:
+    Signal: (1, 1) [('x_values', 'O'), ('y_values', 'O'), ('function_record', 'O')]
+      .x_values: (1, 1) [('start_value', 'O'), ('increment', 'O'), ('number_of_values', 'O'), ('quantity', 'O')] = [(array([[1.16187548e-05]]), array([[3.90625e-05]]), array([[1049600]], dtype=int32), array([[(array(['s'], dtype='<U1'), array([[(array([[0]], dtype=uint8), array([[1]], dtype=uint8), array([[1]], dtype=uint8))]],
+               dtype=[('offset', 'O'), ('factor', 'O'), ('log_reference', 'O')]), array([[(array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['LENGTH'], dtype='<U6')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['ANGLE'], dtype='<U5')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['MASS'], dtype='<U4')),
+                 (array([[1]], dtype=uint8), array([[1]], dtype=uint8), array(['TIME'], dtype='<U4')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['CURRENT'], dtype='<U7')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['LIGHT'], dtype='<U5')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['TEMPERATURE'], dtype='<U11')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['MOLCULAR_AMOUNT'], dtype='<U15'))]],
+               dtype=[('num', 'O'), ('den', 'O'), ('quantity', 'O')]), array(['Data saved by Test.Lab in MKS'], dtype='<U29'))                                                   ]],
+       dtype=[('label', 'O'), ('unit_transformation', 'O'), ('quantity_terms', 'O'), ('info', 'O')]))                                                                                                                 ]
+      .y_values: (1, 1) [('values', 'O'), ('quantity', 'O')] = [(array([[ 0.125704  ,  1.10946974, -0.51583713,  0.08623052,  0.16535775,
+          0.08044431],
+        [-0.377112  ,  0.93195458, -0.55882355,  0.08623052, -0.16535775,
+         -0.12066647],
+        [-0.08380267,  0.66568184, -0.38687784,  0.04311526,  0.08267888,
+          0.16088862],
+        ...,
+        [ 0.46091466, -0.22189395, -0.77375569,  0.3018068 , -0.45473381,
+          0.04022216],
+        [ 0.54471733, -0.48816669, -0.85972854,  0.51738309, -0.62009156,
+          0.28155509],
+        [ 0.251408  , -0.75443942, -0.81674212,  0.47426783, -0.62009156,
+          0.44244371]]), array([[(array(['g'], dtype='<U1'), array([[(array([[0]], dtype=uint8), array([[0.10197162]]), array([[1]], dtype=uint8))]],
+               dtype=[('offset', 'O'), ('factor', 'O'), ('log_reference', 'O')]), array([[(array([[1]], dtype=uint8), array([[1]], dtype=uint8), array(['LENGTH'], dtype='<U6')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['ANGLE'], dtype='<U5')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['MASS'], dtype='<U4')),
+                 (array([[-2]], dtype=int16), array([[1]], dtype=uint8), array(['TIME'], dtype='<U4')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['CURRENT'], dtype='<U7')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['LIGHT'], dtype='<U5')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['TEMPERATURE'], dtype='<U11')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['MOLCULAR_AMOUNT'], dtype='<U15'))]],
+               dtype=[('num', 'O'), ('den', 'O'), ('quantity', 'O')]), array(['Data saved by Test.Lab in MKS'], dtype='<U29'))                                                   ]],
+       dtype=[('label', 'O'), ('unit_transformation', 'O'), ('quantity_terms', 'O'), ('info', 'O')]))                                                                               ]
+      .function_record: (1, 1) [('TL_export_properties_annotation', 'O'), ('average', 'O'), ('memo', 'O'), ('energy_amplitude_transform', 'O'), ('primary_channel', 'O'), ('weighting', 'O'), ('last_modification_time', 'O'), ('creation_time', 'O'), ('type', 'O'), ('name', 'O')] = [(array([[(array([[array(['Vibration'], dtype='<U9'),
+                 array(['Vibration'], dtype='<U9'),
+                 array(['Vibration'], dtype='<U9'),
+                 array(['Vibration'], dtype='<U9'),
+                 array(['Vibration'], dtype='<U9'),
+                 array(['Vibration'], dtype='<U9')]], dtype=object), array([[array(['2021-12-15 03:37:23 ms 732.691'], dtype='<U30'),
+                 array(['2021-12-15 03:37:23 ms 732.691'], dtype='<U30'),
+                 array(['2021-12-15 03:37:23 ms 732.691'], dtype='<U30'),
+                 array(['2021-12-15 03:37:23 ms 732.691'], dtype='<U30'),
+                 array(['2021-12-15 03:37:23 ms 732.691'], dtype='<U30'),
+                 array(['2021-12-15 03:37:23 ms 732.691'], dtype='<U30')]],
+               dtype=object), array([[array(['IF0.2 1000 0 1'], dtype='<U14'),
+                 array(['IF0.2 1000 0 1'], dtype='<U14'),
+                 array(['IF0.2 1000 0 1'], dtype='<U14'),
+                 array(['IF0.2 1000 0 1'], dtype='<U14'),
+                 array(['IF0.2 1000 0 1'], dtype='<U14'),
+                 array(['IF0.2 1000 0 1'], dtype='<U14')]], dtype=object), array([[array(['bearing20211214'], dtype='<U15'),
+                 array(['bearing20211214'], dtype='<U15'),
+                 array(['bearing20211214'], dtype='<U15'),
+                 array(['bearing20211214'], dtype='<U15'),
+                 array(['bearing20211214'], dtype='<U15'),
+                 array(['bearing20211214'], dtype='<U15')]], dtype=object), array([[array(['bearing20211214'], dtype='<U15'),
+                 array(['bearing20211214'], dtype='<U15'),
+                 array(['bearing20211214'], dtype='<U15'),
+                 array(['bearing20211214'], dtype='<U15'),
+                 array(['bearing20211214'], dtype='<U15'),
+                 array(['bearing20211214'], dtype='<U15')]], dtype=object))                                                          ]],
+       dtype=[('channel_group', 'O'), ('absolute_time', 'O'), ('run_name', 'O'), ('section_name', 'O'), ('project_name', 'O')]), array([[(array([[array([[0]], dtype=uint8), array([[0]], dtype=uint8),
+                 array([[0]], dtype=uint8), array([[0]], dtype=uint8),
+                 array([[0]], dtype=uint8), array([[0]], dtype=uint8)]],
+               dtype=object), array([[array(['UNKNOWN'], dtype='<U7'), array(['UNKNOWN'], dtype='<U7'),
+                 array(['UNKNOWN'], dtype='<U7'), array(['UNKNOWN'], dtype='<U7'),
+                 array(['UNKNOWN'], dtype='<U7'), array(['UNKNOWN'], dtype='<U7')]],
+               dtype=object), array([[array([[0]], dtype=uint8), array([[0]], dtype=uint8),
+                 array([[0]], dtype=uint8), array([[0]], dtype=uint8),
+                 array([[0]], dtype=uint8), array([[0]], dtype=uint8)]],
+               dtype=object))                                                                          ]],
+       dtype=[('nr_of_averages', 'O'), ('type', 'O'), ('parameter', 'O')]), array([[array([], dtype='<U1'), array([], dtype='<U1'),
+         array([], dtype='<U1'), array([], dtype='<U1'),
+         array([], dtype='<U1'), array([], dtype='<U1')]], dtype=object), array([[(array([[(array([[array(['UNKNOWN'], dtype='<U7'), array(['UNKNOWN'], dtype='<U7'),
+                         array(['UNKNOWN'], dtype='<U7'), array(['UNKNOWN'], dtype='<U7'),
+                         array(['UNKNOWN'], dtype='<U7'), array(['UNKNOWN'], dtype='<U7')]],
+                       dtype=object), array([[array([[0]], dtype=uint8), array([[0]], dtype=uint8),
+                         array([[0]], dtype=uint8), array([[0]], dtype=uint8),
+                         array([[0]], dtype=uint8), array([[0]], dtype=uint8)]],
+                       dtype=object))                                                              ]],
+               dtype=[('type', 'O'), ('parameter', 'O')]),)                                           ]],
+       dtype=[('windows', 'O')]), array([[(array([[array([[6]], dtype=uint8), array([[5]], dtype=uint8),
+                 array([[4]], dtype=uint8), array([[3]], dtype=uint8),
+                 array([[2]], dtype=uint8), array([[1]], dtype=uint8)]],
+               dtype=object), array([[array(['zcjshang:+Z'], dtype='<U11'),
+                 array(['zcjshang:+Y'], dtype='<U11'),
+                 array(['zcjshang:+X'], dtype='<U11'),
+                 array(['zcjxia:+Z'], dtype='<U9'),
+                 array(['zcjxia:+Y'], dtype='<U9'),
+                 array(['zcjxia:+X'], dtype='<U9')]], dtype=object))       ]],
+       dtype=[('id', 'O'), ('label', 'O')]), array([[array(['NONE'], dtype='<U4'), array(['NONE'], dtype='<U4'),
+         array(['NONE'], dtype='<U4'), array(['NONE'], dtype='<U4'),
+         array(['NONE'], dtype='<U4'), array(['NONE'], dtype='<U4')]],
+       dtype=object), array([[array(['2021/12/15 11:37:25'], dtype='<U19'),
+         array(['2021/12/15 11:37:25'], dtype='<U19'),
+         array(['2021/12/15 11:37:25'], dtype='<U19'),
+         array(['2021/12/15 11:37:25'], dtype='<U19'),
+         array(['2021/12/15 11:37:25'], dtype='<U19'),
+         array(['2021/12/15 11:37:25'], dtype='<U19')]], dtype=object), array([[array(['2021/12/15 11:37:25'], dtype='<U19'),
+         array(['2021/12/15 11:37:25'], dtype='<U19'),
+         array(['2021/12/15 11:37:25'], dtype='<U19'),
+         array(['2021/12/15 11:37:25'], dtype='<U19'),
+         array(['2021/12/15 11:37:25'], dtype='<U19'),
+         array(['2021/12/15 11:37:25'], dtype='<U19')]], dtype=object), array(['Signal'], dtype='<U6'), array([[array(['6:zcjshang:+Z'], dtype='<U13'),
+         array(['5:zcjshang:+Y'], dtype='<U13'),
+         array(['4:zcjshang:+X'], dtype='<U13'),
+         array(['3:zcjxia:+Z'], dtype='<U11'),
+         array(['2:zcjxia:+Y'], dtype='<U11'),
+         array(['1:zcjxia:+X'], dtype='<U11')]], dtype=object))                                                                                                                                        ]
+   sample 轴承数据集/RF0.2/RF0.2 1800 40.mat:
+    Signal: (1, 1) [('x_values', 'O'), ('y_values', 'O'), ('function_record', 'O')]
+      .x_values: (1, 1) [('start_value', 'O'), ('increment', 'O'), ('number_of_values', 'O'), ('quantity', 'O')] = [(array([[1.89924521e-05]]), array([[3.90625e-05]]), array([[1049600]], dtype=int32), array([[(array(['s'], dtype='<U1'), array([[(array([[0]], dtype=uint8), array([[1]], dtype=uint8), array([[1]], dtype=uint8))]],
+               dtype=[('offset', 'O'), ('factor', 'O'), ('log_reference', 'O')]), array([[(array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['LENGTH'], dtype='<U6')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['ANGLE'], dtype='<U5')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['MASS'], dtype='<U4')),
+                 (array([[1]], dtype=uint8), array([[1]], dtype=uint8), array(['TIME'], dtype='<U4')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['CURRENT'], dtype='<U7')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['LIGHT'], dtype='<U5')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['TEMPERATURE'], dtype='<U11')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['MOLCULAR_AMOUNT'], dtype='<U15'))]],
+               dtype=[('num', 'O'), ('den', 'O'), ('quantity', 'O')]), array(['Data saved by Test.Lab in MKS'], dtype='<U29'))                                                   ]],
+       dtype=[('label', 'O'), ('unit_transformation', 'O'), ('quantity_terms', 'O'), ('info', 'O')]))                                                                                                                 ]
+      .y_values: (1, 1) [('values', 'O'), ('quantity', 'O')] = [(array([[ 1.04753332, -1.33136369,  0.73076926, -0.25869155, -0.9921465 ,
+         -0.44244371],
+        [-0.79612532, -0.79881821,  0.4728507 , -1.63837979, -0.661431  ,
+         -0.88488742],
+        [-0.67042133,  0.26627274,  0.17194571,  1.81084082,  0.04133944,
+         -0.60333233],
+        ...,
+        [-0.251408  , -2.04142432, -0.25791856,  0.86230515,  0.24803663,
+          0.20111078],
+        [-0.125704  , -2.44083343,  0.9457014 ,  0.56049835,  0.12401831,
+          0.24133293],
+        [-0.71232266, -2.79586374,  2.02036208, -1.03476618, -0.24803663,
+          0.        ]]), array([[(array(['g'], dtype='<U1'), array([[(array([[0]], dtype=uint8), array([[0.10197162]]), array([[1]], dtype=uint8))]],
+               dtype=[('offset', 'O'), ('factor', 'O'), ('log_reference', 'O')]), array([[(array([[1]], dtype=uint8), array([[1]], dtype=uint8), array(['LENGTH'], dtype='<U6')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['ANGLE'], dtype='<U5')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['MASS'], dtype='<U4')),
+                 (array([[-2]], dtype=int16), array([[1]], dtype=uint8), array(['TIME'], dtype='<U4')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['CURRENT'], dtype='<U7')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['LIGHT'], dtype='<U5')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['TEMPERATURE'], dtype='<U11')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['MOLCULAR_AMOUNT'], dtype='<U15'))]],
+               dtype=[('num', 'O'), ('den', 'O'), ('quantity', 'O')]), array(['Data saved by Test.Lab in MKS'], dtype='<U29'))                                                   ]],
+       dtype=[('label', 'O'), ('unit_transformation', 'O'), ('quantity_terms', 'O'), ('info', 'O')]))                                                                               ]
+      .function_record: (1, 1) [('TL_export_properties_annotation', 'O'), ('average', 'O'), ('memo', 'O'), ('energy_amplitude_transform', 'O'), ('primary_channel', 'O'), ('weighting', 'O'), ('last_modification_time', 'O'), ('creation_time', 'O'), ('type', 'O'), ('name', 'O')] = [(array([[(array([[array(['Vibration'], dtype='<U9'),
+                 array(['Vibration'], dtype='<U9'),
+                 array(['Vibration'], dtype='<U9'),
+                 array(['Vibration'], dtype='<U9'),
+                 array(['Vibration'], dtype='<U9'),
+                 array(['Vibration'], dtype='<U9')]], dtype=object), array([[array(['2021-12-16 01:49:04 ms 291.842'], dtype='<U30'),
+                 array(['2021-12-16 01:49:04 ms 291.842'], dtype='<U30'),
+                 array(['2021-12-16 01:49:04 ms 291.842'], dtype='<U30'),
+                 array(['2021-12-16 01:49:04 ms 291.842'], dtype='<U30'),
+                 array(['2021-12-16 01:49:04 ms 291.842'], dtype='<U30'),
+                 array(['2021-12-16 01:49:04 ms 291.842'], dtype='<U30')]],
+               dtype=object), array([[array(['RF0.2 1800 40'], dtype='<U13'),
+                 array(['RF0.2 1800 40'], dtype='<U13'),
+                 array(['RF0.2 1800 40'], dtype='<U13'),
+                 array(['RF0.2 1800 40'], dtype='<U13'),
+                 array(['RF0.2 1800 40'], dtype='<U13'),
+                 array(['RF0.2 1800 40'], dtype='<U13')]], dtype=object), array([[array(['bearing20211214'], dtype='<U15'),
+                 array(['bearing20211214'], dtype='<U15'),
+                 array(['bearing20211214'], dtype='<U15'),
+                 array(['bearing20211214'], dtype='<U15'),
+                 array(['bearing20211214'], dtype='<U15'),
+                 array(['bearing20211214'], dtype='<U15')]], dtype=object), array([[array(['bearing20211214'], dtype='<U15'),
+                 array(['bearing20211214'], dtype='<U15'),
+                 array(['bearing20211214'], dtype='<U15'),
+                 array(['bearing20211214'], dtype='<U15'),
+                 array(['bearing20211214'], dtype='<U15'),
+                 array(['bearing20211214'], dtype='<U15')]], dtype=object))                                                          ]],
+       dtype=[('channel_group', 'O'), ('absolute_time', 'O'), ('run_name', 'O'), ('section_name', 'O'), ('project_name', 'O')]), array([[(array([[array([[0]], dtype=uint8), array([[0]], dtype=uint8),
+                 array([[0]], dtype=uint8), array([[0]], dtype=uint8),
+                 array([[0]], dtype=uint8), array([[0]], dtype=uint8)]],
+               dtype=object), array([[array(['UNKNOWN'], dtype='<U7'), array(['UNKNOWN'], dtype='<U7'),
+                 array(['UNKNOWN'], dtype='<U7'), array(['UNKNOWN'], dtype='<U7'),
+                 array(['UNKNOWN'], dtype='<U7'), array(['UNKNOWN'], dtype='<U7')]],
+               dtype=object), array([[array([[0]], dtype=uint8), array([[0]], dtype=uint8),
+                 array([[0]], dtype=uint8), array([[0]], dtype=uint8),
+                 array([[0]], dtype=uint8), array([[0]], dtype=uint8)]],
+               dtype=object))                                                                          ]],
+       dtype=[('nr_of_averages', 'O'), ('type', 'O'), ('parameter', 'O')]), array([[array([], dtype='<U1'), array([], dtype='<U1'),
+         array([], dtype='<U1'), array([], dtype='<U1'),
+         array([], dtype='<U1'), array([], dtype='<U1')]], dtype=object), array([[(array([[(array([[array(['UNKNOWN'], dtype='<U7'), array(['UNKNOWN'], dtype='<U7'),
+                         array(['UNKNOWN'], dtype='<U7'), array(['UNKNOWN'], dtype='<U7'),
+                         array(['UNKNOWN'], dtype='<U7'), array(['UNKNOWN'], dtype='<U7')]],
+                       dtype=object), array([[array([[0]], dtype=uint8), array([[0]], dtype=uint8),
+                         array([[0]], dtype=uint8), array([[0]], dtype=uint8),
+                         array([[0]], dtype=uint8), array([[0]], dtype=uint8)]],
+                       dtype=object))                                                              ]],
+               dtype=[('type', 'O'), ('parameter', 'O')]),)                                           ]],
+       dtype=[('windows', 'O')]), array([[(array([[array([[6]], dtype=uint8), array([[5]], dtype=uint8),
+                 array([[4]], dtype=uint8), array([[3]], dtype=uint8),
+                 array([[2]], dtype=uint8), array([[1]], dtype=uint8)]],
+               dtype=object), array([[array(['zcjshang:+Z'], dtype='<U11'),
+                 array(['zcjshang:+Y'], dtype='<U11'),
+                 array(['zcjshang:+X'], dtype='<U11'),
+                 array(['zcjxia:+Z'], dtype='<U9'),
+                 array(['zcjxia:+Y'], dtype='<U9'),
+                 array(['zcjxia:+X'], dtype='<U9')]], dtype=object))       ]],
+       dtype=[('id', 'O'), ('label', 'O')]), array([[array(['NONE'], dtype='<U4'), array(['NONE'], dtype='<U4'),
+         array(['NONE'], dtype='<U4'), array(['NONE'], dtype='<U4'),
+         array(['NONE'], dtype='<U4'), array(['NONE'], dtype='<U4')]],
+       dtype=object), array([[array(['2021/12/16 09:49:05'], dtype='<U19'),
+         array(['2021/12/16 09:49:05'], dtype='<U19'),
+         array(['2021/12/16 09:49:05'], dtype='<U19'),
+         array(['2021/12/16 09:49:05'], dtype='<U19'),
+         array(['2021/12/16 09:49:05'], dtype='<U19'),
+         array(['2021/12/16 09:49:05'], dtype='<U19')]], dtype=object), array([[array(['2021/12/16 09:49:05'], dtype='<U19'),
+         array(['2021/12/16 09:49:05'], dtype='<U19'),
+         array(['2021/12/16 09:49:05'], dtype='<U19'),
+         array(['2021/12/16 09:49:05'], dtype='<U19'),
+         array(['2021/12/16 09:49:05'], dtype='<U19'),
+         array(['2021/12/16 09:49:05'], dtype='<U19')]], dtype=object), array(['Signal'], dtype='<U6'), array([[array(['6:zcjshang:+Z'], dtype='<U13'),
+         array(['5:zcjshang:+Y'], dtype='<U13'),
+         array(['4:zcjshang:+X'], dtype='<U13'),
+         array(['3:zcjxia:+Z'], dtype='<U11'),
+         array(['2:zcjxia:+Y'], dtype='<U11'),
+         array(['1:zcjxia:+X'], dtype='<U11')]], dtype=object))                                                                                                                                        ]
+   sample 齿轮数据集/太阳点蚀/sunpitting 2500 0-0.35A 2.mat:
+    n_Point7: (1, 1) [('x_values', 'O'), ('y_values', 'O'), ('function_record', 'O')]
+      .x_values: (1, 1) [('start_value', 'O'), ('increment', 'O'), ('number_of_values', 'O'), ('quantity', 'O')] = [(array([[1.73629103e-05]]), array([[1.953125e-05]]), array([[1075200]], dtype=int32), array([[(array(['s'], dtype='<U1'), array([[(array([[0]], dtype=uint8), array([[1]], dtype=uint8), array([[1]], dtype=uint8))]],
+               dtype=[('offset', 'O'), ('factor', 'O'), ('log_reference', 'O')]), array([[(array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['LENGTH'], dtype='<U6')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['ANGLE'], dtype='<U5')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['MASS'], dtype='<U4')),
+                 (array([[1]], dtype=uint8), array([[1]], dtype=uint8), array(['TIME'], dtype='<U4')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['CURRENT'], dtype='<U7')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['LIGHT'], dtype='<U5')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['TEMPERATURE'], dtype='<U11')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['MOLCULAR_AMOUNT'], dtype='<U15'))]],
+               dtype=[('num', 'O'), ('den', 'O'), ('quantity', 'O')]), array(['Data saved by Test.Lab in MKS'], dtype='<U29'))                                                   ]],
+       dtype=[('label', 'O'), ('unit_transformation', 'O'), ('quantity_terms', 'O'), ('info', 'O')]))                                                                                                                  ]
+      .y_values: (1, 1) [('values', 'O'), ('quantity', 'O')] = [(array([[-0.30340747, -0.20227164, -0.20227164, ...,  0.50567911,
+          0.60681493,  0.50567911]]), array([[(array(['Pa'], dtype='<U2'), array([[(array([[0]], dtype=uint8), array([[1]], dtype=uint8), array([[2.e-05]]))]],
+               dtype=[('offset', 'O'), ('factor', 'O'), ('log_reference', 'O')]), array([[(array([[-1]], dtype=int16), array([[1]], dtype=uint8), array(['LENGTH'], dtype='<U6')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['ANGLE'], dtype='<U5')),
+                 (array([[1]], dtype=uint8), array([[1]], dtype=uint8), array(['MASS'], dtype='<U4')),
+                 (array([[-2]], dtype=int16), array([[1]], dtype=uint8), array(['TIME'], dtype='<U4')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['CURRENT'], dtype='<U7')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['LIGHT'], dtype='<U5')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['TEMPERATURE'], dtype='<U11')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['MOLCULAR_AMOUNT'], dtype='<U15'))]],
+               dtype=[('num', 'O'), ('den', 'O'), ('quantity', 'O')]), array(['Data saved by Test.Lab in MKS'], dtype='<U29'))                                                    ]],
+       dtype=[('label', 'O'), ('unit_transformation', 'O'), ('quantity_terms', 'O'), ('info', 'O')]))                                                                                ]
+      .function_record: (1, 1) [('TL_export_properties_annotation', 'O'), ('average', 'O'), ('memo', 'O'), ('energy_amplitude_transform', 'O'), ('primary_channel', 'O'), ('weighting', 'O'), ('last_modification_time', 'O'), ('creation_time', 'O'), ('type', 'O'), ('name', 'O')] = [(array([[(array(['Acoustic'], dtype='<U8'), array(['2020-10-18 09:21:07 ms 948.855'], dtype='<U30'), array(['sunpitting 2500 0-0.35A 2'], dtype='<U25'), array(['20201017'], dtype='<U8'), array(['20201017gear'], dtype='<U12'))]],
+       dtype=[('channel_group', 'O'), ('absolute_time', 'O'), ('run_name', 'O'), ('section_name', 'O'), ('project_name', 'O')]), array([[(array([[0]], dtype=uint8), array(['UNKNOWN'], dtype='<U7'), array([[0]], dtype=uint8))]],
+       dtype=[('nr_of_averages', 'O'), ('type', 'O'), ('parameter', 'O')]), array([], dtype='<U1'), array([[(array([[(array(['UNKNOWN'], dtype='<U7'), array([[0]], dtype=uint8))]],
+               dtype=[('type', 'O'), ('parameter', 'O')]),)                      ]],
+       dtype=[('windows', 'O')]), array([[(array([[7]], dtype=uint8), array(['Point7'], dtype='<U6'))]],
+       dtype=[('id', 'O'), ('label', 'O')]), array(['NONE'], dtype='<U4'), array(['2020/10/18 17:21:09'], dtype='<U19'), array(['2020/10/18 17:21:09'], dtype='<U19'), array(['Signal'], dtype='<U6'), array(['7:Point7'], dtype='<U8'))]
+    Signal: (1, 1) [('x_values', 'O'), ('y_values', 'O'), ('function_record', 'O')]
+      .x_values: (1, 1) [('start_value', 'O'), ('increment', 'O'), ('number_of_values', 'O'), ('quantity', 'O')] = [(array([[1.73629103e-05]]), array([[3.90625e-05]]), array([[537600]], dtype=int32), array([[(array(['s'], dtype='<U1'), array([[(array([[0]], dtype=uint8), array([[1]], dtype=uint8), array([[1]], dtype=uint8))]],
+               dtype=[('offset', 'O'), ('factor', 'O'), ('log_reference', 'O')]), array([[(array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['LENGTH'], dtype='<U6')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['ANGLE'], dtype='<U5')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['MASS'], dtype='<U4')),
+                 (array([[1]], dtype=uint8), array([[1]], dtype=uint8), array(['TIME'], dtype='<U4')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['CURRENT'], dtype='<U7')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['LIGHT'], dtype='<U5')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['TEMPERATURE'], dtype='<U11')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['MOLCULAR_AMOUNT'], dtype='<U15'))]],
+               dtype=[('num', 'O'), ('den', 'O'), ('quantity', 'O')]), array(['Data saved by Test.Lab in MKS'], dtype='<U29'))                                                   ]],
+       dtype=[('label', 'O'), ('unit_transformation', 'O'), ('quantity_terms', 'O'), ('info', 'O')]))                                                                                                                ]
+      .y_values: (1, 1) [('values', 'O'), ('quantity', 'O')] = [(array([[  8.2350142 , -13.31129891,   4.82665866,  -6.4947066 ,
+         -20.23672805,  11.30543034],
+        [ -7.71763111,  -7.23440158,  -1.24688682, -12.02568254,
+         -17.13021278,   4.427602  ],
+        [-15.90953006,   1.36420144,  -4.62554789, -24.55418107,
+          -5.19231838,   5.07239841],
+        ...,
+        [  9.09731936,   4.67135645,   4.66577004,  17.80806648,
+          17.8846522 ,   6.66289621],
+        [  4.18217999,   6.69698889,   3.09710598,  21.07637044,
+          11.18345498,   6.44796407],
+        [ -7.84697689,   4.42331983,   1.85021915,  12.3608932 ,
+           1.50887885,   3.05203633]]), array([[(array(['g'], dtype='<U1'), array([[(array([[0]], dtype=uint8), array([[0.10197162]]), array([[1]], dtype=uint8))]],
+               dtype=[('offset', 'O'), ('factor', 'O'), ('log_reference', 'O')]), array([[(array([[1]], dtype=uint8), array([[1]], dtype=uint8), array(['LENGTH'], dtype='<U6')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['ANGLE'], dtype='<U5')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['MASS'], dtype='<U4')),
+                 (array([[-2]], dtype=int16), array([[1]], dtype=uint8), array(['TIME'], dtype='<U4')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['CURRENT'], dtype='<U7')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['LIGHT'], dtype='<U5')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['TEMPERATURE'], dtype='<U11')),
+                 (array([[0]], dtype=uint8), array([[1]], dtype=uint8), array(['MOLCULAR_AMOUNT'], dtype='<U15'))]],
+               dtype=[('num', 'O'), ('den', 'O'), ('quantity', 'O')]), array(['Data saved by Test.Lab in MKS'], dtype='<U29'))                                                   ]],
+       dtype=[('label', 'O'), ('unit_transformation', 'O'), ('quantity_terms', 'O'), ('info', 'O')]))                                                                               ]
+      .function_record: (1, 1) [('TL_export_properties_annotation', 'O'), ('average', 'O'), ('memo', 'O'), ('energy_amplitude_transform', 'O'), ('primary_channel', 'O'), ('weighting', 'O'), ('last_modification_time', 'O'), ('creation_time', 'O'), ('type', 'O'), ('name', 'O')] = [(array([[(array([[array(['Vibration'], dtype='<U9'),
+                 array(['Vibration'], dtype='<U9'),
+                 array(['Vibration'], dtype='<U9'),
+                 array(['Vibration'], dtype='<U9'),
+                 array(['Vibration'], dtype='<U9'),
+                 array(['Vibration'], dtype='<U9')]], dtype=object), array([[array(['2020-10-18 09:21:07 ms 948.855'], dtype='<U30'),
+                 array(['2020-10-18 09:21:07 ms 948.855'], dtype='<U30'),
+                 array(['2020-10-18 09:21:07 ms 948.855'], dtype='<U30'),
+                 array(['2020-10-18 09:21:07 ms 948.855'], dtype='<U30'),
+                 array(['2020-10-18 09:21:07 ms 948.855'], dtype='<U30'),
+                 array(['2020-10-18 09:21:07 ms 948.855'], dtype='<U30')]],
+               dtype=object), array([[array(['sunpitting 2500 0-0.35A 2'], dtype='<U25'),
+                 array(['sunpitting 2500 0-0.35A 2'], dtype='<U25'),
+                 array(['sunpitting 2500 0-0.35A 2'], dtype='<U25'),
+                 array(['sunpitting 2500 0-0.35A 2'], dtype='<U25'),
+                 array(['sunpitting 2500 0-0.35A 2'], dtype='<U25'),
+                 array(['sunpitting 2500 0-0.35A 2'], dtype='<U25')]], dtype=object), array([[array(['20201017'], dtype='<U8'),
+                 array(['20201017'], dtype='<U8'),
+                 array(['20201017'], dtype='<U8'),
+                 array(['20201017'], dtype='<U8'),
+                 array(['20201017'], dtype='<U8'),
+                 array(['20201017'], dtype='<U8')]], dtype=object), array([[array(['20201017gear'], dtype='<U12'),
+                 array(['20201017gear'], dtype='<U12'),
+                 array(['20201017gear'], dtype='<U12'),
+                 array(['20201017gear'], dtype='<U12'),
+                 array(['20201017gear'], dtype='<U12'),
+                 array(['20201017gear'], dtype='<U12')]], dtype=object))                                                             ]],
+       dtype=[('channel_group', 'O'), ('absolute_time', 'O'), ('run_name', 'O'), ('section_name', 'O'), ('project_name', 'O')]), array([[(array([[array([[0]], dtype=uint8), array([[0]], dtype=uint8),
+                 array([[0]], dtype=uint8), array([[0]], dtype=uint8),
+                 array([[0]], dtype=uint8), array([[0]], dtype=uint8)]],
+               dtype=object), array([[array(['UNKNOWN'], dtype='<U7'), array(['UNKNOWN'], dtype='<U7'),
+                 array(['UNKNOWN'], dtype='<U7'), array(['UNKNOWN'], dtype='<U7'),
+                 array(['UNKNOWN'], dtype='<U7'), array(['UNKNOWN'], dtype='<U7')]],
+               dtype=object), array([[array([[0]], dtype=uint8), array([[0]], dtype=uint8),
+                 array([[0]], dtype=uint8), array([[0]], dtype=uint8),
+                 array([[0]], dtype=uint8), array([[0]], dtype=uint8)]],
+               dtype=object))                                                                          ]],
+       dtype=[('nr_of_averages', 'O'), ('type', 'O'), ('parameter', 'O')]), array([[array([], dtype='<U1'), array([], dtype='<U1'),
+         array([], dtype='<U1'), array([], dtype='<U1'),
+         array([], dtype='<U1'), array([], dtype='<U1')]], dtype=object), array([[(array([[(array([[array(['UNKNOWN'], dtype='<U7'), array(['UNKNOWN'], dtype='<U7'),
+                         array(['UNKNOWN'], dtype='<U7'), array(['UNKNOWN'], dtype='<U7'),
+                         array(['UNKNOWN'], dtype='<U7'), array(['UNKNOWN'], dtype='<U7')]],
+                       dtype=object), array([[array([[0]], dtype=uint8), array([[0]], dtype=uint8),
+                         array([[0]], dtype=uint8), array([[0]], dtype=uint8),
+                         array([[0]], dtype=uint8), array([[0]], dtype=uint8)]],
+                       dtype=object))                                                              ]],
+               dtype=[('type', 'O'), ('parameter', 'O')]),)                                           ]],
+       dtype=[('windows', 'O')]), array([[(array([[array([[6]], dtype=uint8), array([[5]], dtype=uint8),
+                 array([[4]], dtype=uint8), array([[3]], dtype=uint8),
+                 array([[2]], dtype=uint8), array([[1]], dtype=uint8)]],
+               dtype=object), array([[array(['zuo:+Z'], dtype='<U6'), array(['zuo:+Y'], dtype='<U6'),
+                 array(['zuo:+X'], dtype='<U6'), array(['you:+Z'], dtype='<U6'),
+                 array(['you:+Y'], dtype='<U6'), array(['you:+X'], dtype='<U6')]],
+               dtype=object))                                                                        ]],
+       dtype=[('id', 'O'), ('label', 'O')]), array([[array(['NONE'], dtype='<U4'), array(['NONE'], dtype='<U4'),
+         array(['NONE'], dtype='<U4'), array(['NONE'], dtype='<U4'),
+         array(['NONE'], dtype='<U4'), array(['NONE'], dtype='<U4')]],
+       dtype=object), array([[array(['2020/10/18 17:21:09'], dtype='<U19'),
+         array(['2020/10/18 17:21:09'], dtype='<U19'),
+         array(['2020/10/18 17:21:09'], dtype='<U19'),
+         array(['2020/10/18 17:21:09'], dtype='<U19'),
+         array(['2020/10/18 17:21:09'], dtype='<U19'),
+         array(['2020/10/18 17:21:09'], dtype='<U19')]], dtype=object), array([[array(['2020/10/18 17:21:09'], dtype='<U19'),
+         array(['2020/10/18 17:21:09'], dtype='<U19'),
+         array(['2020/10/18 17:21:09'], dtype='<U19'),
+         array(['2020/10/18 17:21:09'], dtype='<U19'),
+         array(['2020/10/18 17:21:09'], dtype='<U19'),
+         array(['2020/10/18 17:21:09'], dtype='<U19')]], dtype=object), array(['Signal'], dtype='<U6'), array([[array(['6:zuo:+Z'], dtype='<U8'),
+         array(['5:zuo:+Y'], dtype='<U8'),
+         array(['4:zuo:+X'], dtype='<U8'),
+         array(['3:you:+Z'], dtype='<U8'),
+         array(['2:you:+Y'], dtype='<U8'),
+         array(['1:you:+X'], dtype='<U8')]], dtype=object))                                                                                                                                            ]
+== hust_hz
+  source github_tree CHAOZHAO-1/HUSTbearing-dataset: 5 files, 0.01 GB
+  extensions: {'.png': 3, '.jpg': 1, '.md': 1}
+       1,159,901  IMG/F1.png
+       1,001,903  IMG/F2.png
+          42,178  IMG/F3.png
+       5,705,180  IMG/F4.jpg
+           6,582  README.md
+   sample README.md:
+    ![GitHub visitors](https://visitor-badge.laobi.icu/badge?page_id=CHAOZHAO-1.HUSTbearing-dataset&color=blue&style=flat-square)
+    
+    # HUSTbearing dataset (实验室自采开源数据集，包含稳定转速和时变转速)
+    
+    **Update (2026-10-29):**  
+    
+    1.Files at different speeds under the same fault state were all collected from the same bearing.  
+    2.The frequency indicated in the file name is the motor’s set frequency.  
+    3.The moderate and severe damage were machined on separate bearings.  
+    4.Each file corresponds to one independent acquisition.  
+    5.X, Y, and Z in the data denote vibration directions. For their exact definitions, please refer to the test rig photo and the sensor description figure.  
+    
+    
+    **Important Note. The second column of the file represents speed. However, since we collected the data at a constant speed, this column is redundant and holds no meaningful value. You can ignore it. T
+    
+    We released an open-source bearing failure dataset and hope this dataset can benefit your research
+    
+    Data of quark disk: https://pan.quark.cn/s/0c7578963014  
+    
+    Data of Google Drive: https://drive.google.com/drive/folders/1UMOvyfstYJRyR0rPw0OfH-tIjJg2_0aN?usp=sharing
+    
+    ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    **更新（2026-10-29）：**  
+    1.同一故障状态下，不同转速的文件均采自同一只轴承。  
+    2.文件名中标注的频率为电机设定频率。  
+    3.中度损伤与严重损伤分别加工在不同的轴承上。  
+    4.每个文件对应一次独立采集。  
+    5.数据中的 X、Y、Z 为振动方向，具体定义请参见试验台图片及传感器介绍图。  
+    
+    **重要注释:**
+    文件中的第二列表示转速。然而，由于振动信号是在恒定转速条件下的，该列是冗余的，没有实际意义，可以忽略。实际的转速信息请以文件名为准。
+    
+    我们发布了一个开源的轴承故障数据集，希望该数据集能够对您的研究有所帮助。
+    
+    
+    夸克网盘数据下载：
+    [https://pan.quark.cn/s/0c7578963014](https://pan.quark.cn/s/0c7578963014)
+    
+    Google Drive 数据下载：
+    [https://drive.google.com/drive/folders/1UMOvyfstYJRyR0rPw0OfH-tIjJg2_0aN?usp=sharing](https://drive.google.com/drive/folders/1UMOvyfstYJRyR0rPw0OfH-tIjJg2_0aN?usp=sharing)
+    
+    
+    ## Dataset overview （数据集概述）
+    
+    
+    This dataset comprises vibration signals from bearings in **9** different health states under **11** distinct operating conditions. These datasets are publicly available, and anyone can use them to va
+    
+    **Chao Zhao, Enrico Zio, Weiming Shen, Domain Generalization for Cross-Domain Fault Diagnosis: an Application-oriented Perspective and a Benchmark Study, Reliability Engineering and System Safety (202
+    
+    ---------------------------------------------------------------
+    
+    该数据集包含在 **11** 种不同工况下、**9** 种不同健康状态的轴承振动信号。这些数据集是公开可获取的，任何人都可以使用它们来验证滚动轴承故障诊断算法。凡是使用 HUSTbearing 数据集发表的研究成果，请引用以下论文：
+    
+    **Chao Zhao, Enrico Zio, Weiming Shen, Domain Generalization for Cross-Domain Fault Diagnosis: an Application-oriented Perspective and a Benchmark Study, Reliability Engineering and System Safety (202
+    
+    
+    
+    ![image](https://github.com/CHAOZHAO-1/HUSTbearing-dataset/blob/main/IMG/F1.png)
+    
+    Fig. 1. (a) Test rig of HUSTbearing dataset.
+    
+    ## Brief introduction to experiments
+    
+    ###	Bearing testbed
+    The bearing fault tests were conducted using a Spectra-Quest Mechanical Fault Simulator, as depicted in Fig. 1. From left to right on the test rig are speed control, motor, shaft, acceleration sensor,
+    The bearings in nine health states are illustrated in Fig. 2, representing
+    
+    (1) normal,   
+    (2) medium inner race fault,  
+    (3) severe inner race fault,  
+    (4) medium outer race fault,   
+    (5) severe outer race fault,  
+    (6) medium ball fault,  
+    (7) severe ball fault,  
+    (8) medium combination fault, and  
+    (9) severe combination fault.   
+    
+    It's important to note that combination fault denotes a fault in both the inner race and outer race. All faults are artificially preset.
+    
+    | Fault size       	| severe 	| medium  	|
+== uos_a
+  source mendeley 53vtnjy6c6: 384 files, 7.45 GB
+  extensions: {'.mat': 384}
+      19,238,119  H_B_16_6204_1000.mat
+      19,472,411  H_B_16_6204_1200.mat
+      19,436,488  H_B_16_6204_1400.mat
+      19,458,719  H_B_16_6204_1600.mat
+      18,773,369  H_B_16_6204_600.mat
+      19,177,949  H_B_16_6204_800.mat
+      19,238,870  H_B_8_6204_1000.mat
+      19,507,498  H_B_8_6204_1200.mat
+      19,453,337  H_B_8_6204_1400.mat
+      19,538,940  H_B_8_6204_1600.mat
+      18,820,003  H_B_8_6204_600.mat
+      19,147,787  H_B_8_6204_800.mat
+      19,286,673  H_H_16_6204_1000.mat
+      19,366,083  H_H_16_6204_1200.mat
+      19,398,739  H_H_16_6204_1400.mat
+      19,345,887  H_H_16_6204_1600.mat
+      18,675,704  H_H_16_6204_600.mat
+      19,005,447  H_H_16_6204_800.mat
+      19,309,209  H_H_8_6204_1000.mat
+      19,379,712  H_H_8_6204_1200.mat
+      19,394,700  H_H_8_6204_1400.mat
+      19,373,881  H_H_8_6204_1600.mat
+      18,790,686  H_H_8_6204_600.mat
+      19,039,649  H_H_8_6204_800.mat
+      19,488,251  H_IR_16_6204_1000.mat
+      19,604,688  H_IR_16_6204_1200.mat
+      19,625,556  H_IR_16_6204_1400.mat
+      19,628,925  H_IR_16_6204_1600.mat
+      19,069,397  H_IR_16_6204_600.mat
+      19,290,557  H_IR_16_6204_800.mat
+      19,536,605  H_IR_8_6204_1000.mat
+      19,653,355  H_IR_8_6204_1200.mat
+      19,647,500  H_IR_8_6204_1400.mat
+      19,646,183  H_IR_8_6204_1600.mat
+      19,173,431  H_IR_8_6204_600.mat
+      19,327,392  H_IR_8_6204_800.mat
+      19,416,757  H_OR_16_6204_1000.mat
+      19,617,763  H_OR_16_6204_1200.mat
+      19,613,899  H_OR_16_6204_1400.mat
+      19,656,529  H_OR_16_6204_1600.mat
+      19,010,991  H_OR_16_6204_600.mat
+      19,246,323  H_OR_16_6204_800.mat
+      19,395,367  H_OR_8_6204_1000.mat
+      19,598,248  H_OR_8_6204_1200.mat
+      19,583,977  H_OR_8_6204_1400.mat
+      19,641,962  H_OR_8_6204_1600.mat
+      19,027,253  H_OR_8_6204_600.mat
+      19,227,711  H_OR_8_6204_800.mat
+      19,521,923  L_B_16_6204_1000.mat
+      19,603,519  L_B_16_6204_1200.mat
+      19,600,482  L_B_16_6204_1400.mat
+      19,640,321  L_B_16_6204_1600.mat
+      19,118,613  L_B_16_6204_600.mat
+      19,208,405  L_B_16_6204_800.mat
+      19,505,179  L_B_8_6204_1000.mat
+      19,640,931  L_B_8_6204_1200.mat
+      19,619,966  L_B_8_6204_1400.mat
+      19,639,518  L_B_8_6204_1600.mat
+      19,046,731  L_B_8_6204_600.mat
+      19,244,787  L_B_8_6204_800.mat
+   ... 324 more; last: U3_OR_8_6204_800.mat
+   sample H_B_16_6204_1000.mat:
+    Data: (1280000, 1) float64
+    STFTFreq: (128, 1) float64
+    STFTTime: (1, 128) float64
+    Spectrogram: (78, 128, 128) float64
+   sample M1_IR_8_6204_1400.mat:
+    Data: (1280000, 1) float64
+    STFTFreq: (128, 1) float64
+    STFTTime: (1, 128) float64
+    Spectrogram: (78, 128, 128) float64
+   sample U1_H_16_6204_600.mat:
+    Data: (1280000, 1) float64
+    STFTFreq: (128, 1) float64
+    STFTTime: (1, 128) float64
+    Spectrogram: (78, 128, 128) float64
+== uos_b
+  source mendeley 7trwzz77xh: 384 files, 7.48 GB
+  extensions: {'.mat': 384}
+      19,414,626  H_B_16_N204_1000.mat
+      19,528,436  H_B_16_N204_1200.mat
+      19,590,555  H_B_16_N204_1400.mat
+      19,624,610  H_B_16_N204_1600.mat
+      19,048,662  H_B_16_N204_600.mat
+      19,228,167  H_B_16_N204_800.mat
+      19,430,183  H_B_8_N204_1000.mat
+      19,519,828  H_B_8_N204_1200.mat
+      19,582,676  H_B_8_N204_1400.mat
+      19,601,688  H_B_8_N204_1600.mat
+      19,049,741  H_B_8_N204_600.mat
+      19,229,881  H_B_8_N204_800.mat
+      19,316,865  H_H_16_N204_1000.mat
+      19,349,170  H_H_16_N204_1200.mat
+      19,390,137  H_H_16_N204_1400.mat
+      19,350,370  H_H_16_N204_1600.mat
+      18,747,309  H_H_16_N204_600.mat
+      19,026,460  H_H_16_N204_800.mat
+      19,329,165  H_H_8_N204_1000.mat
+      19,361,351  H_H_8_N204_1200.mat
+      19,404,609  H_H_8_N204_1400.mat
+      19,383,268  H_H_8_N204_1600.mat
+      18,800,363  H_H_8_N204_600.mat
+      19,066,959  H_H_8_N204_800.mat
+      19,440,758  H_IR_16_NJ204_1000.mat
+      19,585,934  H_IR_16_NJ204_1200.mat
+      19,611,651  H_IR_16_NJ204_1400.mat
+      19,611,178  H_IR_16_NJ204_1600.mat
+      19,352,154  H_IR_16_NJ204_600.mat
+      19,385,225  H_IR_16_NJ204_800.mat
+      19,492,486  H_IR_8_NJ204_1000.mat
+      19,624,381  H_IR_8_NJ204_1200.mat
+      19,642,101  H_IR_8_NJ204_1400.mat
+      19,642,299  H_IR_8_NJ204_1600.mat
+      19,405,966  H_IR_8_NJ204_600.mat
+      19,412,885  H_IR_8_NJ204_800.mat
+      19,582,492  H_OR_16_N204_1000.mat
+      19,650,078  H_OR_16_N204_1200.mat
+      19,670,514  H_OR_16_N204_1400.mat
+      19,655,020  H_OR_16_N204_1600.mat
+      19,331,457  H_OR_16_N204_600.mat
+      19,496,668  H_OR_16_N204_800.mat
+      19,514,369  H_OR_8_N204_1000.mat
+      19,587,598  H_OR_8_N204_1200.mat
+      19,667,565  H_OR_8_N204_1400.mat
+      19,653,970  H_OR_8_N204_1600.mat
+      19,290,274  H_OR_8_N204_600.mat
+      19,422,638  H_OR_8_N204_800.mat
+      19,607,016  L_B_16_N204_1000.mat
+      19,640,421  L_B_16_N204_1200.mat
+      19,671,923  L_B_16_N204_1400.mat
+      19,661,452  L_B_16_N204_1600.mat
+      19,289,368  L_B_16_N204_600.mat
+      19,445,169  L_B_16_N204_800.mat
+      19,603,216  L_B_8_N204_1000.mat
+      19,630,392  L_B_8_N204_1200.mat
+      19,650,980  L_B_8_N204_1400.mat
+      19,645,484  L_B_8_N204_1600.mat
+      19,293,898  L_B_8_N204_600.mat
+      19,447,207  L_B_8_N204_800.mat
+   ... 324 more; last: U3_OR_8_N204_800.mat
+   sample H_B_16_N204_1000.mat:
+    Data: (1280000, 1) float64
+    STFTFreq: (128, 1) float64
+    STFTTime: (1, 128) float64
+    Spectrogram: (78, 128, 128) float64
+   sample M1_IR_8_NJ204_1400.mat:
+    Data: (1280000, 1) float64
+    STFTFreq: (128, 1) float64
+    STFTTime: (1, 128) float64
+    Spectrogram: (78, 128, 128) float64
+   sample U1_H_16_N204_600.mat:
+    Data: (1280000, 1) float64
+    STFTFreq: (128, 1) float64
+    STFTTime: (1, 128) float64
+    Spectrogram: (78, 128, 128) float64
+== uos_c
+  source mendeley 2cygy6y4rk: 384 files, 7.51 GB
+  extensions: {'.mat': 384}
+      19,578,371  H_B_16_30204_1000.mat
+      19,641,049  H_B_16_30204_1200.mat
+      19,688,843  H_B_16_30204_1400.mat
+      19,678,813  H_B_16_30204_1600.mat
+      19,365,185  H_B_16_30204_600.mat
+      19,499,657  H_B_16_30204_800.mat
+      19,538,340  H_B_8_30204_1000.mat
+      19,625,703  H_B_8_30204_1200.mat
+      19,678,933  H_B_8_30204_1400.mat
+      19,658,073  H_B_8_30204_1600.mat
+      19,354,535  H_B_8_30204_600.mat
+      19,478,261  H_B_8_30204_800.mat
+      19,454,895  H_H_16_30204_1000.mat
+      19,524,225  H_H_16_30204_1200.mat
+      19,608,571  H_H_16_30204_1400.mat
+      19,637,954  H_H_16_30204_1600.mat
+      19,190,219  H_H_16_30204_600.mat
+      19,365,841  H_H_16_30204_800.mat
+      19,465,685  H_H_8_30204_1000.mat
+      19,528,504  H_H_8_30204_1200.mat
+      19,592,059  H_H_8_30204_1400.mat
+      19,599,285  H_H_8_30204_1600.mat
+      19,154,540  H_H_8_30204_600.mat
+      19,359,053  H_H_8_30204_800.mat
+      19,663,835  H_IR_16_30204_1000.mat
+      19,675,534  H_IR_16_30204_1200.mat
+      19,690,472  H_IR_16_30204_1400.mat
+      19,658,749  H_IR_16_30204_1600.mat
+      19,515,108  H_IR_16_30204_600.mat
+      19,608,421  H_IR_16_30204_800.mat
+      19,635,642  H_IR_8_30204_1000.mat
+      19,648,058  H_IR_8_30204_1200.mat
+      19,683,024  H_IR_8_30204_1400.mat
+      19,661,567  H_IR_8_30204_1600.mat
+      19,523,779  H_IR_8_30204_600.mat
+      19,598,104  H_IR_8_30204_800.mat
+      19,633,282  H_OR_16_30204_1000.mat
+      19,655,846  H_OR_16_30204_1200.mat
+      19,659,701  H_OR_16_30204_1400.mat
+      19,638,596  H_OR_16_30204_1600.mat
+      19,221,922  H_OR_16_30204_600.mat
+      19,515,244  H_OR_16_30204_800.mat
+      19,538,863  H_OR_8_30204_1000.mat
+      19,611,277  H_OR_8_30204_1200.mat
+      19,685,287  H_OR_8_30204_1400.mat
+      19,662,281  H_OR_8_30204_1600.mat
+      19,147,242  H_OR_8_30204_600.mat
+      19,403,631  H_OR_8_30204_800.mat
+      19,653,914  L_B_16_30204_1000.mat
+      19,672,465  L_B_16_30204_1200.mat
+      19,672,437  L_B_16_30204_1400.mat
+      19,662,497  L_B_16_30204_1600.mat
+      19,462,189  L_B_16_30204_600.mat
+      19,594,794  L_B_16_30204_800.mat
+      19,627,179  L_B_8_30204_1000.mat
+      19,646,432  L_B_8_30204_1200.mat
+      19,659,730  L_B_8_30204_1400.mat
+      19,652,293  L_B_8_30204_1600.mat
+      19,435,312  L_B_8_30204_600.mat
+      19,557,130  L_B_8_30204_800.mat
+   ... 324 more; last: U3_OR_8_30204_800.mat
+   sample H_B_16_30204_1000.mat:
+    Data: (1280000, 1) float64
+    STFTFreq: (128, 1) float64
+    STFTTime: (1, 128) float64
+    Spectrogram: (78, 128, 128) float64
+   sample M1_IR_8_30204_1400.mat:
+    Data: (1280000, 1) float64
+    STFTFreq: (128, 1) float64
+    STFTTime: (1, 128) float64
+    Spectrogram: (78, 128, 128) float64
+   sample U1_H_16_30204_600.mat:
+    Data: (1280000, 1) float64
+    STFTFreq: (128, 1) float64
+    STFTTime: (1, 128) float64
+    Spectrogram: (78, 128, 128) float64
+== unsw
+  source hf_tree alidi/bearing-run2failure-unsw: 4 files, 0.55 GB
+  extensions: {'(none)': 1, '.md': 1, '.parquet': 2}
+           2,461  .gitattributes
+           1,500  README.md
+     267,835,585  data/test1-00000-of-00001.parquet
+     281,123,703  data/test3-00000-of-00001.parquet
+   sample README.md:
+    ---
+    dataset_info:
+      features:
+      - name: signal
+        sequence: float64
+      - name: signal_length
+        dtype: int64
+      - name: sampling_frequency
+        dtype: float64
+      - name: speed
+        dtype: float64
+      - name: radial_load
+        dtype: float64
+      - name: defect_size
+        dtype: float64
+      - name: defect_type
+        dtype: string
+      - name: test_number
+        dtype: int64
+      splits:
+      - name: test1
+        num_bytes: 393220800
+        num_examples: 80
+      - name: test3
+        num_bytes: 388305540
+        num_examples: 79
+      download_size: 548959288
+      dataset_size: 781526340
+    configs:
+    - config_name: default
+      data_files:
+      - split: test1
+        path: data/test1-*
+      - split: test3
+        path: data/test3-*
+    language:
+    - en
+    tags:
+    - bearing
+    - vibration
+    - remaining-useful-life
+    pretty_name: Bearing run-to-failure dataset of UNSW - test 1 & 3 - horizontal acceleration 
+    ---
+    
+    
+    This dataset is a subset of the bearing run-to-failure dataset of UNSW :
+    
+    - Horizontal acceleration (accH) measurements
+    - Test 1 and Test 3 from the original dataset
+    - Sampling frequency: 51200 Hz
+    - Each sample contains signal data, signal length, sampling frequency, speed (6.0 Hz), radial load (10.5 kN), defect size (1.0 and 0.5 mm), and defect type (BPFO)
+    
+    ## Implementation
+    This dataset is used as the validation dataset in this RUL prediction project:
+    https://github.com/alidi24/bearing-rul-prediction.git
+    
+    ## Original Dataset
+    - **Source**: 10.17632/h4df4mgrfb.3
+    
+    
+    ## License
+    This dataset is shared under the CC BY 4.0 license, the same as the original dataset.
+== dirg
+  source zenodo 3559553: 4 files, 3.17 GB
+  extensions: {'.zip': 2, '.pdf': 2}
+   1,642,952,410  VariableSpeedAndLoad.zip
+       6,565,090  Description and analysis of open access data.pdf
+      15,662,909  DefectOnRoller_4A_Photos.pdf
+   1,502,726,565  EnduranceTest.zip
+  [VariableSpeedAndLoad.zip] 120 members
+       11,733,861  VariableSpeedAndLoad/C0A_100_000_1.mat
+       13,288,546  VariableSpeedAndLoad/C0A_100_505_1.mat
+       13,471,659  VariableSpeedAndLoad/C0A_100_706_1.mat
+       13,513,746  VariableSpeedAndLoad/C0A_100_899_1.mat
+       12,737,642  VariableSpeedAndLoad/C0A_200_000_1.mat
+       13,780,048  VariableSpeedAndLoad/C0A_200_505_1.mat
+       13,825,080  VariableSpeedAndLoad/C0A_200_706_1.mat
+       13,827,148  VariableSpeedAndLoad/C0A_200_899_1.mat
+       13,224,432  VariableSpeedAndLoad/C0A_300_000_1.mat
+       14,042,970  VariableSpeedAndLoad/C0A_300_505_1.mat
+       14,083,658  VariableSpeedAndLoad/C0A_300_706_1.mat
+       14,070,611  VariableSpeedAndLoad/C0A_300_899_1.mat
+       13,553,877  VariableSpeedAndLoad/C0A_400_000_1.mat
+       14,190,082  VariableSpeedAndLoad/C0A_400_505_1.mat
+       14,198,780  VariableSpeedAndLoad/C0A_400_706_1.mat
+       13,957,684  VariableSpeedAndLoad/C0A_500_000_1.mat
+       14,203,683  VariableSpeedAndLoad/C0A_500_505_1.mat
+       11,707,410  VariableSpeedAndLoad/C1A_100_000_2.mat
+       13,614,977  VariableSpeedAndLoad/C1A_100_502_2.mat
+       13,663,156  VariableSpeedAndLoad/C1A_100_702_2.mat
+       13,689,298  VariableSpeedAndLoad/C1A_100_898_2.mat
+       12,411,417  VariableSpeedAndLoad/C1A_200_000_2.mat
+       14,002,294  VariableSpeedAndLoad/C1A_200_502_2.mat
+       14,002,964  VariableSpeedAndLoad/C1A_200_702_2.mat
+       14,015,292  VariableSpeedAndLoad/C1A_200_898_2.mat
+       13,153,116  VariableSpeedAndLoad/C1A_300_000_2.mat
+       14,149,245  VariableSpeedAndLoad/C1A_300_502_2.mat
+       14,161,140  VariableSpeedAndLoad/C1A_300_702_2.mat
+       14,166,133  VariableSpeedAndLoad/C1A_300_898_2.mat
+       13,567,023  VariableSpeedAndLoad/C1A_400_000_2.mat
+       14,220,888  VariableSpeedAndLoad/C1A_400_502_2.mat
+       14,222,973  VariableSpeedAndLoad/C1A_400_702_2.mat
+       13,912,849  VariableSpeedAndLoad/C1A_500_000_2.mat
+       14,243,639  VariableSpeedAndLoad/C1A_500_502_2.mat
+       14,245,545  VariableSpeedAndLoad/C2A_100_000_1.mat
+       14,258,134  VariableSpeedAndLoad/C2A_100_506_1.mat
+       14,261,365  VariableSpeedAndLoad/C2A_100_701_1.mat
+       14,264,103  VariableSpeedAndLoad/C2A_100_901_1.mat
+       14,277,021  VariableSpeedAndLoad/C2A_200_000_1.mat
+       14,271,903  VariableSpeedAndLoad/C2A_200_506_1.mat
+       14,269,225  VariableSpeedAndLoad/C2A_200_701_1.mat
+       14,264,579  VariableSpeedAndLoad/C2A_200_901_1.mat
+       14,263,182  VariableSpeedAndLoad/C2A_300_000_1.mat
+       14,266,523  VariableSpeedAndLoad/C2A_300_506_1.mat
+       14,268,449  VariableSpeedAndLoad/C2A_300_701_1.mat
+       14,272,142  VariableSpeedAndLoad/C2A_300_901_1.mat
+       14,254,111  VariableSpeedAndLoad/C2A_400_000_1.mat
+       14,253,064  VariableSpeedAndLoad/C2A_400_506_1.mat
+       14,254,683  VariableSpeedAndLoad/C2A_400_701_1.mat
+       14,194,952  VariableSpeedAndLoad/C2A_500_000_1.mat
+     ... last: VariableSpeedAndLoad/FileNames.mat
+   sample member VariableSpeedAndLoad/FileNames.mat:
+    FileNames: (119,) <U17
+   sample member VariableSpeedAndLoad/C5A_300_900_1.mat:
+    C5A_300_900_1: (512000, 6) float64
+  [EnduranceTest.zip] 67 members
+       22,822,906  EnduranceTest/E4A_007.mat
+       22,816,940  EnduranceTest/E4A_013.mat
+       22,815,572  EnduranceTest/E4A_018.mat
+       22,819,388  EnduranceTest/E4A_021.mat
+       22,820,218  EnduranceTest/E4A_027.mat
+       22,818,304  EnduranceTest/E4A_033.mat
+       22,819,834  EnduranceTest/E4A_038.mat
+       22,818,360  EnduranceTest/E4A_044.mat
+       22,819,405  EnduranceTest/E4A_050.mat
+       22,819,306  EnduranceTest/E4A_057.mat
+       22,816,532  EnduranceTest/E4A_063.mat
+       22,816,477  EnduranceTest/E4A_068.mat
+       22,818,718  EnduranceTest/E4A_071.mat
+       22,818,104  EnduranceTest/E4A_077.mat
+       22,816,324  EnduranceTest/E4A_083.mat
+       22,816,907  EnduranceTest/E4A_087.mat
+       22,818,623  EnduranceTest/E4A_093.mat
+       22,818,023  EnduranceTest/E4A_099.mat
+       22,820,466  EnduranceTest/E4A101.mat
+       22,819,784  EnduranceTest/E4A107.mat
+       22,817,728  EnduranceTest/E4A113.mat
+       22,817,654  EnduranceTest/E4A118.mat
+       22,820,242  EnduranceTest/E4A124.mat
+       22,819,555  EnduranceTest/E4A130.mat
+       22,819,497  EnduranceTest/E4A134.mat
+       22,819,033  EnduranceTest/E4A140.mat
+       22,818,606  EnduranceTest/E4A146.mat
+       22,819,695  EnduranceTest/E4A149.mat
+       22,818,900  EnduranceTest/E4A155.mat
+       22,818,098  EnduranceTest/E4A161.mat
+       22,820,039  EnduranceTest/E4A163.mat
+       22,818,425  EnduranceTest/E4A169.mat
+       22,817,699  EnduranceTest/E4A175.mat
+       22,820,771  EnduranceTest/E4A183.mat
+       22,818,138  EnduranceTest/E4A186.mat
+       22,816,126  EnduranceTest/E4A189.mat
+       22,819,431  EnduranceTest/E4A191.mat
+       22,815,907  EnduranceTest/E4A194.mat
+       22,815,265  EnduranceTest/E4A197.mat
+       22,818,432  EnduranceTest/E4A199.mat
+       22,816,264  EnduranceTest/E4A202.mat
+       22,815,050  EnduranceTest/E4A205.mat
+       22,819,469  EnduranceTest/E4A207.mat
+       22,817,667  EnduranceTest/E4A209.mat
+       22,817,860  EnduranceTest/E4A210.mat
+       22,815,908  EnduranceTest/E4A213.mat
+       22,820,431  EnduranceTest/E4A216.mat
+       22,815,282  EnduranceTest/E4A222.mat
+       22,822,750  EnduranceTest/E4A225.mat
+       22,819,270  EnduranceTest/E4A228.mat
+     ... last: EnduranceTest/FileNamesEndurance.mat
+   sample member EnduranceTest/FileNamesEndurance.mat:
+    FileNamesEndurance: (66,) <U11
+   sample member EnduranceTest/E4A_093.mat:
+    E4A_093: (819200, 6) float64
+== saarland
+  source zenodo 15376389: 5 files, 38.84 GB
+  extensions: {'.py': 1, '.zip': 3, '.csv': 1}
+           4,633  readdata.py
+   38,823,790,575  Data.zip
+         166,132  info.csv
+      11,834,705  Metadata.zip
+          10,082  functions.zip
+  [Data.zip] 2035 members
+                0  Data/
+                0  Data/Inner_Ring/
+                0  Data/Inner_Ring/B10/
+                0  Data/Inner_Ring/B10/DNoD/
+                0  Data/Inner_Ring/B10/DNoD/R1/
+                0  Data/Inner_Ring/B10/DNoD/R1/PA/
+          234,126  Data/Inner_Ring/B10/DNoD/R1/PA/Pic_Inner_Ring_B10_DNoD_R1_PA.jpg
+       56,826,154  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F0_S201_W1.csv
+       56,189,191  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F0_S392_W1.csv
+       55,892,167  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F0_S592_W1.csv
+       55,879,955  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F0_S706_W1.csv
+       58,132,850  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F0_S85_W1.csv
+       55,796,493  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F0_S969_W1.csv
+       56,728,363  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F1_S201_W1.csv
+       56,138,145  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F1_S392_W1.csv
+       55,907,288  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F1_S592_W1.csv
+       55,844,463  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F1_S706_W1.csv
+       57,763,771  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F1_S85_W1.csv
+       55,767,153  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F1_S969_W1.csv
+       56,599,631  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F2_S201_W1.csv
+       56,124,937  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F2_S392_W1.csv
+       55,900,717  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F2_S592_W1.csv
+       55,829,106  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F2_S706_W1.csv
+       57,234,073  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F2_S85_W1.csv
+       55,765,801  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F2_S969_W1.csv
+       56,416,488  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F3_S201_W1.csv
+       56,083,015  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F3_S392_W1.csv
+       55,898,079  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F3_S592_W1.csv
+       55,816,193  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F3_S706_W1.csv
+       56,728,674  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F3_S85_W1.csv
+       55,760,567  Data/Inner_Ring/B10/DNoD/R1/PA/Inner_Ring_B10_DNoD_R1_PA_F3_S969_W1.csv
+                0  Data/Inner_Ring/B10/DNoD/R1/PB/
+          275,335  Data/Inner_Ring/B10/DNoD/R1/PB/Pic_Inner_Ring_B10_DNoD_R1_PB.jpg
+       55,879,955  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PA_F0_S392_W1.csv
+       55,879,955  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PA_F0_S592_W1.csv
+       55,879,955  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PA_F2_S201_W1.csv
+       55,879,955  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PA_F2_S706_W1.csv
+       56,627,349  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PB_F0_S201_W1.csv
+       56,150,017  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PB_F0_S392_W1.csv
+       55,932,415  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PB_F0_S592_W1.csv
+       55,840,598  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PB_F0_S706_W1.csv
+       57,127,531  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PB_F0_S85_W1.csv
+       55,745,147  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PB_F0_S969_W1.csv
+       56,246,995  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PB_F1_S201_W1.csv
+       56,037,993  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PB_F1_S392_W1.csv
+       55,876,100  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PB_F1_S592_W1.csv
+       55,806,110  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PB_F1_S706_W1.csv
+       56,383,248  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PB_F1_S85_W1.csv
+       55,739,754  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PB_F1_S969_W1.csv
+       56,128,705  Data/Inner_Ring/B10/DNoD/R1/PB/Inner_Ring_B10_DNoD_R1_PB_F2_S201_W1.csv
+     ... last: Data/Pic_Testbed.jpg
+   sample member Data/Inner_Ring/B30/DNoD/R3/PD/Inner_Ring_B30_DNoD_R3_PD_F0_S706_W2.csv:
+    lines=1200001
+    | Mod1/ai0,Mod1/ai1,Mod1/ai2
+    | 0.05088863715,0.00050229088,0.226714324869
+    | -0.03144781485,0.000588687436,0.209442386817
+    | 0.00549841425,0.000194268376,0.254238187857
+    | 0.022262446425,0.000299446792,0.165364370844
+    | -0.028116043275,0.000517316368,0.122751989301
+   sample member Data/Inner_Ring/B10/DSmall/R1/PD/Inner_Ring_B10_DNoD_R1_PC_F1_S201_W1.csv:
+    lines=1200001
+    | Mod1/ai0,Mod1/ai1,Mod1/ai2
+    | -0.006840784875,-0.084624611384,0.034968003018
+    | -0.040736959275,-0.081728448572,0.037579838733
+    | -0.066542225025,-0.079121526404,-0.006896529162
+    | -0.0611896044,-0.057770307956,0.01665133068
+    | -0.046544083125,-0.04429244522,-0.028411290987
+== upm_a
+  source zenodo 3898941: 46 files, 1.11 GB
+  extensions: {'.mat': 45, '.pdf': 1}
+      24,007,781  10_200_S1_RE_F1_R1.mat
+      24,526,095  02_350_S1_RE_F0_R1.mat
+      24,822,984  11_350_S1_RE_F1_R1.mat
+      24,943,049  09_500_S1_RE_F0_R3.mat
+      24,542,273  08_350_S1_RE_F0_R3.mat
+      23,882,850  07_200_S1_RE_F0_R3.mat
+      24,941,586  06_500_S1_RE_F0_R2.mat
+      24,544,803  05_350_S1_RE_F0_R2.mat
+      23,882,018  04_200_S1_RE_F0_R2.mat
+      24,942,535  03_500_S1_RE_F0_R1.mat
+      23,860,550  01_200_S1_RE_F0_R1.mat
+      25,259,313  12_500_S1_RE_F1_R1.mat
+      24,147,878  13_200_S1_RE_F1_R2.mat
+      24,870,166  14_350_S1_RE_F1_R2.mat
+      25,274,176  15_500_S1_RE_F1_R2.mat
+      24,182,552  16_200_S1_RE_F1_R3.mat
+      24,893,276  17_350_S1_RE_F1_R3.mat
+      25,293,267  18_500_S1_RE_F1_R3.mat
+      23,997,376  19_200_S1_RE_F2_R1.mat
+      24,757,283  20_350_S1_RE_F2_R1.mat
+      25,243,271  21_500_S1_RE_F2_R1.mat
+      24,114,511  22_200_S1_RE_F2_R2.mat
+      24,854,154  23_350_S1_RE_F2_R2.mat
+      25,274,424  24_500_S1_RE_F2_R2.mat
+      24,144,475  25_200_S1_RE_F2_R3.mat
+          36,757  READ_ME.pdf
+      25,293,050  45_500_S1_RE_F4_R3.mat
+      24,802,798  29_350_S1_RE_F3_R1.mat
+      24,846,590  44_350_S1_RE_F4_R3.mat
+      25,217,236  30_500_S1_RE_F3_R1.mat
+      24,075,730  31_200_S1_RE_F3_R2.mat
+      24,859,959  26_350_S1_RE_F2_R3.mat
+      25,282,496  27_500_S1_RE_F2_R3.mat
+      24,041,492  28_200_S1_RE_F3_R1.mat
+      24,854,777  32_350_S1_RE_F3_R2.mat
+      25,241,587  33_500_S1_RE_F3_R2.mat
+      24,144,104  34_200_S1_RE_F3_R3.mat
+      24,856,068  35_350_S1_RE_F3_R3.mat
+      25,258,810  36_500_S1_RE_F3_R3.mat
+      24,002,697  37_200_S1_RE_F4_R1.mat
+      24,759,048  38_350_S1_RE_F4_R1.mat
+      25,211,989  39_500_S1_RE_F4_R1.mat
+      24,059,055  40_200_S1_RE_F4_R2.mat
+      24,811,017  41_350_S1_RE_F4_R2.mat
+      25,264,888  42_500_S1_RE_F4_R2.mat
+      24,096,802  43_200_S1_RE_F4_R3.mat
+== upm_b
+  source zenodo 5084404: 46 files, 1.68 GB
+  extensions: {'.mat': 45, '.pdf': 1}
+      36,454,227  037_200_S1_ORRE_F4_R1.mat
+      35,793,866  001_200_S1_ORRE_F0_R1.mat
+      36,790,401  002_350_S1_ORRE_F0_R1.mat
+      37,413,247  003_500_S1_ORRE_F0_R1.mat
+      35,817,155  004_200_S1_ORRE_F0_R2.mat
+      36,819,636  005_350_S1_ORRE_F0_R2.mat
+      37,408,465  006_500_S1_ORRE_F0_R2.mat
+      35,817,675  007_200_S1_ORRE_F0_R3.mat
+      36,811,665  008_350_S1_ORRE_F0_R3.mat
+      37,416,946  009_500_S1_ORRE_F0_R3.mat
+          67,216  READ ME.pdf
+      38,293,603  045_500_S1_ORRE_F4_R3.mat
+      37,610,478  044_350_S1_ORRE_F4_R3.mat
+      36,481,445  043_200_S1_ORRE_F4_R3.mat
+      38,289,250  042_500_S1_ORRE_F4_R2.mat
+      37,609,058  041_350_S1_ORRE_F4_R2.mat
+      36,482,268  040_200_S1_ORRE_F4_R2.mat
+      38,266,107  039_500_S1_ORRE_F4_R1.mat
+      37,594,095  038_350_S1_ORRE_F4_R1.mat
+      38,360,346  036_500_S1_ORRE_F3_R3.mat
+      37,701,058  035_350_S1_ORRE_F3_R3.mat
+      36,511,033  034_200_S1_ORRE_F3_R3.mat
+      36,177,635  010_200_S1_ORRE_F1_R1.mat
+      37,426,113  011_350_S1_ORRE_F1_R1.mat
+      38,063,198  012_500_S1_ORRE_F1_R1.mat
+      36,319,704  013_200_S1_ORRE_F1_R2.mat
+      37,451,427  014_350_S1_ORRE_F1_R2.mat
+      37,678,410  032_350_S1_ORRE_F3_R2.mat
+      38,074,828  015_500_S1_ORRE_F1_R2.mat
+      36,511,973  031_200_S1_ORRE_F3_R2.mat
+      38,334,851  033_500_S1_ORRE_F3_R2.mat
+      38,306,636  030_500_S1_ORRE_F3_R1.mat
+      37,585,746  029_350_S1_ORRE_F3_R1.mat
+      36,274,774  028_200_S1_ORRE_F3_R1.mat
+      38,299,330  027_500_S1_ORRE_F2_R3.mat
+      37,736,822  026_350_S1_ORRE_F2_R3.mat
+      36,500,156  025_200_S1_ORRE_F2_R3.mat
+      38,300,517  024_500_S1_ORRE_F2_R2.mat
+      37,730,105  023_350_S1_ORRE_F2_R2.mat
+      36,491,481  022_200_S1_ORRE_F2_R2.mat
+      38,281,333  021_500_S1_ORRE_F2_R1.mat
+      37,701,746  020_350_S1_ORRE_F2_R1.mat
+      36,261,356  019_200_S1_ORRE_F2_R1.mat
+      38,090,392  018_500_S1_ORRE_F1_R3.mat
+      37,474,554  017_350_S1_ORRE_F1_R3.mat
+      36,348,158  016_200_S1_ORRE_F1_R3.mat
+== upm_c
+  source zenodo 8241763: 16 files, 0.73 GB
+  extensions: {'.mat': 15, '.pdf': 1}
+      48,725,299  08_500_S1_IR_F2_R1.mat
+      48,705,932  10_500_S1_OR_F3_R1.mat
+      48,855,129  07_500_S1_OR_F2_R1.mat
+      48,190,149  01_500_S1_EE_F0_R1.mat
+      48,093,594  03_500_S1_EE_F0_R3.mat
+      48,451,263  02_500_S1_EE_F0_R2.mat
+      48,286,626  09_500_S1_RE_F2_R1.mat
+      48,462,906  15_500_S1_RE_F4_R1.mat
+      48,205,371  06_500_S1_RE_F1_R1.mat
+      48,678,856  11_500_S1_IR_F3_R1.mat
+      48,358,164  12_500_S1_RE_F3_R1.mat
+      48,585,271  05_500_S1_IR_F1_R1.mat
+      49,103,900  13_500_S1_OR_F4_R1.mat
+      48,700,202  14_500_S1_IR_F4_R1.mat
+         123,900  READ ME.pdf
+      48,931,889  04_500_S1_OR_F1_R1.mat
+== mafaulda
+  source url : 3 files, 0.00 GB
+  extensions: {'.zip': 3}
+               0  normal.zip
+               0  underhang.zip
+               0  overhang.zip
+  [normal.zip] 50 members
+                0  normal/
+       17,642,507  normal/12.288.csv
+       17,526,716  normal/13.1072.csv
+       17,559,699  normal/14.336.csv
+       17,542,085  normal/15.1552.csv
+       17,564,431  normal/16.1792.csv
+       17,414,350  normal/17.2032.csv
+       17,431,979  normal/18.432.csv
+       17,502,972  normal/19.6608.csv
+       17,543,416  normal/20.2752.csv
+       17,566,903  normal/21.7088.csv
+       17,509,557  normal/22.3232.csv
+       17,507,686  normal/23.552.csv
+       17,549,615  normal/24.576.csv
+       17,519,504  normal/25.6.csv
+       17,524,790  normal/26.624.csv
+       17,440,845  normal/27.4432.csv
+       17,456,002  normal/28.8768.csv
+       17,363,369  normal/29.4912.csv
+       17,438,798  normal/30.72.csv
+       17,486,351  normal/31.744.csv
+       17,482,424  normal/32.9728.csv
+       17,491,770  normal/33.5872.csv
+       17,503,604  normal/34.2016.csv
+       17,485,616  normal/35.4304.csv
+       17,451,095  normal/36.4544.csv
+       17,442,409  normal/37.6832.csv
+       17,452,026  normal/38.2976.csv
+       17,345,330  normal/39.3216.csv
+       17,362,292  normal/40.3456.csv
+       17,409,075  normal/41.7792.csv
+       17,416,107  normal/42.3936.csv
+       17,404,634  normal/43.6224.csv
+       17,382,984  normal/44.6464.csv
+       17,372,674  normal/45.4656.csv
+       17,367,230  normal/46.2848.csv
+       17,325,512  normal/47.7184.csv
+       17,338,499  normal/48.9472.csv
+       17,438,439  normal/49.5616.csv
+       17,426,095  normal/51.8144.csv
+       17,500,316  normal/52.4288.csv
+       17,474,121  normal/53.8624.csv
+       17,466,975  normal/54.6816.csv
+       17,416,165  normal/55.7056.csv
+       17,457,220  normal/56.7296.csv
+       17,408,921  normal/57.9584.csv
+       17,385,454  normal/58.7776.csv
+       17,385,522  normal/59.5968.csv
+       17,349,631  normal/60.416.csv
+       17,413,303  normal/61.44.csv
+   sample member normal/47.7184.csv:
+    lines=250000
+    | -0.73599,0.55118,0.17028,0.28918,-0.55844,0.034262,-0.24228,-0.073986
+    | -0.71821,0.038786,-0.49866,0.24186,-0.72512,0.034865,-0.40734,0.010272
+    | -0.71689,0.11585,0.26479,0.28349,-0.64338,0.036072,-0.34132,-0.14345
+    | -0.70617,0.15525,-0.70369,0.31013,-0.71992,0.034198,-0.41592,0.08443
+    | -0.69857,0.13666,-0.049231,0.50239,-0.74015,0.033986,-0.43317,-0.17221
+    | -0.69836,0.40771,-0.45799,0.5853,-0.84293,0.032914,-0.51501,0.062939
+   sample member normal/36.4544.csv:
+    lines=250000
+    | -0.9147,0.53859,-0.62191,-0.058729,-0.472,-0.010956,0.43177,0.18142
+    | -0.75301,-0.73923,-0.4211,-0.072673,-0.47708,-0.0036205,0.40331,-0.087298
+    | -0.90194,0.75612,-0.10677,-0.041875,-0.285,-0.0068741,0.57339,0.040841
+    | -0.73629,-0.89393,-0.65873,-0.076051,-0.44993,-0.0062452,0.35659,0.038991
+    | -0.86553,0.83799,0.35178,0.12014,-0.22324,-0.0051607,0.46754,-0.10833
+    | -0.81221,-0.31031,-0.66609,0.079768,-0.38691,-0.0051029,0.18486,0.21196
+  [underhang.zip] 574 members
+                0  underhang/
+                0  underhang/ball_fault/
+                0  underhang/ball_fault/0g/
+       16,612,141  underhang/ball_fault/0g/22.7328.csv
+       16,500,753  underhang/ball_fault/0g/40.3456.csv
+       17,333,344  underhang/ball_fault/0g/13.1072.csv
+       17,281,854  underhang/ball_fault/0g/13.9264.csv
+       17,093,959  underhang/ball_fault/0g/15.1552.csv
+       16,928,100  underhang/ball_fault/0g/16.1792.csv
+       16,660,390  underhang/ball_fault/0g/16.9984.csv
+       16,620,158  underhang/ball_fault/0g/18.6368.csv
+       16,721,659  underhang/ball_fault/0g/19.456.csv
+       16,617,686  underhang/ball_fault/0g/20.0704.csv
+       16,406,112  underhang/ball_fault/0g/20.8896.csv
+       16,618,780  underhang/ball_fault/0g/23.552.csv
+       16,558,143  underhang/ball_fault/0g/23.9616.csv
+       16,613,699  underhang/ball_fault/0g/24.1664.csv
+       16,630,959  underhang/ball_fault/0g/25.1904.csv
+       16,579,155  underhang/ball_fault/0g/26.624.csv
+       16,607,538  underhang/ball_fault/0g/27.0336.csv
+       16,681,455  underhang/ball_fault/0g/28.2624.csv
+       16,692,418  underhang/ball_fault/0g/29.4912.csv
+       16,719,735  underhang/ball_fault/0g/29.9008.csv
+       16,709,968  underhang/ball_fault/0g/31.1296.csv
+       16,733,203  underhang/ball_fault/0g/32.3584.csv
+       16,768,851  underhang/ball_fault/0g/33.5872.csv
+       16,743,475  underhang/ball_fault/0g/34.816.csv
+       16,698,153  underhang/ball_fault/0g/35.84.csv
+       16,656,829  underhang/ball_fault/0g/36.6592.csv
+       16,603,797  underhang/ball_fault/0g/37.6832.csv
+       16,555,782  underhang/ball_fault/0g/38.5024.csv
+       16,526,432  underhang/ball_fault/0g/39.3216.csv
+       16,525,904  underhang/ball_fault/0g/41.3696.csv
+       16,557,819  underhang/ball_fault/0g/42.1888.csv
+       16,496,525  underhang/ball_fault/0g/43.2128.csv
+       16,411,960  underhang/ball_fault/0g/44.032.csv
+       16,048,218  underhang/ball_fault/0g/45.6704.csv
+       16,086,803  underhang/ball_fault/0g/46.08.csv
+       16,174,156  underhang/ball_fault/0g/47.3088.csv
+       16,146,842  underhang/ball_fault/0g/48.128.csv
+       16,150,708  underhang/ball_fault/0g/49.5616.csv
+       16,144,236  underhang/ball_fault/0g/50.5856.csv
+       16,132,757  underhang/ball_fault/0g/51.2.csv
+       15,950,154  underhang/ball_fault/0g/52.8384.csv
+       15,935,065  underhang/ball_fault/0g/53.0432.csv
+       15,961,035  underhang/ball_fault/0g/54.0672.csv
+       15,928,026  underhang/ball_fault/0g/55.0912.csv
+       15,871,364  underhang/ball_fault/0g/56.5248.csv
+       16,094,027  underhang/ball_fault/0g/57.344.csv
+       16,144,110  underhang/ball_fault/0g/58.9824.csv
+     ... last: underhang/outer_race/6g/61.6448.csv
+   sample member underhang/cage_fault/35g/56.1152.csv:
+    lines=250000
+    | -1.2473,-2.7444,0.27906,0.71245,-1.5333,0.16995,3.3308,0.16061
+    | -1.2997,-2.6851,0.73597,0.82876,-1.6414,0.17404,3.4926,-0.25849
+    | -1.2122,-2.9264,0.16903,1.0759,-1.7223,0.18142,3.4882,0.10738
+    | -1.302,-3.0202,0.062785,1.3631,-1.8208,0.18154,3.351,-0.15255
+    | -1.2537,-2.631,0.46591,1.5193,-1.8405,0.18509,3.1969,-0.01538
+    | -1.2305,-2.894,-0.27403,1.496,-1.9806,0.18367,2.9907,-0.026648
+   sample member underhang/cage_fault/20g/37.0688.csv:
+    lines=250000
+    | -0.67084,0.49987,0.12972,-0.32844,1.7841,-0.02227,-1.7237,-0.14391
+    | -0.67606,1.3555,-0.10211,-0.34024,1.7765,0.00085894,-1.7494,0.098181
+    | -0.67144,0.14722,-0.0020083,-0.40628,1.7349,-0.0053724,-1.8073,-0.064908
+    | -0.67302,1.5812,0.24654,-0.37168,1.7841,-0.0027284,-1.7977,-0.0048903
+    | -0.67549,0.1258,-0.30289,-0.40175,1.6823,-0.0076121,-1.9097,0.047679
+    | -0.67125,1.2759,0.51861,-0.27468,1.7331,-0.003967,-1.8609,-0.099905
+  [overhang.zip] 529 members
+                0  overhang/
+                0  overhang/ball_fault/
+                0  overhang/ball_fault/0g/
+       16,560,707  overhang/ball_fault/0g/22.3232.csv
+       16,163,966  overhang/ball_fault/0g/41.3696.csv
+       16,566,032  overhang/ball_fault/0g/12.9024.csv
+       16,534,404  overhang/ball_fault/0g/14.1312.csv
+       16,327,275  overhang/ball_fault/0g/15.7696.csv
+       16,370,965  overhang/ball_fault/0g/16.5888.csv
+       16,334,520  overhang/ball_fault/0g/17.6128.csv
+       16,401,052  overhang/ball_fault/0g/18.6368.csv
+       16,402,175  overhang/ball_fault/0g/19.6608.csv
+       16,498,502  overhang/ball_fault/0g/20.6848.csv
+       16,556,859  overhang/ball_fault/0g/21.504.csv
+       16,515,083  overhang/ball_fault/0g/23.552.csv
+       16,206,866  overhang/ball_fault/0g/24.3712.csv
+       16,274,589  overhang/ball_fault/0g/25.8048.csv
+       16,249,531  overhang/ball_fault/0g/26.4192.csv
+       16,347,117  overhang/ball_fault/0g/27.4432.csv
+       16,166,104  overhang/ball_fault/0g/28.8768.csv
+       16,143,934  overhang/ball_fault/0g/29.2864.csv
+       16,017,602  overhang/ball_fault/0g/30.1056.csv
+       15,911,796  overhang/ball_fault/0g/31.5392.csv
+       15,892,854  overhang/ball_fault/0g/32.768.csv
+       15,934,938  overhang/ball_fault/0g/33.5872.csv
+       15,917,634  overhang/ball_fault/0g/34.4064.csv
+       15,930,079  overhang/ball_fault/0g/35.6352.csv
+       15,974,952  overhang/ball_fault/0g/36.4544.csv
+       16,018,174  overhang/ball_fault/0g/37.4784.csv
+       16,070,712  overhang/ball_fault/0g/38.2976.csv
+       16,099,868  overhang/ball_fault/0g/39.5264.csv
+       16,115,306  overhang/ball_fault/0g/40.3456.csv
+       16,052,319  overhang/ball_fault/0g/42.3936.csv
+       15,993,962  overhang/ball_fault/0g/43.4176.csv
+       15,944,651  overhang/ball_fault/0g/44.032.csv
+       16,005,877  overhang/ball_fault/0g/45.2608.csv
+       16,034,485  overhang/ball_fault/0g/46.4896.csv
+       15,995,963  overhang/ball_fault/0g/47.5136.csv
+       15,961,355  overhang/ball_fault/0g/48.5376.csv
+       15,950,924  overhang/ball_fault/0g/49.5616.csv
+       15,942,922  overhang/ball_fault/0g/50.9952.csv
+       15,966,142  overhang/ball_fault/0g/51.8144.csv
+       15,995,118  overhang/ball_fault/0g/52.4288.csv
+       16,016,761  overhang/ball_fault/0g/53.0432.csv
+       16,024,421  overhang/ball_fault/0g/54.6816.csv
+       16,038,448  overhang/ball_fault/0g/55.7056.csv
+       16,046,279  overhang/ball_fault/0g/56.32.csv
+       16,034,229  overhang/ball_fault/0g/58.1632.csv
+       16,001,280  overhang/ball_fault/0g/58.7776.csv
+       15,980,923  overhang/ball_fault/0g/59.8016.csv
+     ... last: overhang/outer_race/6g/61.8496.csv
+   sample member overhang/ball_fault/6g/55.296.csv:
+    lines=250000
+    | -1.2412,11.621,-6.7473,-2.9892,-4.2017,2.668,2.5736,0.28692
+    | -1.2352,6.6857,-4.2439,-5.3147,-4.2309,2.709,2.8342,-0.097204
+    | -1.2323,1.552,-0.19309,-2.2692,-4.1829,2.7536,3.0246,0.037482
+    | -1.24,-1.6626,2.0981,4.977,-4.22,2.7461,2.9897,0.14725
+    | -1.2338,-1.0225,2.2476,12.371,-4.1442,2.8214,2.8739,-0.18166
+    | -1.2376,-1.9046,1.7085,16.178,-4.2371,2.8201,2.4692,0.28994
+   sample member overhang/outer_race/0g/53.248.csv:
+    lines=250000
+    | -0.79755,-1.4788,1.0471,-0.0066906,0.83892,-0.029618,-0.66834,0.38147
+    | -0.75973,-1.3324,0.98059,0.65379,0.93388,-0.022982,-0.69262,-0.21948
+    | -0.8855,-1.1516,0.65881,1.0166,0.95985,0.0029254,-0.72737,0.29089
+    | -0.8127,-1.6056,0.67519,0.97755,0.9404,-0.0092165,-0.81185,0.18375
+    | -0.92646,-0.91457,1.053,0.52026,1.1003,-0.0052313,-0.74468,-0.096133
+    | -0.79182,-2.0462,0.99927,-0.0044297,1.037,-0.007856,-0.84845,0.61913

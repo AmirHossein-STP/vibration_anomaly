@@ -1,0 +1,682 @@
+{
+ "citation": "Mixed fault dataset of bearings and gearboxes under variable operating conditions, Mendeley Data v1, doi:10.17632/yrms2v89p7.1",
+ "condensed": {
+  "bank.json": {
+   "sha256": "09b841d20a846cd4134bc8ddc7a2e3f286aa770383787d86033a0a0c655f003a",
+   "size": 253
+  },
+  "records.csv": {
+   "sha256": "3bfa3cf30d5c0306d969698f3c6509b011e97adfedfae3a12f6cf929f80c63e2",
+   "size": 14668
+  },
+  "sig/BF_1200.npy": {
+   "sha256": "72189e3c293a81167741c3f0061cf2d54b7b9cae7ed96247513b59a59f1ac335",
+   "size": 2160128
+  },
+  "sig/BF_1800.npy": {
+   "sha256": "ffb43ee97fcb88d5e56d3abf0646444e317f825e5b42bc4196b9e78a9a9979cd",
+   "size": 2160128
+  },
+  "sig/BF_200-2400-200.npy": {
+   "sha256": "b576517c6769393f02d4eb4dd30d47b29ba119d700ed6c79524f95cb79d15026",
+   "size": 2160128
+  },
+  "sig/BF_2400.npy": {
+   "sha256": "a61aaa8736dbea7facdf146256314ac9a7653eeeadc20b17eacf1c0ccca32543",
+   "size": 2160128
+  },
+  "sig/CF_1200.npy": {
+   "sha256": "f8ba043dd8226bd12d1397608cfcaaacd5824374bdb9725af4723761a27cf318",
+   "size": 2160128
+  },
+  "sig/CF_1800.npy": {
+   "sha256": "cc51b4d54e3727856ea8921b9bfbb0940d170efa7f452175c78457ee1b4fee0e",
+   "size": 2160128
+  },
+  "sig/CF_200-2400-200.npy": {
+   "sha256": "31cbcfae4d48f20f638c66aa883f5a01796fc7304fea7586a370265a33534770",
+   "size": 2160128
+  },
+  "sig/CF_2400.npy": {
+   "sha256": "0595897acba7db5f637e177511dfafd91b5e4fbab5a8d1ebeceb4966129f6302",
+   "size": 2160128
+  },
+  "sig/IF+OF_1200.npy": {
+   "sha256": "5c83b9dbc6ca779244ad0a37f59249a61763d552539ccfa5d945ecec09449d3f",
+   "size": 2160128
+  },
+  "sig/IF+OF_1800.npy": {
+   "sha256": "5a4d9fb79b23135d6b2d4290b0482ada219624cd67329c3aa22040f42a1d2c15",
+   "size": 2160128
+  },
+  "sig/IF+OF_200-2400-200.npy": {
+   "sha256": "36045c50fead313b3ded5f9eec8cb3846be937d01fa7fdeb1133dae63ff5b546",
+   "size": 2160128
+  },
+  "sig/IF+OF_2400.npy": {
+   "sha256": "2114c0d72e2802ed4312197e58a6cf80f89fece8cc97529e07a56964886aa4b5",
+   "size": 2160128
+  },
+  "sig/IF+eccentric-gear_1200.npy": {
+   "sha256": "e89c0c8c261d2622a5c2b1093e57cbcf1f635894e46fc3f6b71041b08ec1ee36",
+   "size": 2160128
+  },
+  "sig/IF+eccentric-gear_1800.npy": {
+   "sha256": "ea6bb3c70279065d79c3e0db89212405a8fccc08144a17ff711465445903b600",
+   "size": 2160128
+  },
+  "sig/IF+eccentric-gear_200-2400-200.npy": {
+   "sha256": "0a06e65626576a0f8a6bf9d8b103057bb09afce4c95ec1ed1a45fe187848ff15",
+   "size": 2160128
+  },
+  "sig/IF+eccentric-gear_2400.npy": {
+   "sha256": "d52ef589e2a38df0dfc6e37577a9f09b277036eaf2070c2fa9c533aa5eda69d3",
+   "size": 2160128
+  },
+  "sig/IF+gear-surface-wear_1200.npy": {
+   "sha256": "a428ab76b9933c927b9f517e979bc8a0953d03c72f2a2fbdf4b3a6ea858167f9",
+   "size": 2160128
+  },
+  "sig/IF+gear-surface-wear_1800.npy": {
+   "sha256": "0eb9bf6e9f2dc3dc0b71959b4e3f2eb891faaaaaea4d29223a1d069f05b995b6",
+   "size": 2160128
+  },
+  "sig/IF+gear-surface-wear_200-2400-200.npy": {
+   "sha256": "860a29d0094382a78c9ed571fbbbc1f4b6dcf1eda806e8ce9ae36aa43afd788a",
+   "size": 2160128
+  },
+  "sig/IF+gear-surface-wear_2400.npy": {
+   "sha256": "4052bdc5203893a6dc3b15e57a31d7e224891a4c54fb77611b77d871c827532b",
+   "size": 2160128
+  },
+  "sig/IF+gear-tooth-break_1200.npy": {
+   "sha256": "0c955ade5a80899dc43cb703f19f313ba2887bac111ba43b9f736da8a1136791",
+   "size": 2160128
+  },
+  "sig/IF+gear-tooth-break_1800.npy": {
+   "sha256": "32ca8195b27d6df7ec09978815c5989f5de8c3430fd4395ced23f8a4f59d637a",
+   "size": 2160128
+  },
+  "sig/IF+gear-tooth-break_200-2400-200.npy": {
+   "sha256": "715c3a56be01a82ef908d24664ac4b6e941c097b2817980b156b6567913a9979",
+   "size": 2160128
+  },
+  "sig/IF+gear-tooth-break_2400.npy": {
+   "sha256": "d513c5c1cd07fe026e41ee92e034f0246d7bdb53bff3291489d3eedfdb390559",
+   "size": 2160128
+  },
+  "sig/IF_1200.npy": {
+   "sha256": "2e1a7707243c32a97cf3c075c620399f3a03a5a987a84f3fc314e5cdd1956517",
+   "size": 2160128
+  },
+  "sig/IF_1800.npy": {
+   "sha256": "1978b9d27a4f54b08f0fd6805b2c39a3033b4967d555581897dbfa2bb0b6655f",
+   "size": 2160128
+  },
+  "sig/IF_200-2400-200.npy": {
+   "sha256": "859a0455ed2060c8e769850926175b9b9ecd184cb533cf677dbafc89021094c5",
+   "size": 2160128
+  },
+  "sig/IF_2400.npy": {
+   "sha256": "9d8e2f3d3c1d66e5ac89dd2ae6f18da27f61e71974eb2dd4558030d866449d45",
+   "size": 2160128
+  },
+  "sig/Normal_1200.npy": {
+   "sha256": "aa635ad183715d5c9e6f81a145fc142196e7f3557e9f9f9ebf5486929d210e9d",
+   "size": 2160128
+  },
+  "sig/Normal_1800.npy": {
+   "sha256": "a43ca819be517d4e9c1ee0f46239edcdf49497a4d679d1a3d92fe8163e66f43c",
+   "size": 2160128
+  },
+  "sig/Normal_200-2400-200.npy": {
+   "sha256": "8bb2f3778eff0066c95ba229d389834f193e55da53a1caf4190a51b2caa1fc99",
+   "size": 2160128
+  },
+  "sig/Normal_2400.npy": {
+   "sha256": "4629f7f2fe9a288ee436ece8815864b4324d1f86da6cdf4667e9691e98b1eeba",
+   "size": 2160128
+  },
+  "sig/OF+eccentric-gear_1200.npy": {
+   "sha256": "9842c5ec9d4dd2ccee2d4be426f407ce278dddda5741a9bf6aade5431c1a2138",
+   "size": 2160128
+  },
+  "sig/OF+eccentric-gear_1800.npy": {
+   "sha256": "157c6fef74e6156a2677911e928a53f7f52181afceec9b5f9a04331e6324c805",
+   "size": 2160128
+  },
+  "sig/OF+eccentric-gear_200-2400-200.npy": {
+   "sha256": "9f2fa0cf54d815bcdbc0b06c226f473a9bc23457f2ac698046b31fe03f35f24a",
+   "size": 2160128
+  },
+  "sig/OF+eccentric-gear_2400.npy": {
+   "sha256": "869f8992583e2be59d9a1a7b1cefdf35ae6d19aea51338e9342ffd71505a1d07",
+   "size": 2160128
+  },
+  "sig/OF+gear-surface-wear_1200.npy": {
+   "sha256": "afa137da64fc767284926b12f18b2da41ed474649baa0b177315ac9ea0940053",
+   "size": 2160128
+  },
+  "sig/OF+gear-surface-wear_1800.npy": {
+   "sha256": "1b64b242808245c9d7284ed20bd4b003dc7caaeff7dae3174f0f5072314667ba",
+   "size": 2160128
+  },
+  "sig/OF+gear-surface-wear_200-2400-200.npy": {
+   "sha256": "a18deff00e17b48b8ea92f135ac6bea4d639ae8d9d3ac337d1bf2d6f6b1838e9",
+   "size": 2160128
+  },
+  "sig/OF+gear-surface-wear_2400.npy": {
+   "sha256": "5bb74fbda29ffe136c66823ed3796ddc169f3d6640c0d05400f0890bb4c0acfb",
+   "size": 2160128
+  },
+  "sig/OF+gear-tooth-break_1200.npy": {
+   "sha256": "86d9050748899a0c893848899644e2a67677e62c0f5131932edddb6bc80987af",
+   "size": 2160128
+  },
+  "sig/OF+gear-tooth-break_1800.npy": {
+   "sha256": "b23de72cbff131862c891a9b0d92e6d99196f032a9d8f05116ad635e62046999",
+   "size": 2160128
+  },
+  "sig/OF+gear-tooth-break_200-2400-200.npy": {
+   "sha256": "da125b09e01b6dfdd5fbefbf2d9c1ffd96767738002742adbc3eb82f271f4f15",
+   "size": 2160128
+  },
+  "sig/OF+gear-tooth-break_2400.npy": {
+   "sha256": "06430586824a1a99ed077fe6ab686a321e1c84c09d372f734a53c1dd32a924d8",
+   "size": 2160128
+  },
+  "sig/OF_1200.npy": {
+   "sha256": "8e21fc14521e71f2f68faaeebfe6232ab8dc78d0266466a706c6d00efd0747d6",
+   "size": 2160128
+  },
+  "sig/OF_1800.npy": {
+   "sha256": "d9c256e374d6e54c6e3401678256834af164f4d60b2aac32459f5952fcb56da0",
+   "size": 2160128
+  },
+  "sig/OF_200-2400-200.npy": {
+   "sha256": "d89cb80f529ad89d5045a670785bfc3fc2036e12e7152841fedf850f02c7e055",
+   "size": 2160128
+  },
+  "sig/OF_2400.npy": {
+   "sha256": "9a69947e0de52f507bc195e23259e4037b15e308a2107ca719ca3b93e78f7582",
+   "size": 2160128
+  },
+  "sig/eccentric-gear_1200.npy": {
+   "sha256": "d79aa2f75222957240ab4a345a85261c4d24961c2d728de2d6b8c388e21353f1",
+   "size": 2160128
+  },
+  "sig/eccentric-gear_1800.npy": {
+   "sha256": "5fb1883990b096bc4e5efa6648cdf2662a7fd981a3abf51409bc838ce1caa483",
+   "size": 2160128
+  },
+  "sig/eccentric-gear_200-2400-200.npy": {
+   "sha256": "c0b5dcc922d6ef6d9c6f27c656408f6e1c6d5d249dacfa109f2669643eb2bb3c",
+   "size": 2160128
+  },
+  "sig/eccentric-gear_2400.npy": {
+   "sha256": "cb6d9be0afa2e5f24ae8d5635e2da4ae2d3c6cc2b3f4540c81f0afdbaf7ec168",
+   "size": 2160128
+  },
+  "sig/gear-surface-wear_1200.npy": {
+   "sha256": "fef6856b081312b264d0d34515da25d5de5731dfa1a97bca2c572b1741948306",
+   "size": 2160128
+  },
+  "sig/gear-surface-wear_1800.npy": {
+   "sha256": "a9a0b62bc0cda84aa46b195a7588a3c39a2f2ce5ed5ff480db7aab240025a88c",
+   "size": 2160128
+  },
+  "sig/gear-surface-wear_200-2400-200.npy": {
+   "sha256": "abd36f327d3e4bb04168f39a6140c49da16c2161647880158bbc62f3c4d61c64",
+   "size": 2160128
+  },
+  "sig/gear-surface-wear_2400.npy": {
+   "sha256": "295c8fa08aff150ec0520f650e631542dad929c45c6feb1df7df88446728628f",
+   "size": 2160128
+  },
+  "sig/gear-tooth-break_1200.npy": {
+   "sha256": "673f86132dd65aa2acc30bc60ce12fa218c3a48b3be34f675d60f120849a50d4",
+   "size": 2160128
+  },
+  "sig/gear-tooth-break_1800.npy": {
+   "sha256": "499292e962a2f6bd336899b8993e94eb4d2fbeea91226e32f8745a9c171fcf3a",
+   "size": 2160128
+  },
+  "sig/gear-tooth-break_200-2400-200.npy": {
+   "sha256": "4a7399451eee696e8be43552d8549942ace34bbf4ddc6174bfbe072b81682cad",
+   "size": 2160128
+  },
+  "sig/gear-tooth-break_2400.npy": {
+   "sha256": "b5d06e43a420125423af38c121e91cdaff9cf4988f33ab51094ff1e6e8ddc43f",
+   "size": 2160128
+  },
+  "sig/normal_1200.npy": {
+   "sha256": "e887dd6c7b2f6ddf55e988906b6d2e70c9014029ffddf9f4e9b84a1bd4fed275",
+   "size": 2160128
+  },
+  "sig/normal_1800.npy": {
+   "sha256": "839fda42a6a9f01c1cf412f11b38d2c5a03faf2ce70ec57bc0db61b50819f7be",
+   "size": 2160128
+  },
+  "sig/normal_200-2400-200.npy": {
+   "sha256": "33b33732c3b0c60dc2e1a2bdd500c0fc7c6dbe75d40bc172d83118ad70b41db5",
+   "size": 2160128
+  },
+  "sig/normal_2400.npy": {
+   "sha256": "eea0fe7e18f6b59387903e3bb02ef7fe430588086efd15c37f70e2041f158ebd",
+   "size": 2160128
+  }
+ },
+ "dataset": "pla",
+ "history": [
+  {
+   "at": "2026-11-12T07:17:41Z",
+   "by": "multidataaa-1050",
+   "event": "raw verified"
+  },
+  {
+   "at": "2026-11-12T07:17:45Z",
+   "by": "multidataaa-1050",
+   "event": "complete"
+  }
+ ],
+ "license": "CC BY 4.0",
+ "notes": null,
+ "raw": {
+  "BF_1200.csv": {
+   "publisher_checksum": "sha256:18a8d8a914afdd3f3a52e47d0735f8808c4bf47e92bb4c44ea2e17a2938c436a",
+   "sha256": "18a8d8a914afdd3f3a52e47d0735f8808c4bf47e92bb4c44ea2e17a2938c436a",
+   "size": 18501922,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/628087d6-6cf0-4ee7-8ca4-20bcbac974e7/file_downloaded"
+  },
+  "BF_1800.csv": {
+   "publisher_checksum": "sha256:cd1e61ac75a22b89d77148302678a29d32b400bf6f0247fc23052d071ce76e5a",
+   "sha256": "cd1e61ac75a22b89d77148302678a29d32b400bf6f0247fc23052d071ce76e5a",
+   "size": 18266886,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/cc9aa756-0c83-4bc5-9a28-2f718cbb42fe/file_downloaded"
+  },
+  "BF_200-2400-200.csv": {
+   "publisher_checksum": "sha256:e32f4a0f9439552e33aa4c3f74a79d363cbbdf4c4e1e84cecd8ebedffacca2c3",
+   "sha256": "e32f4a0f9439552e33aa4c3f74a79d363cbbdf4c4e1e84cecd8ebedffacca2c3",
+   "size": 18574904,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/4f68d8a6-714a-4af0-ad46-16d875024c3e/file_downloaded"
+  },
+  "BF_2400.csv": {
+   "publisher_checksum": "sha256:17894ab73275aea7ade33fafdb34661af5e08db207d8c47ed14f1b9c19383be4",
+   "sha256": "17894ab73275aea7ade33fafdb34661af5e08db207d8c47ed14f1b9c19383be4",
+   "size": 18125068,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/83c602d5-87ae-4bad-81cc-d4ac78f1a230/file_downloaded"
+  },
+  "CF_1200.csv": {
+   "publisher_checksum": "sha256:ca9df988539616298af03c957c3e749ed25184d21a6bf8f9db65489db20ee64c",
+   "sha256": "ca9df988539616298af03c957c3e749ed25184d21a6bf8f9db65489db20ee64c",
+   "size": 18754014,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/fba1f473-f35d-4490-8bed-4f001ff191be/file_downloaded"
+  },
+  "CF_1800.csv": {
+   "publisher_checksum": "sha256:e0d0b0f67ae1c948adf7904c0bc99e0e59788ecd5a587e4cb15914ac42ccba1d",
+   "sha256": "e0d0b0f67ae1c948adf7904c0bc99e0e59788ecd5a587e4cb15914ac42ccba1d",
+   "size": 18478386,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/ac32acc2-9bfc-48d0-a5ec-efb85942aa27/file_downloaded"
+  },
+  "CF_200-2400-200.csv": {
+   "publisher_checksum": "sha256:f0d1d337d1b76afbdb792da5af1a6e62ff352acd30f8cb3abff94fe9673bda4b",
+   "sha256": "f0d1d337d1b76afbdb792da5af1a6e62ff352acd30f8cb3abff94fe9673bda4b",
+   "size": 18643651,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/d2e82037-d1a6-4c19-8eaa-f338ca5675f5/file_downloaded"
+  },
+  "CF_2400.csv": {
+   "publisher_checksum": "sha256:26af8b56cb5545ea7d85fca58331d3a7309b3544c4a2200818f556b2fb0cf547",
+   "sha256": "26af8b56cb5545ea7d85fca58331d3a7309b3544c4a2200818f556b2fb0cf547",
+   "size": 18272359,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/122446fc-9aa7-4814-bcce-0dfb67d1d88c/file_downloaded"
+  },
+  "IF+OF_1200.csv": {
+   "publisher_checksum": "sha256:15491d640fff0c5a0d1f908ce4eed1eb6bcf8c1c251b4b1485412d0e0303c173",
+   "sha256": "15491d640fff0c5a0d1f908ce4eed1eb6bcf8c1c251b4b1485412d0e0303c173",
+   "size": 18799655,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/710dd130-1742-46d2-8ed9-24e15bb1345a/file_downloaded"
+  },
+  "IF+OF_1800.csv": {
+   "publisher_checksum": "sha256:4844c6e169b4536f03c3f0535f4c46b55757db692533dd23522b35b6d07b84e8",
+   "sha256": "4844c6e169b4536f03c3f0535f4c46b55757db692533dd23522b35b6d07b84e8",
+   "size": 18377406,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/a95ec2f1-57ee-4a0f-9dc5-06c840782a45/file_downloaded"
+  },
+  "IF+OF_200-2400-200.csv": {
+   "publisher_checksum": "sha256:71048c110cecb4390b01e4a156304f9afea220a0bde750e646f67a61b994bdcb",
+   "sha256": "71048c110cecb4390b01e4a156304f9afea220a0bde750e646f67a61b994bdcb",
+   "size": 18565625,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/12b2ed7a-b003-4803-be90-750e3cf40019/file_downloaded"
+  },
+  "IF+OF_2400.csv": {
+   "publisher_checksum": "sha256:1a1ffb0e692115f26d9284d806b3851a9e955f1f8b1d0d60eccf02690fb51dea",
+   "sha256": "1a1ffb0e692115f26d9284d806b3851a9e955f1f8b1d0d60eccf02690fb51dea",
+   "size": 18148107,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/65f86423-f88f-45b9-9991-3b08b9a24a0f/file_downloaded"
+  },
+  "IF+eccentric gear_1200.csv": {
+   "publisher_checksum": "sha256:b2e55573ef1fde172f6081b2989b3f0212bb2514eedc6e469d2c456f104d993a",
+   "sha256": "b2e55573ef1fde172f6081b2989b3f0212bb2514eedc6e469d2c456f104d993a",
+   "size": 19020825,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/a0853b61-a9f0-4ad6-91fb-570920a3b3ce/file_downloaded"
+  },
+  "IF+eccentric gear_1800.csv": {
+   "publisher_checksum": "sha256:2a58ea889e19ac61cbb732560c3e0f3b7bb2358f9f65f41f98691f0fea1976f0",
+   "sha256": "2a58ea889e19ac61cbb732560c3e0f3b7bb2358f9f65f41f98691f0fea1976f0",
+   "size": 18695979,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/ff7c91aa-5b1e-457f-b511-71b550241dc2/file_downloaded"
+  },
+  "IF+eccentric gear_200-2400-200.csv": {
+   "publisher_checksum": "sha256:0a769eeb8ef8588829f57b0348793847b949606e37074c38495578a6eaf90a59",
+   "sha256": "0a769eeb8ef8588829f57b0348793847b949606e37074c38495578a6eaf90a59",
+   "size": 18832499,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/6822c8a8-f0e1-47ee-a11b-c8423c11dec3/file_downloaded"
+  },
+  "IF+eccentric gear_2400.csv": {
+   "publisher_checksum": "sha256:c077790464319a3955db0c9141dba4a299d729d251c1a7410f79658c1531c9e0",
+   "sha256": "c077790464319a3955db0c9141dba4a299d729d251c1a7410f79658c1531c9e0",
+   "size": 18334960,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/6bb5368c-e061-412d-a49a-14f570a0d76e/file_downloaded"
+  },
+  "IF+gear surface wear_1200.csv": {
+   "publisher_checksum": "sha256:1c084e7074f024992b6da76dfbe8203e067f5775eb643115ca57754552c268ee",
+   "sha256": "1c084e7074f024992b6da76dfbe8203e067f5775eb643115ca57754552c268ee",
+   "size": 18761626,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/3dc9239a-0682-4a97-bf53-556694e20164/file_downloaded"
+  },
+  "IF+gear surface wear_1800.csv": {
+   "publisher_checksum": "sha256:ad3beac230c3e1a50d2b6f8966af0cc3985b56eb163b99665f889d6533d7f086",
+   "sha256": "ad3beac230c3e1a50d2b6f8966af0cc3985b56eb163b99665f889d6533d7f086",
+   "size": 18749828,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/31990ad8-54e0-46cb-956b-29a7097f7dba/file_downloaded"
+  },
+  "IF+gear surface wear_200-2400-200.csv": {
+   "publisher_checksum": "sha256:257209524417f623837d6e9f8b60b4367a5e2a8bad446dd1e650a449911228de",
+   "sha256": "257209524417f623837d6e9f8b60b4367a5e2a8bad446dd1e650a449911228de",
+   "size": 19016885,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/789f9ba5-0934-49d6-8ce0-173366f480fb/file_downloaded"
+  },
+  "IF+gear surface wear_2400.csv": {
+   "publisher_checksum": "sha256:e339bf4d3f2d327e84f0f4fbb0d9c3702583b3a91c12f7701f76db69e2bfca2d",
+   "sha256": "e339bf4d3f2d327e84f0f4fbb0d9c3702583b3a91c12f7701f76db69e2bfca2d",
+   "size": 18384039,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/df5c22d7-62d6-4262-89ef-426eb9ca22ff/file_downloaded"
+  },
+  "IF+gear tooth break_1200.csv": {
+   "publisher_checksum": "sha256:128775b9357779c4da8f25c4906ca7477849a668a4696534357d9733b7e94fec",
+   "sha256": "128775b9357779c4da8f25c4906ca7477849a668a4696534357d9733b7e94fec",
+   "size": 18518578,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/602e3309-ead2-4527-847f-d69dac62f47c/file_downloaded"
+  },
+  "IF+gear tooth break_1800.csv": {
+   "publisher_checksum": "sha256:ced96d2e52bbc6caca07d415516b3519a775bde9ea5b9a867aa7c4d89725e71b",
+   "sha256": "ced96d2e52bbc6caca07d415516b3519a775bde9ea5b9a867aa7c4d89725e71b",
+   "size": 18567248,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/0b543ad7-f7a2-44ce-a1b8-236863ca78f9/file_downloaded"
+  },
+  "IF+gear tooth break_200-2400-200.csv": {
+   "publisher_checksum": "sha256:5c2f02b71cd6f51d9328bf79a8ae934d86d4976eab59a96240e74ce2b4504efb",
+   "sha256": "5c2f02b71cd6f51d9328bf79a8ae934d86d4976eab59a96240e74ce2b4504efb",
+   "size": 18685530,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/fe9e35ca-bbae-4aa1-b3a7-6e46b69cc695/file_downloaded"
+  },
+  "IF+gear tooth break_2400.csv": {
+   "publisher_checksum": "sha256:1eea34876ad7d7e0f39e46304e782a68692ece6197faba29da3d3c7f9e9ef2ab",
+   "sha256": "1eea34876ad7d7e0f39e46304e782a68692ece6197faba29da3d3c7f9e9ef2ab",
+   "size": 18242670,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/7b023caa-a18b-4d9a-afca-e6750446b1c8/file_downloaded"
+  },
+  "IF_1200.csv": {
+   "publisher_checksum": "sha256:71071be2fce7e1e8ad49450d7e1932d0a70b52eef77c6664f385312a1fbd8397",
+   "sha256": "71071be2fce7e1e8ad49450d7e1932d0a70b52eef77c6664f385312a1fbd8397",
+   "size": 19036765,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/a9ad738f-0d4c-4c54-97a7-747f66ac72ce/file_downloaded"
+  },
+  "IF_1800.csv": {
+   "publisher_checksum": "sha256:484607157a167213aa85799ed7a3077287ee733c4a91090810ab0b1be64f714f",
+   "sha256": "484607157a167213aa85799ed7a3077287ee733c4a91090810ab0b1be64f714f",
+   "size": 18624426,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/cab1517a-5119-4a46-8ce1-83da3c1d2b0a/file_downloaded"
+  },
+  "IF_200-2400-200.csv": {
+   "publisher_checksum": "sha256:5c7d0d5d7f3e79e17a29c943e05a8026d5ab8fb87c1f7a9c7e92c0cb111eeb62",
+   "sha256": "5c7d0d5d7f3e79e17a29c943e05a8026d5ab8fb87c1f7a9c7e92c0cb111eeb62",
+   "size": 18854500,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/c4b5d8d3-ac9e-4945-bdc2-4185c426d067/file_downloaded"
+  },
+  "IF_2400.csv": {
+   "publisher_checksum": "sha256:3dab1bbf3617080d6a2bf21a571370c52c798eb480ce487081abfb2a92617d94",
+   "sha256": "3dab1bbf3617080d6a2bf21a571370c52c798eb480ce487081abfb2a92617d94",
+   "size": 18364473,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/cc9451aa-8c46-43e2-b9b7-055826288738/file_downloaded"
+  },
+  "Normal_1200.csv": {
+   "publisher_checksum": "sha256:94eeda7d7e9ce8e63186102e8fefc6eb0bd05ef92df4a0d46e49ca5d09ef0e8e",
+   "sha256": "94eeda7d7e9ce8e63186102e8fefc6eb0bd05ef92df4a0d46e49ca5d09ef0e8e",
+   "size": 18766158,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/8864495e-efb4-4211-beb6-987114b24617/file_downloaded"
+  },
+  "Normal_1800.csv": {
+   "publisher_checksum": "sha256:7ac666138ab69cefab630f1bbaa1747abeca2d54f9065e3ca41c22505394066d",
+   "sha256": "7ac666138ab69cefab630f1bbaa1747abeca2d54f9065e3ca41c22505394066d",
+   "size": 18824400,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/21a7fc0b-e3da-482b-8374-d52c975d79b3/file_downloaded"
+  },
+  "Normal_200-2400-200.csv": {
+   "publisher_checksum": "sha256:ca3de7a0ec3e616d65cecb3dc42e85ab7b62ac1eb76c11c92b958b03c4e2b45b",
+   "sha256": "ca3de7a0ec3e616d65cecb3dc42e85ab7b62ac1eb76c11c92b958b03c4e2b45b",
+   "size": 18813955,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/97811d25-9f3a-431a-937f-87dfc18fb4cc/file_downloaded"
+  },
+  "Normal_2400.csv": {
+   "publisher_checksum": "sha256:232a821fb4d85beaa41a06eb41fa1310c22a6bf4d8ae005b38e4f0b3b5753cdc",
+   "sha256": "232a821fb4d85beaa41a06eb41fa1310c22a6bf4d8ae005b38e4f0b3b5753cdc",
+   "size": 18436126,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/1c1fad0a-a25d-49c2-9e71-96017761d399/file_downloaded"
+  },
+  "OF+eccentric gear_1200.csv": {
+   "publisher_checksum": "sha256:9eb8b2fe20ef74e66686555e8f2098cca34ff814598865d57f74b1b691fe6860",
+   "sha256": "9eb8b2fe20ef74e66686555e8f2098cca34ff814598865d57f74b1b691fe6860",
+   "size": 18901458,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/9c52aa34-a55a-44bd-a35e-482f37bd7e9f/file_downloaded"
+  },
+  "OF+eccentric gear_1800.csv": {
+   "publisher_checksum": "sha256:526d1ded0db40b0bd89694d2287b881501b6815dfa4a23f54fdaa01e78b79d8b",
+   "sha256": "526d1ded0db40b0bd89694d2287b881501b6815dfa4a23f54fdaa01e78b79d8b",
+   "size": 18553312,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/5014ed95-c92c-41e3-bfa8-ad226364fd56/file_downloaded"
+  },
+  "OF+eccentric gear_200-2400-200.csv": {
+   "publisher_checksum": "sha256:8b312ced501da757e6107b00c8da1d8764bb29791c014a9086419369523d4c73",
+   "sha256": "8b312ced501da757e6107b00c8da1d8764bb29791c014a9086419369523d4c73",
+   "size": 18717808,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/dd55ceec-9f0c-455d-89d7-cb874a0c6e4f/file_downloaded"
+  },
+  "OF+eccentric gear_2400.csv": {
+   "publisher_checksum": "sha256:feb18d19db829c9840688c38c9df3273b858db82d117e5432ff0ccdb87632cbb",
+   "sha256": "feb18d19db829c9840688c38c9df3273b858db82d117e5432ff0ccdb87632cbb",
+   "size": 18283879,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/f776ae32-9d40-48a9-be17-94f9d5e94294/file_downloaded"
+  },
+  "OF+gear surface wear_1200.csv": {
+   "publisher_checksum": "sha256:995fb3eff71b27df7ecba57b609fb7b30b0fc0b3535fbd67bd2af10d4e5273dd",
+   "sha256": "995fb3eff71b27df7ecba57b609fb7b30b0fc0b3535fbd67bd2af10d4e5273dd",
+   "size": 18812122,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/41038299-a6bf-4123-8c29-525adc0dee65/file_downloaded"
+  },
+  "OF+gear surface wear_1800.csv": {
+   "publisher_checksum": "sha256:c1cc1324b348aa3c9655550bbfefadadadeee4d145fb4ac5d5019de7351de4f3",
+   "sha256": "c1cc1324b348aa3c9655550bbfefadadadeee4d145fb4ac5d5019de7351de4f3",
+   "size": 18568378,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/32af9601-2edd-4051-a928-db16c0c48244/file_downloaded"
+  },
+  "OF+gear surface wear_200-2400-200.csv": {
+   "publisher_checksum": "sha256:d8dd33e267e6894cc02512fba5ff0d5ef9c39e8778106a30473fc5944748a46e",
+   "sha256": "d8dd33e267e6894cc02512fba5ff0d5ef9c39e8778106a30473fc5944748a46e",
+   "size": 18687907,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/d3f9aff9-9b36-453a-9e1a-ae1a6511d8b6/file_downloaded"
+  },
+  "OF+gear surface wear_2400.csv": {
+   "publisher_checksum": "sha256:b47c1383895f056348a991c59a64cc071144e879eaefa946f40be1446a4315ad",
+   "sha256": "b47c1383895f056348a991c59a64cc071144e879eaefa946f40be1446a4315ad",
+   "size": 18330751,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/149830a2-bc6f-4592-a56f-c975bd9c0818/file_downloaded"
+  },
+  "OF+gear tooth break_1200.csv": {
+   "publisher_checksum": "sha256:4d84c213503ac8ddacbc8c52920a067ea46942dc56d4ae6bd42af5709ddcd750",
+   "sha256": "4d84c213503ac8ddacbc8c52920a067ea46942dc56d4ae6bd42af5709ddcd750",
+   "size": 18879223,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/8d980abf-f322-4158-b1a7-d68cb63dc5b4/file_downloaded"
+  },
+  "OF+gear tooth break_1800.csv": {
+   "publisher_checksum": "sha256:43b9c8508b828213d416dc6edee8ce44ba284239ebf1d8e6576111e9f4292c8f",
+   "sha256": "43b9c8508b828213d416dc6edee8ce44ba284239ebf1d8e6576111e9f4292c8f",
+   "size": 18489356,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/37d4ae5d-bca8-4ae4-bfbd-f77b74b0f485/file_downloaded"
+  },
+  "OF+gear tooth break_200-2400-200.csv": {
+   "publisher_checksum": "sha256:0bab580b0c83c3474153f87314b3c1596d6a143505adc9e0672ce8fbe4993560",
+   "sha256": "0bab580b0c83c3474153f87314b3c1596d6a143505adc9e0672ce8fbe4993560",
+   "size": 18678214,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/804f2424-4c57-44c1-8753-88995e84cd1c/file_downloaded"
+  },
+  "OF+gear tooth break_2400.csv": {
+   "publisher_checksum": "sha256:e755e51866dc820b8969f8fae3d3f6ae05b9950b4f846e21949c7be745175755",
+   "sha256": "e755e51866dc820b8969f8fae3d3f6ae05b9950b4f846e21949c7be745175755",
+   "size": 18223442,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/402e770c-3e52-48d6-8667-5c72d1f500d9/file_downloaded"
+  },
+  "OF_1200.csv": {
+   "publisher_checksum": "sha256:86d42c9faf8044ef605089b0819d5a8572edcd1d44ee7c9fa08d39523df2b00d",
+   "sha256": "86d42c9faf8044ef605089b0819d5a8572edcd1d44ee7c9fa08d39523df2b00d",
+   "size": 18595534,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/d24fd331-3ff8-49f1-8b51-6c9443711ca4/file_downloaded"
+  },
+  "OF_1800.csv": {
+   "publisher_checksum": "sha256:d50e3830f768c752a2bfe01e02fb6f9486d09aedd1969df585406747311cba36",
+   "sha256": "d50e3830f768c752a2bfe01e02fb6f9486d09aedd1969df585406747311cba36",
+   "size": 18294479,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/9f42f6f0-e97e-4530-9b05-910415d765f0/file_downloaded"
+  },
+  "OF_200-2400-200.csv": {
+   "publisher_checksum": "sha256:5e358fbea6913e773ddd319e4c1f14026a03ef2b301436ae5f2d57449e8dc3ce",
+   "sha256": "5e358fbea6913e773ddd319e4c1f14026a03ef2b301436ae5f2d57449e8dc3ce",
+   "size": 18553286,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/7666e441-8c15-475c-b659-78762393bcd2/file_downloaded"
+  },
+  "OF_2400.csv": {
+   "publisher_checksum": "sha256:35ad37653f61e8af0a756104c6c222feade9950de332100d6cfc5e20041c9a85",
+   "sha256": "35ad37653f61e8af0a756104c6c222feade9950de332100d6cfc5e20041c9a85",
+   "size": 18090594,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/038cdef0-5528-4337-98f9-7b5f6739bbe5/file_downloaded"
+  },
+  "eccentric gear_1200.csv": {
+   "publisher_checksum": "sha256:73aec10ea52c266d0547eb620350ea76106de07dbefb7a44c13fad85e27a11e8",
+   "sha256": "73aec10ea52c266d0547eb620350ea76106de07dbefb7a44c13fad85e27a11e8",
+   "size": 19046762,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/8d651e9b-c11b-43d5-9d96-71ad7a2bd458/file_downloaded"
+  },
+  "eccentric gear_1800.csv": {
+   "publisher_checksum": "sha256:e004f3071c325d171e13e538c1833664c22f718de510e422ac1c8c5df71de153",
+   "sha256": "e004f3071c325d171e13e538c1833664c22f718de510e422ac1c8c5df71de153",
+   "size": 18572646,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/7be48761-64a5-4955-b818-ccc196af9599/file_downloaded"
+  },
+  "eccentric gear_200-2400-200.csv": {
+   "publisher_checksum": "sha256:03a6af6b504f11ac51d87f32e8936b9d27d73502caa652a6aa1def2a824311e5",
+   "sha256": "03a6af6b504f11ac51d87f32e8936b9d27d73502caa652a6aa1def2a824311e5",
+   "size": 18700474,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/44eaa7d3-0a47-4518-8fbd-d9e35d286061/file_downloaded"
+  },
+  "eccentric gear_2400.csv": {
+   "publisher_checksum": "sha256:a17af961b596925bbf0df820ef3eddfe4b7d97d894c6b783845e5303625daec4",
+   "sha256": "a17af961b596925bbf0df820ef3eddfe4b7d97d894c6b783845e5303625daec4",
+   "size": 18269639,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/0f69b39c-73b2-4ade-9aa3-68d2942aab61/file_downloaded"
+  },
+  "gear surface wear_1200.csv": {
+   "publisher_checksum": "sha256:f8f2d911c49f26db32eef7fe5c6045ca1c1f4d4405b49a86bd4c21bfe83311a0",
+   "sha256": "f8f2d911c49f26db32eef7fe5c6045ca1c1f4d4405b49a86bd4c21bfe83311a0",
+   "size": 18182092,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/082cefd6-bf29-4ad6-919a-f2fe8c7a2e6e/file_downloaded"
+  },
+  "gear surface wear_1800.csv": {
+   "publisher_checksum": "sha256:5a9fb35c2241f7ecf9780e470eb94742eb1aec7fcc39a3bcaaecb099ea827960",
+   "sha256": "5a9fb35c2241f7ecf9780e470eb94742eb1aec7fcc39a3bcaaecb099ea827960",
+   "size": 18474777,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/d5db08ee-6ce0-4a96-af9e-c2c7e7b90147/file_downloaded"
+  },
+  "gear surface wear_200-2400-200.csv": {
+   "publisher_checksum": "sha256:311d5cdbc4bc023bb9cd2e2499dca568c9e67c2b08f7b01269dab9b0576f10ab",
+   "sha256": "311d5cdbc4bc023bb9cd2e2499dca568c9e67c2b08f7b01269dab9b0576f10ab",
+   "size": 18731632,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/1f77b77e-105a-4795-b3b3-9ee315b676fd/file_downloaded"
+  },
+  "gear surface wear_2400.csv": {
+   "publisher_checksum": "sha256:01f18b4a46efdac96682b183502e9a005ef44cf800495b4a69c6998e45df5577",
+   "sha256": "01f18b4a46efdac96682b183502e9a005ef44cf800495b4a69c6998e45df5577",
+   "size": 18226828,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/87a683a5-511a-4487-9913-20b11f06748a/file_downloaded"
+  },
+  "gear tooth break_1200.csv": {
+   "publisher_checksum": "sha256:098ca469bd1c28f59f04abc7c173e8a1f8f9f3d2fc34a63317f0b9cba00ebc4d",
+   "sha256": "098ca469bd1c28f59f04abc7c173e8a1f8f9f3d2fc34a63317f0b9cba00ebc4d",
+   "size": 18976224,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/0f08ce83-c12d-4452-a4c2-7227b9a1127b/file_downloaded"
+  },
+  "gear tooth break_1800.csv": {
+   "publisher_checksum": "sha256:5eedb426e21bdb942d12743995e5deeb83c22520c124a97ca98cd215938a9766",
+   "sha256": "5eedb426e21bdb942d12743995e5deeb83c22520c124a97ca98cd215938a9766",
+   "size": 18510568,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/83a396d7-e06c-4d02-b6dc-1fce1f16f601/file_downloaded"
+  },
+  "gear tooth break_200-2400-200.csv": {
+   "publisher_checksum": "sha256:c5e9addadb4b99df6c1974ae9435e61fb98395d42942c35daa43d99a53246f79",
+   "sha256": "c5e9addadb4b99df6c1974ae9435e61fb98395d42942c35daa43d99a53246f79",
+   "size": 18732260,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/72d60ba4-81b1-49a0-89b7-54773d6e5b0f/file_downloaded"
+  },
+  "gear tooth break_2400.csv": {
+   "publisher_checksum": "sha256:9b795fcf544690f276adc9ce95255a7754a3477e5d572863d86b6f9bcac8b245",
+   "sha256": "9b795fcf544690f276adc9ce95255a7754a3477e5d572863d86b6f9bcac8b245",
+   "size": 18206645,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/80fe2f87-57ee-4310-897c-a5e4e260ce0c/file_downloaded"
+  },
+  "normal_1200.csv": {
+   "publisher_checksum": "sha256:1e16510030c02c15ddae5c9c145e25fa97bc10f2b3f45a337400facfb4acf7e0",
+   "sha256": "1e16510030c02c15ddae5c9c145e25fa97bc10f2b3f45a337400facfb4acf7e0",
+   "size": 18640705,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/2f4f2c1a-76db-43f9-b3f4-d1ffce54a117/file_downloaded"
+  },
+  "normal_1800.csv": {
+   "publisher_checksum": "sha256:3fa010af1e7769132b29d95c03d6a01a0b16e688090ec05f539ac61f114e89a1",
+   "sha256": "3fa010af1e7769132b29d95c03d6a01a0b16e688090ec05f539ac61f114e89a1",
+   "size": 18382427,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/5fdb855b-ed83-4f8a-bfde-c7402d920dfe/file_downloaded"
+  },
+  "normal_200-2400-200.csv": {
+   "publisher_checksum": "sha256:331241eb2bcf78f1202d5b035e78da1ec42384ebbb645e6434149c1e3e3fcc39",
+   "sha256": "331241eb2bcf78f1202d5b035e78da1ec42384ebbb645e6434149c1e3e3fcc39",
+   "size": 18606409,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/ca42b8f8-e321-472c-b03c-43fc2347a969/file_downloaded"
+  },
+  "normal_2400.csv": {
+   "publisher_checksum": "sha256:ed3b9613038d848a4599aaaa0bbb8eea9d949c5a66156183e6dfcd53fd9028e4",
+   "sha256": "ed3b9613038d848a4599aaaa0bbb8eea9d949c5a66156183e6dfcd53fd9028e4",
+   "size": 18017151,
+   "url": "https://data.mendeley.com/public-files/datasets/yrms2v89p7/files/b4dbd7ee-7d81-4a61-89d3-bd0eeff2633a/file_downloaded"
+  }
+ },
+ "raw_on_vault": false,
+ "role": "dev",
+ "sealed": false,
+ "source": {
+  "dataset": "yrms2v89p7",
+  "include": "\\.csv$",
+  "kind": "mendeley",
+  "version": 1
+ },
+ "stage": "ssd",
+ "status": "complete",
+ "version": "mendeley-yrms2v89p7-v1"
+}
