@@ -1,0 +1,10 @@
+sanity PASS: zero correction reproduces v1.1 on all sets
+[G01] trained on 22 source units x 5 seeds
+[G02] trained on 22 source units x 5 seeds
+[G03] trained on 20 source units x 5 seeds
+[G06] trained on 18 source units x 5 seeds
+[dirg] trained on 22 source units x 5 seeds
+[dlr] trained on 22 source units x 5 seeds
+[jnu] trained on 22 source units x 5 seeds
+[pla] trained on 22 source units x 5 seeds
+non-finite training loss (seed 0)

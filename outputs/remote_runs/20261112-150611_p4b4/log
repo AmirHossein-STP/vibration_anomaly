@@ -1,0 +1,31 @@
+sanity PASS: zero correction reproduces v1.1 on all sets
+[G01] trained on 22 source units x 5 seeds
+[G02] trained on 22 source units x 5 seeds
+[G03] trained on 20 source units x 5 seeds
+[G06] trained on 18 source units x 5 seeds
+[dirg] trained on 22 source units x 5 seeds
+[dlr] trained on 22 source units x 5 seeds
+[jnu] trained on 22 source units x 5 seeds
+[pla] trained on 22 source units x 5 seeds
+Traceback (most recent call last):
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p4_b4.py", line 206, in <module>
+    main()
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p4_b4.py", line 145, in main
+    r = folds_of(ds, frames[ds], np.random.default_rng(0), adjust_b4(net))
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p4_baselines.py", line 154, in folds_of
+    cg = score_fold(ref_cg, neg, fc, rng, adjust)
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p4_baselines.py", line 133, in score_fold
+    "auc_all": auc(sn, sp), "auc_race": auc(sn, sp[np.isin(lab, RACE)]), "auc_bc": auc(sn, sp[np.isin(lab, BC)]),
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p4_baselines.py", line 103, in auc
+    return float(roc_auc_score(np.r_[np.zeros(len(neg)), np.ones(len(pos))], np.r_[neg, pos]))
+  File "/home/homa/work/venv/lib/python3.10/site-packages/sklearn/utils/_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+  File "/home/homa/work/venv/lib/python3.10/site-packages/sklearn/metrics/_ranking.py", line 665, in roc_auc_score
+    y_score = check_array(y_score, ensure_2d=False)
+  File "/home/homa/work/venv/lib/python3.10/site-packages/sklearn/utils/validation.py", line 1105, in check_array
+    _assert_all_finite(
+  File "/home/homa/work/venv/lib/python3.10/site-packages/sklearn/utils/validation.py", line 120, in _assert_all_finite
+    _assert_all_finite_element_wise(
+  File "/home/homa/work/venv/lib/python3.10/site-packages/sklearn/utils/validation.py", line 169, in _assert_all_finite_element_wise
+    raise ValueError(msg_err)
+ValueError: Input contains NaN.
