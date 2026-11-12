@@ -1,0 +1,65 @@
+[jnu] 3 healthy conditions, 6 pairs; speed ratio range 1.67
+[dlr] 4 healthy conditions, 8 pairs; speed ratio range 8.33
+[pla] 3 healthy conditions, 6 pairs; speed ratio range 2.00
+[dirg] 17 healthy conditions, 228 pairs; speed ratio range 5.00
+[sqv] 3 healthy conditions, 6 pairs; speed ratio range 4.61
+[upm_a] 3 healthy conditions, 6 pairs; speed ratio range 2.50
+[upm_b] 3 healthy conditions, 6 pairs; speed ratio range 2.50
+[upm_c] 1 healthy conditions, 0 pairs; speed ratio range 1.00
+[uos_a] 6 healthy conditions, 30 pairs; speed ratio range 2.67
+[uos_b] 6 healthy conditions, 30 pairs; speed ratio range 2.67
+[uos_c] 6 healthy conditions, 30 pairs; speed ratio range 2.67
+[mafaulda] 3 healthy conditions, 6 pairs; speed ratio range 2.72
+[sdust] 25 healthy conditions, 528 pairs; speed ratio range 3.00
+[saarland] 192 healthy conditions, 9368 pairs; speed ratio range 13.15
+[cwru] 4 healthy conditions, 12 pairs; speed ratio range 1.04
+[pu] 4 healthy conditions, 6 pairs; speed ratio range 1.67
+[hust] 15 healthy conditions, 30 pairs; speed ratio range 1.09
+[ottawa_2018] 3 healthy conditions, 6 pairs; speed ratio range 1.46
+[G01:cwru] done
+[G02:pu] done
+[G03:sqv] done
+[G03:mafaulda] done
+[G03:ottawa_2018] done
+[G06:hust] done
+[dirg:dirg] done
+[dlr:dlr] done
+[jnu:jnu] done
+[pla:pla] done
+[saarland:saarland] done
+[sdust:sdust] done
+[uos:uos_a] done
+[uos:uos_b] done
+[uos:uos_c] done
+[upm:upm_a] done
+[upm:upm_b] done
+[upm:upm_c] done
+# WP25-A: condition transfer of the healthy reference (notes/36)
+
+CG folds, leave-one-group-out. Oracle = SC over the same c ≠ R (true healthy reference at c).
+
+| set | oracle AUC | floor_v1.1 AUC | B1 AUC | B3 AUC | oracle FA | floor_v1.1 FA / worst | B1 FA / worst | B3 FA / worst |
+|---|---|---|---|---|---|---|---|---|
+| jnu | 0.666 | 0.771 | 0.304 | 0.771 | 0.052 | 0.000 / 0.000 | 0.000 / 0.000 | 0.000 / 0.000 |
+| dlr | 0.944 | 0.967 | 0.557 | 0.967 | 0.034 | 0.678 / 1.000 | 0.678 / 1.000 | 0.678 / 1.000 |
+| pla | 0.836 | 0.799 | 0.468 | 0.799 | 0.017 | 0.000 / 0.000 | 0.009 / 0.017 | 0.000 / 0.000 |
+| dirg | 0.686 | 0.669 | 0.475 | 0.669 | 0.035 | 0.000 / 0.000 | 0.000 / 0.000 | 0.000 / 0.000 |
+| sqv | 0.937 | 0.937 | 0.397 | 0.668 | 0.127 | 0.069 / 0.112 | 0.730 / 0.908 | 0.000 / 0.000 |
+| upm_a | 0.928 | 0.923 | 0.501 | 0.923 | 0.023 | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 |
+| upm_b | 0.983 | 0.981 | 0.457 | 0.981 | 0.034 | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 |
+| uos_a | 0.901 | 0.450 | 0.267 | 0.450 | 0.089 | 0.367 / 0.924 | 0.423 / 1.000 | 0.000 / 0.000 |
+| uos_b | 0.912 | 0.706 | 0.344 | 0.706 | 0.033 | 0.192 / 0.506 | 0.063 / 0.266 | 0.000 / 0.000 |
+| uos_c | 0.987 | 0.947 | 0.387 | 0.947 | 0.073 | 0.000 / 0.000 | 0.000 / 0.000 | 0.000 / 0.000 |
+| mafaulda | 0.751 | 0.598 | 0.471 | 0.542 | 0.016 | 0.000 / 0.000 | 0.000 / 0.000 | 0.000 / 0.000 |
+| sdust | 0.975 | 0.885 | 0.405 | 0.885 | 0.065 | 0.179 / 0.800 | 0.116 / 0.450 | 0.049 / 0.450 |
+| saarland | 0.777 | 0.681 | 0.329 | 0.677 | 0.039 | 0.789 / 1.000 | 0.789 / 1.000 | 0.789 / 1.000 |
+| cwru | 0.947 | 0.948 | 0.950 | 0.948 | 0.104 | 0.095 / 0.105 | 0.009 / 0.026 | 0.009 / 0.026 |
+| pu | 0.886 | 0.243 | 0.522 | 0.243 | 0.109 | 1.000 / 1.000 | 0.009 / 0.014 | 0.000 / 0.000 |
+| hust | 0.918 | 0.848 | 0.840 | 0.835 | 0.044 | 0.167 / 0.200 | 0.656 / 1.000 | 0.078 / 0.089 |
+| ottawa_2018 | 0.916 | 0.890 | 0.372 | 0.709 | 0.023 | 0.065 / 0.083 | 0.097 / 0.125 | 0.000 / 0.000 |
+| **mean** | 0.879 | 0.779 | 0.473 | 0.748 | 0.054 | 0.330 / 0.455 | 0.328 / 0.459 | 0.212 / 0.269 |
+
+## Gate (notes/36 §3)
+
+- **B1:** worst-unit FA 0.459 ≤ 0.15: no; AUC 0.473 ≥ 0.769: no; no set FA worse by > 0.05: no ['sqv', 'uos_a', 'hust'] -> **FAIL**
+- **B3:** worst-unit FA 0.269 ≤ 0.15: no; AUC 0.748 ≥ 0.769: no; no set FA worse by > 0.05: yes -> **FAIL**

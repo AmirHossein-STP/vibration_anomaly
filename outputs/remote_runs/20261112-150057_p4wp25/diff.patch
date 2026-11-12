@@ -1,0 +1,55 @@
+diff --git a/scripts/analysis/p4_baselines.py b/scripts/analysis/p4_baselines.py
+index 92570fd..a352c59 100644
+--- a/scripts/analysis/p4_baselines.py
++++ b/scripts/analysis/p4_baselines.py
+@@ -103,7 +103,9 @@ def auc(neg, pos):
+     return float(roc_auc_score(np.r_[np.zeros(len(neg)), np.ones(len(pos))], np.r_[neg, pos]))
+ 
+ 
+-def score_fold(ref: pd.DataFrame, neg: pd.DataFrame, pos: pd.DataFrame, rng) -> dict | None:
++def score_fold(ref: pd.DataFrame, neg: pd.DataFrame, pos: pd.DataFrame, rng, adjust=None) -> dict | None:
++    """v1.1 on one fold. `adjust(baseline, ref) -> (score_fn(frame) -> scores, threshold)` replaces
++    the scorer and threshold (WP25 transfer variants, notes/36); None = v1.1."""
+     ref, neg, pos = cap(ref, rng), cap(neg, rng), cap(pos, rng)
+     if len(ref) < MIN_REF:
+         return None
+@@ -111,8 +113,11 @@ def score_fold(ref: pd.DataFrame, neg: pd.DataFrame, pos: pd.DataFrame, rng) ->
+     groups = default_groups(ref.recording.astype(str).to_numpy(), ref.t0.to_numpy())
+     b = fit_baseline(X(ref), groups)
+     thr = conformal_threshold(b.cal_scores)
+-    sn = b.score(X(neg)) if len(neg) else np.zeros(0)
+-    sp = b.score(X(pos)) if len(pos) else np.zeros(0)
++    score = lambda f: b.score(X(f))
++    if adjust is not None:
++        score, thr = adjust(b, ref)
++    sn = score(neg) if len(neg) else np.zeros(0)
++    sp = score(pos) if len(pos) else np.zeros(0)
+     lab = pos.label.to_numpy()
+     typ = {}
+     if LINES[0] in ref and ref[LINES].notna().all().all() and len(pos):
+@@ -130,7 +135,7 @@ def score_fold(ref: pd.DataFrame, neg: pd.DataFrame, pos: pd.DataFrame, rng) ->
+     return r
+ 
+ 
+-def folds_of(ds: str, df: pd.DataFrame, rng) -> list[dict]:
++def folds_of(ds: str, df: pd.DataFrame, rng, adjust=None) -> list[dict]:
+     rows = []
+     for u, d in df.groupby("unit"):
+         h, f = d[d.label == 0], d[d.label > 0]
+@@ -146,7 +151,7 @@ def folds_of(ds: str, df: pd.DataFrame, rng) -> list[dict]:
+             sc = score_fold(hc[hc.half == 1], neg, fc, rng)
+             rows.append({**base, "fold": "SC", **(sc or {"skipped": "reference too small"})})
+             if c not in R:
+-                cg = score_fold(ref_cg, neg, fc, rng)
++                cg = score_fold(ref_cg, neg, fc, rng, adjust)
+                 rows.append({**base, "fold": "CG", **(cg or {"skipped": "reference too small"})})
+     return rows
+ 
+untracked: notes/36_p4_wp25_condition_transfer.md
+untracked: reports/R04_cross_domain_bearing_fault_diagnosis_literature_review.pdf
+untracked: reports/R04_cross_domain_bearing_fault_diagnosis_literature_review.tex
+untracked: scripts/analysis/p4_transfer.py
+untracked: test_tbl.aux
+untracked: test_tbl.log
+untracked: test_tbl.tex
+untracked: tests/test_p4_transfer.py
