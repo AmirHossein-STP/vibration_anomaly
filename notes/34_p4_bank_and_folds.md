@@ -100,3 +100,19 @@ unaffected (0 skipped folds). Changes:
 - **A2:** MAFAULDA conditions are measured-speed tertiles of the unit's
   healthy range, as for SQV. Its ~49 speeds each have one 5 s record, so a
   per-speed reference would hold 4 windows. R = the lowest tertile.
+
+## 4. CG folds for the original sets (written 2026-11-12, before scoring them in CG)
+**Rules.** Same harness as §2: halves of each healthy record, per-condition SC,
+and CG from the reference set R. Data are the committed geometry-free caches
+(`v2_cache.load_v2(fset="geofree")`). The Phase 3 A0 SC folds stay the reference
+numbers for these sets. This section only adds CG and its matched SC.
+
+| set | unit | condition | R | positives |
+|---|---|---|---|---|
+| cwru | the rig (one healthy record per load) | motor speed 1797 / 1772 / 1750 / 1730 rpm (load 0–3 HP) | 1730 rpm (lowest speed) | all DE faults |
+| pu | the rig (healthy K001–K006 pooled) | N09_M07_F10, N15_M01_F10, N15_M07_F04, N15_M07_F10 | N09_M07_F10 (900 rpm) | all faults; artificial and real also reported apart |
+| hust | bearing type 6204–6208 | load 0 / 200 / 400 W | 0 W (same nominal speed; lowest load) | all faults of that type |
+| ottawa_2018 | the rig | measured-speed tertiles (as SQV) | lowest tertile | all faults |
+
+MFPT, Ottawa 2023 and the run-to-failure sets have a single condition, so
+they get SC only. Their SC numbers are Phase 3's.

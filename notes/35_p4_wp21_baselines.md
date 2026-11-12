@@ -72,3 +72,44 @@
 - **Records still left out:**
   - SDUST random-speed files and the PLA sweep, which need a speed estimate;
   - UOS rotor-fault and MAFAULDA added-mass records (other_fault).
+
+## Update 2026-11-12 (A1, A2): typing and CG folds for the original sets
+Same harness, regenerated `outputs/p4/wp21/report.md` (run `20261112-*_p4wp21b`). The new-set
+numbers above are unchanged.
+
+**Original sets** (rules: notes/34 §4).
+
+| set | SC AUC | CG AUC | SC−CG | FA CG | worst FA CG |
+|---|---|---|---|---|---|
+| cwru (R = 1730 rpm) | 0.946 | 0.948 | −0.001 | 0.095 | 0.105 |
+| pu (R = 900 rpm, test at 1500) | 0.881 | **0.243** | 0.643 | **1.000** | 1.000 |
+| hust (R = 0 W) | 0.912 | 0.848 | 0.070 | 0.167 | 0.200 |
+| ottawa_2018 (R = lowest speed tertile) | 0.901 | 0.890 | 0.026 | 0.065 | 0.083 |
+
+**Over all 18 sets:** SC 0.869 → CG 0.779, with CG FA 0.33.
+
+The condition-gap failure is largest where the speed changes most:
+- PU: 900 → 1500 rpm, AUC below chance;
+- UOS-a, from 600 rpm;
+- CWRU (1730–1797 rpm, a 4% speed range) has no gap at all.
+
+This is the speed dependence that WP25-A has to learn.
+
+**Physics typing** (IR vs OR balanced accuracy on detected windows, sets with geometry).
+
+| set | SC | CG | note |
+|---|---|---|---|
+| sqv | 0.99 | 0.99 | NSK 6203, measured speed |
+| mafaulda | 0.94 (OR only) | — (no OR detected in CG) | |
+| sdust | **0.28** | **0.23** | inverted; see the data-quality check below |
+| dirg | 0.25 (IR only) | — | weak fault signal; nominal speed above actual (Daga et al. §2.1) |
+
+**Data-quality check (SDUST), not a tuning step.**
+- The mean log-bin rise of fault over healthy at matched conditions peaks at
+  4.15 / 8.15 / 12.25 orders for OR. The 6205 at nominal speed predicts
+  BPFO = 3.57.
+- So the documented speed (motor) is not the test-bearing shaft speed, by a
+  factor of about 1.16.
+- **SDUST is marked not typable by physics** (`p4_cache.GEOMETRY` keeps it, for
+  the record only). Its geometry-free detection is unaffected.
+- Nothing is corrected using labels.

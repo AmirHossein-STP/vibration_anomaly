@@ -1,0 +1,38 @@
+[jnu] 12/12 records usable
+[jnu] 348 windows in 1 s -> outputs/p4/cache/jnu_geofree_07ba7fe131d4.csv.gz
+[dlr] 28/28 records usable
+[dlr] 1652 windows in 1 s -> outputs/p4/cache/dlr_geofree_258e2e56eb76.csv.gz
+[pla] 21/64 records usable
+[pla] 1239 windows in 1 s -> outputs/p4/cache/pla_geofree_47d1727d1e07.csv.gz
+[dirg] 119/119 records usable
+[dirg] 2261 windows in 2 s -> outputs/p4/cache/dirg_geofree_e28c36cdbe1e.csv.gz
+[sqv] 51/51 records usable
+[sqv] 2751 windows in 3 s -> outputs/p4/cache/sqv_geofree_54618f80b133.csv.gz
+[upm_a] 45/45 records usable
+[upm_a] 2655 windows in 2 s -> outputs/p4/cache/upm_a_geofree_80a174211071.csv.gz
+[upm_b] 45/45 records usable
+[upm_b] 4005 windows in 3 s -> outputs/p4/cache/upm_b_geofree_769a15ea49de.csv.gz
+[upm_c] 15/15 records usable
+[upm_c] 1725 windows in 2 s -> outputs/p4/cache/upm_c_geofree_aaca50ded9fd.csv.gz
+[uos_a] 24/192 records usable
+[uos_a] 3816 windows in 4 s -> outputs/p4/cache/uos_a_geofree_b7070ef52465.csv.gz
+[uos_b] 24/192 records usable
+[uos_b] 3816 windows in 4 s -> outputs/p4/cache/uos_b_geofree_1ef649098ef3.csv.gz
+[uos_c] 24/192 records usable
+[uos_c] 3816 windows in 4 s -> outputs/p4/cache/uos_c_geofree_58c287108468.csv.gz
+[mafaulda] 344/1120 records usable
+[mafaulda] 3096 windows in 3 s -> outputs/p4/cache/mafaulda_geofree_651bcec2a957.csv.gz
+[sdust] 250/381 records usable
+[sdust] 20250 windows in 18 s -> outputs/p4/cache/sdust_geofree_1ba07c7b8592.csv.gz
+[saarland] 1151/1151 records usable
+[saarland] 67909 windows in 49 s -> outputs/p4/cache/saarland_geofree_e1a00b6d576c.csv.gz
+duplicates: 0 records share a full-signal hash, 0 share the first 5 s of channel 0
+[dirg] 119/119 records usable
+[dirg] 2261 windows in 1 s -> outputs/p4/cache/dirg_cpw_ed1dc2351851.csv.gz
+[sqv] 51/51 records usable
+[sqv] 2751 windows in 2 s -> outputs/p4/cache/sqv_cpw_3e0e94ced5b2.csv.gz
+[mafaulda] 344/1120 records usable
+[mafaulda] 3096 windows in 1 s -> outputs/p4/cache/mafaulda_cpw_85f149cdc89b.csv.gz
+[sdust] 250/381 records usable
+[sdust] 20250 windows in 5 s -> outputs/p4/cache/sdust_cpw_31f34a1d1bc0.csv.gz
+duplicates: 0 records share a full-signal hash, 0 share the first 5 s of channel 0

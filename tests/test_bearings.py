@@ -12,6 +12,7 @@ PUBLISHED_ORDERS = {          # designation: (BPFO, BPFI, tolerance) in orders
     "LDK UER204": (107.91 / 35, None, 0.002),
     "MFPT test bearing": (81.125 / 25, 118.875 / 25, 1e-9),
     "Rexnord ZA-2115": (236.4 / (2000 / 60), 296.9 / (2000 / 60), 0.01),
+    "MAFAULDA ABVT": (2.9980, 5.0020, 0.001),
 }
 
 
@@ -43,3 +44,8 @@ def test_inputs_are_validated():
         from_factors(bpfo=5.0, bpfi=3.0)
     with pytest.raises(KeyError):
         lookup("no such bearing")
+
+
+def test_dirg_roller_orders_from_table1():
+    g = lookup("DIRG B1 roller")          # Z = 10, d/D = 9/40.5, alpha = 0
+    assert abs(g.bpfo - 5 * (1 - 9 / 40.5)) < 1e-12 and abs(g.bpfi - 5 * (1 + 9 / 40.5)) < 1e-12

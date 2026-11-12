@@ -66,6 +66,13 @@ CATALOG: dict[str, tuple[BearingGeometry | FaultOrders, str]] = {
     "Rexnord ZA-2115": (BearingGeometry("Rexnord ZA-2115", 16, 0.331, 2.815, 15.17),
                         "Qiu et al. 2006 (IMS); BPFO 236.4, BPFI 296.9 Hz at 2000 rpm"),
     "61806-2RS": (BearingGeometry("61806-2RS", 19, 3.18, 35.5), "Paderborn LDM description, Table 1"),
+    # Phase 4 bank (notes/34)
+    "DIRG B1 roller": (BearingGeometry("DIRG B1 roller", 10, 9.0, 40.5),
+                       "Daga et al., MSSP 2019, 'Description and analysis of open access data', Table 1"),
+    "MAFAULDA ABVT": (BearingGeometry("MAFAULDA ABVT", 8, 7.145, 28.519),
+                      "MAFAULDA database description (SpectraQuest ABVT); BPFO 2.9980, BPFI 5.0020"),
+    "SDUST 6205": (BearingGeometry("SDUST 6205", 9, 7.938, (25 + 52) / 2),
+                   "SDUST dataset PDF, Table 1 (Z, Dw); pitch = (bore+OD)/2 approximation"),
 }
 # HUST (Thuan & Hong 2023): balls and ball diameter from the paper; pitch
 # diameter is NOT published -- (bore + OD) / 2 is the standard approximation.
