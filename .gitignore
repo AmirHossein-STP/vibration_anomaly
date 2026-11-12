@@ -100,3 +100,4 @@ reports/IRANYekanX_Fonts/
 
 # Phase 4 window caches live on the vault (rebuild: scripts/analysis/p4_cache.py)
 outputs/p4/cache/*.csv.gz
+outputs/p4/cache2/*.csv.gz

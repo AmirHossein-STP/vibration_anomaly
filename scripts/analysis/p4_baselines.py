@@ -39,8 +39,8 @@ def num(s) -> pd.Series:
     return pd.to_numeric(s, errors="coerce")
 
 
-def prepare_original(ds: str) -> pd.DataFrame:
-    df = load_v2(ds, fset="geofree")
+def prepare_original(ds: str, loader=None) -> pd.DataFrame:
+    df = loader(ds) if loader else load_v2(ds, fset="geofree")
     df["unit"] = df["unit"].map(lambda u: f"hust/{u}") if ds == "hust" else f"{ds}/rig"
     df["recording"] = df["recording"].astype(str)
     df["condition"] = df["condition"].astype(str)
@@ -66,10 +66,11 @@ def halves(ds: str, df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def prepare(ds: str) -> pd.DataFrame:
+def prepare(ds: str, loader=None) -> pd.DataFrame:
+    """loader(ds) -> raw window frame replaces the v1.1 geofree cache (notes/38: geofree2)."""
     if ds in ORIGINAL:
-        return prepare_original(ds)
-    df = load_p4(ds)
+        return prepare_original(ds, loader)
+    df = loader(ds) if loader else load_p4(ds)
     if ds in GEOMETRY:      # physics lines on the same windows, for v1.1 typing
         lines = load_p4(ds, "cpw")[["recording", "win", *LINES]]
         df = df.merge(lines, on=["recording", "win"], how="left", validate="one_to_one")
@@ -135,7 +136,7 @@ def score_fold(ref: pd.DataFrame, neg: pd.DataFrame, pos: pd.DataFrame, rng, adj
     return r
 
 
-def folds_of(ds: str, df: pd.DataFrame, rng, adjust=None) -> list[dict]:
+def folds_of(ds: str, df: pd.DataFrame, rng, adjust=None, adjust_sc: bool = False) -> list[dict]:
     rows = []
     for u, d in df.groupby("unit"):
         h, f = d[d.label == 0], d[d.label > 0]
@@ -148,7 +149,7 @@ def folds_of(ds: str, df: pd.DataFrame, rng, adjust=None) -> list[dict]:
             hc, fc = h[h.condition == c], f[f.condition == c]
             neg = hc[hc.half == 2]
             base = {"dataset": ds, "unit": u, "condition": c, "is_R": c in R}
-            sc = score_fold(hc[hc.half == 1], neg, fc, rng)
+            sc = score_fold(hc[hc.half == 1], neg, fc, rng, adjust if adjust_sc else None)
             rows.append({**base, "fold": "SC", **(sc or {"skipped": "reference too small"})})
             if c not in R:
                 cg = score_fold(ref_cg, neg, fc, rng, adjust)
