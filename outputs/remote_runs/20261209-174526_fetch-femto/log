@@ -1,0 +1,15 @@
+== femto (nasa-s3-10-femto-bearing, role=dev, stage=vault)
+  1 files, 1.16 GB; 1 to download (1.16 GB)
+curl: (22) The requested URL returned error: 403
+    FEMTO_Bearing.zip: curl exit 22, attempt 1/4
+curl: (22) The requested URL returned error: 403
+    FEMTO_Bearing.zip: curl exit 22, attempt 2/4
+curl: (22) The requested URL returned error: 403
+    FEMTO_Bearing.zip: curl exit 22, attempt 3/4
+curl: (22) The requested URL returned error: 403
+    FEMTO_Bearing.zip: curl exit 22, attempt 4/4
+  [1/1] FAILED FEMTO_Bearing.zip: FEMTO_Bearing.zip: download failed after 4 attempts
+!! femto: femto: 1 files failed (rerun to resume): ['FEMTO_Bearing.zip: FEMTO_Bearing.zip: download failed after 4 attempts']
+== ims (nasa-legacy-ims-zip, role=sealed, stage=vault)
+  1 files, 0.00 GB; 1 to download (0.00 GB)
+curl: (28) Failed to connect to data.nasa.gov port 443 after 22584 ms: Connection timed out

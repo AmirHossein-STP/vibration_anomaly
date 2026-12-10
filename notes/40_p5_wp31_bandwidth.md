@@ -93,3 +93,15 @@ The smallest ρ whose **multi** arm meets all of:
 - **Nothing passes, but the oracle of WP31a ≫ max z:** the head-room is in aggregation.
   WP33's learned scorer is where to look.
 - **Neither:** at these sets' fault sizes, detection is limited by the data, not by bandwidth.
+
+---
+
+## Preliminary Result (2026-12-10, 9/12 `*_hr` sets — runs `20261210-135629_wp31c-cache-9hr`, `20261210-174828_wp31-prelim3`)
+
+Completed on the 9 non-Mendeley `*_hr` sets (`jnu`, `dirg`, `sqv`, `upm_a/b/c`, `mafaulda`, `sdust`, `saarland`); **pending** Mendeley sets (`dlr_hr`, `hust`, `ottawa_2018`). Full tables in `outputs/p5/wp31/{audit.md,report.md,summary.json}`.
+
+- **WP31a (head-room audit, 10 sets):** mean oracle AUC **0.885** vs max-z AUC **0.836** (`+0.049` gap). Largest head-room on `jnu` (`+0.267`), `saarland` (`+0.108`), and `mafaulda` (`+0.081`); `dirg` has none at 12 kHz (`-0.004`).
+- **WP31c parity:** PASS on all 9 sets (`12 kHz full` SC AUC within `±0.0016` of `notes/38` `v1.1.1`).
+- **WP31c rate × band (9 sets):**
+  - `full 12k` SC AUC `0.829` → `multi 25.6k` `0.877` → `multi 51.2k` `0.891` (strong gains on `jnu` `0.673→0.953`, `dirg` `0.676→0.885`, `mafaulda` `0.650→0.828`).
+  - **Gate verdict (9/12 sets):** `Adopted rate: None` — `upm_a/b/c` drop at `51.2 kHz` (`upm_c` also `0.935→0.909` at `25.6 kHz`), and `sdust` P2 worst-unit FA rises from `0.000` (`12 kHz`) to `0.625` (`25.6/51.2 kHz multi`) / `0.900` (`full`).

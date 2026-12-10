@@ -1,0 +1,18 @@
+[dirg] 119/119 records usable
+[dirg] 2261 windows in 1 s -> outputs/p4/cache/dirg_cpw_8084aad4a07a.csv.gz
+[sqv] 51/51 records usable
+[sqv] 2751 windows in 1 s -> outputs/p4/cache/sqv_cpw_38bb9ab3cd3d.csv.gz
+[mafaulda] 344/1120 records usable
+[mafaulda] 3096 windows in 1 s -> outputs/p4/cache/mafaulda_cpw_8da4920d6c26.csv.gz
+[sdust] 250/381 records usable
+[sdust] 20250 windows in 5 s -> outputs/p4/cache/sdust_cpw_5b303d362c57.csv.gz
+Traceback (most recent call last):
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p4_cache.py", line 139, in <module>
+    main()
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p4_cache.py", line 132, in main
+    dup = hashes[hashes.duplicated("sha256", keep=False)].sort_values("sha256")
+  File "/home/homa/work/venv/lib/python3.10/site-packages/pandas/core/frame.py", line 7211, in sort_values
+    k = self._get_label_or_level_values(by[0], axis=axis)
+  File "/home/homa/work/venv/lib/python3.10/site-packages/pandas/core/generic.py", line 1914, in _get_label_or_level_values
+    raise KeyError(key)
+KeyError: 'sha256'

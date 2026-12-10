@@ -137,7 +137,7 @@ cmd_pull() {
   [ "${1:-}" = "--all" ] && all=1
   # Evidence (json, csv, logs, figures) comes home; model binaries and caches
   # stay on the vault unless --all (the .gitignore keeps them out of git either way).
-  [ $all -eq 0 ] && excl=(--exclude='*.pt' --exclude='*.npz' --exclude='*.npy' --exclude='*.pkl' --exclude='*.joblib')
+  [ $all -eq 0 ] && excl=(--exclude='*.pt' --exclude='*.npz' --exclude='*.npy' --exclude='*.pkl' --exclude='*.joblib' --exclude='cache/**' --exclude='cache2/**' --exclude='cache_band/**')
   local h; h=$(host)
   mkdir -p "$REPO/outputs/remote_runs"
   rsync -az --update ${excl[@]+"${excl[@]}"} -e "$RSYNC_RSH" "$h:$VAULT_MNT/projects/$PROJECT/outputs/" "$REPO/outputs/"

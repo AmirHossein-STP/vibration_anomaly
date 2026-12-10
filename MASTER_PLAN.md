@@ -102,8 +102,10 @@ The speed response of a healthy spectrum is rig-specific.
 - **Adopted:** SC AUC unchanged at 0.869; CG FA 0.33 → 0.13, worst unit 0.455 → 0.236;
   parity bit-exact on the original sets.
 
-**A healthy reference recorded at two speeds and pooled:** CG AUC 0.838, FA 0.022, worst unit
-0.039 (notes/38 P2). The per-unit speed slope is worse than pooling.
+**Pooling two healthy reference conditions** raised CG AUC from 0.787 to 0.838 and reduced
+worst-unit FA from 0.230 to 0.039. Fault-window recall at the operating threshold fell from
+0.381 to 0.292. The registered speed-slope criterion failed (worst-unit FA 0.264, limit 0.15).
+WP30 examines the data-collection requirement on matched conditions (notes/38–39).
 
 **Phase 5 planned 2026-11-12: find the faults with a healthy-only target.** Owner questions:
 - "there must be a way";
@@ -113,6 +115,11 @@ The speed response of a healthy spectrum is rig-specific.
 
 New papers read (HRPD, Sci. Rep. 2026, is the closest). None solves healthy-only detection
 across speeds, or typing without target faults, at the bearing level.
+
+**Phase 5 status 2026-12-10 (new 120 GB vault initialized; preliminary WP31 on 9/12 sets).**
+- **Vault rebuilt (`120 GB`, ~96 GB free):** 24 datasets complete (`cwru`, `mfpt`, `paderborn` incl. `KA08`, `xjtu_sy`, `paderborn_ldm`, `ims` sealed via OpenVPN, plus all 9 non-Mendeley `p4bank-1` and `*_hr` native sets).
+- **Blocked upstream (`2026-12-10`):** Mendeley file downloads return `403` (`cf-mitigated: challenge` Cloudflare anti-bot gate, affecting `hust`, `ottawa_2018`, `ottawa_2023`, `dlr`/`dlr_hr`, `pla`, `uos_a/b/c`, `ferrara`, `kaist_rtf`); NASA S3 (`femto`) returns `403`. Need manual browser download + `remote/box data push` or non-Mendeley mirrors.
+- **Preliminary WP31 (notes/40, 9/12 `*_hr` sets):** parity PASS (`±0.0016`); `oracle 0.885 vs max-z 0.836`; SC AUC rises `0.829 → 0.891` (`multi 51.2 kHz`), but `Adopted rate: None` on the 9 sets due to `upm_*` drops at high fs and `sdust` P2 worst FA (`0.000 → 0.625`).
 
 **Work packages (§5):**
 - **WP30:** what healthy data is needed (1/2/3 speeds, spacing, minutes, an abstain rule).
@@ -507,8 +514,10 @@ Phase 4 still apply:
 - Gate: notes/33 §6 against the best hand method of WP31/32.
 
 #### WP34–WP36
-- **WP34, more data:** UNSW, HUST-Huazhong (via the Mac), Tier 2 multi-speed sets, and speed
-  from vibration for varying-speed records.
+- **WP34, more data (expanded 2026-12-10 with 120 GB vault):**
+  - Upload remaining Mendeley sets (`hust`, `ottawa_2018/2023`, `dlr`/`dlr_hr`, `pla`, `uos_a/b/c`) and `femto` manually (`box data push`).
+  - Restore channels/durations previously trimmed for the 32 GiB vault: `saarland` full 60 s + 3 axes, `sdust` all 6 channels, `dirg` axial/A2 channels + `EnduranceTest.zip` (1.5 GB), and `paderborn_ldm` native 64/128 kHz.
+  - Add UNSW, HUST-Huazhong (via the Mac), Tier 2 multi-speed sets (`vibrobox`, `mcc5_thu`, `arkansas`, etc.), and speed from vibration for varying-speed records.
 - **WP35:** freeze v1.2, run the field-realism sets, then the sealed exam once.
 - **WP36:** the owner report: speeds, minutes, sensor rate, expected detection and false
   alarms, abstain behaviour.

@@ -9,7 +9,7 @@ on 2026-10-22.
 | Place | Lifetime | Holds |
 |---|---|---|
 | **Mac** (this repo) | permanent | code, `remote/.box.env` (current IP, gitignored), pulled evidence |
-| **Vault**: the provider's "storage server", a 32 GiB block volume attached to the box, ext4 label `vault`, mounted at `/mnt/vault` | permanent | datasets, env caches, `outputs/` mirror, run records |
+| **Vault**: the provider's "storage server", a block volume (120 GiB) attached to the box, ext4 label `vault`, mounted at `/mnt/vault` | permanent | datasets, env caches, `outputs/` mirror, run records |
 | **Box SSD** (`~/work`), 100 GB | hours: **deleted with the rental** | code checkout, venv, staged data, live runs |
 
 Rule: anything expensive to rebuild lives on the vault, and anything cheap to rebuild lives on the SSD.
@@ -70,7 +70,7 @@ remote/box up <ip> --init-vault
 ```
 `mount_vault.sh --init` partitions and formats **only** if exactly one disk qualifies:
 not the root disk, no partitions, no filesystem or partition-table signature, and
-20–100 GiB. Tested on loop devices: a disk with a filesystem is refused, a
+20–500 GiB. Tested on loop devices: a disk with a filesystem is refused, a
 5 GiB disk is refused, and on a formatted disk `--init` just mounts. From then on the
 vault is found by **label**, never by device name (it was `vdb` on payesh-20, and
 `vdx` in the provider's help).
@@ -108,12 +108,13 @@ on GitHub), and its sha256 is recorded. Paderborn and XJTU-SY raw archives are d
 condensed onto the vault, then deleted. Their raw checksums stay in the manifest, so a re-download can be
 verified.
 
-**Not reachable from the box (2026-10-22). Do not plan around them:**
-- **Kaggle / Google Cloud Storage / Google Drive**: "service not available in your location".
-  So the old Kaggle → laptop → server route is dead from the server side, and Kaggle cannot be a runtime either.
-- KAt DataCenter (uni-paderborn.de): 503, then no route.
-- engineering.case.edu (CWRU): timeout.
-- data.nasa.gov: up, then timing out on the same day. Retries succeeded.
+**Not reachable from the box without VPN/manual relay (updated 2026-12-10):**
+- **Mendeley (`data.mendeley.com/public-files/...`):** returns `403` with `cf-mitigated: challenge` (Cloudflare anti-bot gate, both on the box and from the laptop, and over VPN). Affects `hust`, `ottawa_2018`, `ottawa_2023`, `dlr`, `dlr_hr`, `pla`, `uos_a/b/c`, `ferrara`, `kaist_rtf` — requires browser download + `box data push` or non-Mendeley mirrors.
+- **NASA S3 (`phm-datasets.s3.amazonaws.com`):** returns `403` (`AccessDenied`, affects `femto`).
+- **`download.docker.com`:** `403 Forbidden` (pass `-o Dir::Etc::sourcelist="sources.list" -o Dir::Etc::sourceparts="-"` to `apt-get update`).
+- **Kaggle / Google Cloud Storage / Google Drive:** "service not available in your location" (and Kaggle returned `403` over VPN).
+- KAt DataCenter (`uni-paderborn.de`) / `engineering.case.edu` (CWRU): unreachable / timeout.
+- `data.nasa.gov` (`ims`): times out directly from the box, but **works over OpenVPN** (`107.ovpn` with source-based policy routing on `ens3` so SSH stays up).
 
 Measured downlink: PyPI 15 MB/s, MediaFire 28 MB/s (6 parallel), Mendeley 14 MB/s (8 parallel),
 Zenodo 11 MB/s (6 parallel), GitHub 6–10 MB/s, data.nasa.gov 7 MB/s.
@@ -122,11 +123,9 @@ Untrusted data: each archive is listed before extraction and refused if any memb
 or contains `..`. It is extracted into a new empty directory, which is then checked for symlinks.
 Scripts never run with a data directory on `sys.path`.
 
-### Space budget (32 GiB)
+### Space budget (120 GiB, upgraded 2026-12-09 from 32 GiB)
 
-About 9 GB of datasets, ~0.4 GB of env cache, and ext4 overhead. The rest (~20 GB) is for `outputs/` and run
-records. `fetch` refuses to start a dataset whose expected size would leave less than 1 GB free.
-`box status` shows usage.
+24 datasets currently complete on the vault use ~21 GB (`cwru`, `mfpt`, `paderborn`, `xjtu_sy`, `paderborn_ldm`, `ims`, plus 9 `p4bank-1` and 9 `*_hr` native sets), plus `~1.1 GB` in `outputs/p5/cache_band/` and `~0.4 GB` in `env/`, leaving `~96 GB` free for remaining/expanded datasets, WP33 `.pt` checkpoints, and run records. `fetch` refuses to start a dataset whose expected size would leave less than 1 GB free. `box status` shows usage.
 
 ## Vault layout
 

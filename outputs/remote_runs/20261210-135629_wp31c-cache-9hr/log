@@ -1,0 +1,38 @@
+[cwru] current: outputs/p4/cache2/cwru_geofree2_a79bd616a3a2.csv.gz
+[pu] 16234 windows in 16 s
+[jnu] 348 windows in 1 s
+[dirg] 2261 windows in 2 s
+[sqv] 2751 windows in 3 s
+[upm_a] 2655 windows in 2 s
+[upm_b] 4005 windows in 3 s
+[upm_c] 1725 windows in 1 s
+[mafaulda] 3096 windows in 2 s
+[sdust] 20250 windows in 15 s
+[saarland] 67909 windows in 49 s
+[jnu 12000] 348 windows, bands [np.int64(4)], fs used [np.float64(12000.0)] in 2 s
+[jnu 25600] 348 windows, bands [np.int64(5)], fs used [np.float64(25600.0)] in 3 s
+[jnu 51200] 348 windows, bands [np.int64(7)], fs used [np.float64(50000.0)] in 6 s
+[dirg 12000] 2261 windows, bands [np.int64(4)], fs used [np.float64(12000.0)] in 7 s
+[dirg 25600] 2261 windows, bands [np.int64(5)], fs used [np.float64(25600.0)] in 11 s
+[dirg 51200] 2261 windows, bands [np.int64(7)], fs used [np.float64(51200.0)] in 19 s
+[sqv 12000] 2751 windows, bands [np.int64(4)], fs used [np.float64(12000.0)] in 12 s
+[sqv 25600] 2751 windows, bands [np.int64(5)], fs used [np.float64(25600.0)] in 19 s
+[sqv 51200] 2751 windows, bands [np.int64(5)], fs used [np.float64(25600.0)] in 19 s
+[upm_a 12000] 2655 windows, bands [np.int64(4)], fs used [np.float64(12000.0)] in 10 s
+[upm_a 25600] 2655 windows, bands [np.int64(5)], fs used [np.float64(25600.0)] in 14 s
+[upm_a 51200] 2655 windows, bands [np.int64(6)], fs used [np.float64(40000.0)] in 19 s
+[upm_b 12000] 4005 windows, bands [np.int64(4)], fs used [np.float64(12000.0)] in 15 s
+[upm_b 25600] 4005 windows, bands [np.int64(5)], fs used [np.float64(25600.0)] in 22 s
+[upm_b 51200] 4005 windows, bands [np.int64(6)], fs used [np.float64(40000.0)] in 29 s
+[upm_c 12000] 1725 windows, bands [np.int64(4)], fs used [np.float64(12000.0)] in 8 s
+[upm_c 25600] 1725 windows, bands [np.int64(5)], fs used [np.float64(25600.0)] in 10 s
+[upm_c 51200] 1725 windows, bands [np.int64(6)], fs used [np.float64(40000.0)] in 15 s
+[mafaulda 12000] 3096 windows, bands [np.int64(4)], fs used [np.float64(12000.0)] in 12 s
+[mafaulda 25600] 3096 windows, bands [np.int64(5)], fs used [np.float64(25600.0)] in 15 s
+[mafaulda 51200] 3096 windows, bands [np.int64(7)], fs used [np.float64(50000.0)] in 27 s
+[sdust 12000] 20250 windows, bands [np.int64(4)], fs used [np.float64(12000.0)] in 78 s
+[sdust 25600] 20250 windows, bands [np.int64(5)], fs used [np.float64(25600.0)] in 103 s
+[sdust 51200] 20250 windows, bands [np.int64(5)], fs used [np.float64(25600.0)] in 101 s
+[saarland 12000] 67909 windows, bands [np.int64(4)], fs used [np.float64(12000.0)] in 239 s
+[saarland 25600] 67909 windows, bands [np.int64(4)], fs used [np.float64(20000.0)] in 258 s
+[saarland 51200] 67909 windows, bands [np.int64(4)], fs used [np.float64(20000.0)] in 254 s

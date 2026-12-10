@@ -1,0 +1,1 @@
+bash -c $'\n  ~/work/venv/bin/python -I ~/work/vibration_anomaly_detection/remote/datasets/fetch.py --vault /mnt/vault --scratch ~/work/scratch --repo ~/work/vibration_anomaly_detection fetch mafaulda_hr && \\\n  rm -rf ~/work/scratch/mafaulda ~/work/scratch/mafaulda_hr\n' 

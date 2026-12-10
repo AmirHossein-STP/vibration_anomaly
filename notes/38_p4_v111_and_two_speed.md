@@ -120,8 +120,8 @@ healthy data at a second speed buy the transfer that learning across bearings co
    - PU goes from 0.26 to 0.85 AUC, FA 1.0 → 0.025;
    - SDUST worst FA goes 0.80 → 0;
    - UOS-b goes 0.74 → 0.85.
-   - Both pre-registered conditions hold, so the recommendation is made:
-     **healthy reference at ≥ 2 speeds** (MASTER_PLAN §0 candidate, for the owner).
+   - Correction, 2026-11-26. The registered recommendation applied to P2-slope. Its worst-unit FA was 0.264, above the 0.15 limit.
+   - Pooling reduced worst-unit FA to 0.039. At the calibrated threshold, mean fault-window recall fell from 0.381 to 0.292 on the same test conditions. SDUST’s two reference conditions had the same median RPM. WP30 will test how much of the benefit comes from speed coverage at a fixed recording budget.
 2. **Covering the range beats extrapolating a trend.**
    - The per-unit log-linear slope is worse than pooling: UOS worst FA 1.0, Ottawa 2018 0.29.
    - A two-point slope per bin is too noisy to extrapolate.

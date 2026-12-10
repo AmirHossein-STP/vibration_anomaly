@@ -1,0 +1,12 @@
+[audit cwru] 4 folds
+[audit pu] 4 folds
+[audit jnu] 3 folds
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_band.py", line 322, in audit
+    df = prepare(ds, loader2)
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p4_baselines.py", line 75, in prepare
+    lines = load_p4(ds, "cpw")[["recording", "win", *LINES]]
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p4_cache.py", line 66, in load_p4
+    raise FileNotFoundError(f"{p} missing or stale: run scripts/analysis/p4_cache.py on the box")
+FileNotFoundError: outputs/p4/cache/dirg_cpw_8084aad4a07a.csv.gz missing or stale: run scripts/analysis/p4_cache.py on the box

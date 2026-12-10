@@ -7,7 +7,7 @@
 #   mount_vault.sh --init    FIRST RENTAL ONLY: partition + format a blank
 #                            volume. Refuses unless exactly one disk qualifies:
 #                            not the root disk, no partitions, no filesystem or
-#                            partition-table signature, 20-100 GiB.
+#                            partition-table signature, 20-500 GiB.
 #   VAULT_DISK=/dev/xyz mount_vault.sh --init
 #                            name the disk instead of auto-picking it (the same
 #                            safety checks still apply; used by the loop-device test)
@@ -30,7 +30,7 @@ blank_reason() {  # prints why $1 is NOT safe to format; prints nothing if it is
   if [ "$(lsblk -no NAME "$d" | wc -l)" -gt 1 ]; then echo "has partitions"; return; fi
   if [ -n "$(sudo wipefs -n "$d" 2>/dev/null | tail -n +2)" ]; then echo "has a filesystem/partition signature"; return; fi
   if sudo blkid -p "$d" >/dev/null 2>&1; then echo "blkid finds a signature"; return; fi
-  if [ "$size" -lt $((20 * 1024**3)) ] || [ "$size" -gt $((100 * 1024**3)) ]; then echo "size $((size / 1024**3)) GiB outside 20-100"; return; fi
+  if [ "$size" -lt $((20 * 1024**3)) ] || [ "$size" -gt $((500 * 1024**3)) ]; then echo "size $((size / 1024**3)) GiB outside 20-500"; return; fi
 }
 
 dev=$(sudo blkid -L "$VAULT_LABEL" 2>/dev/null || true)

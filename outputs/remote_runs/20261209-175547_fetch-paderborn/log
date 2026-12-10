@@ -1,0 +1,144 @@
+== paderborn (zenodo-15845309, role=dev, stage=ssd)
+  31 files, 5.19 GB; 31 to download (5.19 GB)
+  [1/31] ok K001.rar (3.2 MB/s overall)
+  [2/31] ok K002.rar (5.3 MB/s overall)
+  [3/31] ok KI04.rar (4.1 MB/s overall)
+  [4/31] ok KA06.rar (4.9 MB/s overall)
+  [5/31] ok KA09.rar (5.9 MB/s overall)
+  [6/31] ok KA03.rar (7.0 MB/s overall)
+  [7/31] ok K004.rar (6.8 MB/s overall)
+  [8/31] ok K005.rar (7.6 MB/s overall)
+  [9/31] ok KI03.rar (8.3 MB/s overall)
+  [10/31] ok KA01.rar (9.1 MB/s overall)
+  [11/31] ok K003.rar (9.7 MB/s overall)
+  [12/31] ok KI05.rar (8.7 MB/s overall)
+  [13/31] ok KI01.rar (9.4 MB/s overall)
+  [14/31] ok KA07.rar (9.9 MB/s overall)
+  [15/31] ok KA04.rar (10.5 MB/s overall)
+  [16/31] ok KA05.rar (11.2 MB/s overall)
+  [17/31] ok KI07.rar (11.6 MB/s overall)
+  [18/31] ok KA15.rar (10.9 MB/s overall)
+  [19/31] ok KA30.rar (11.3 MB/s overall)
+  [20/31] ok KA22.rar (11.5 MB/s overall)
+  [21/31] ok KI08.rar (10.6 MB/s overall)
+  [22/31] ok KB27.rar (11.0 MB/s overall)
+  [23/31] ok K006.rar (10.9 MB/s overall)
+  [24/31] ok KI17.rar (10.5 MB/s overall)
+  [25/31] ok KA16.rar (10.8 MB/s overall)
+  [26/31] ok KI21.rar (10.7 MB/s overall)
+  [27/31] ok KI16.rar (11.0 MB/s overall)
+  [28/31] ok KB23.rar (11.0 MB/s overall)
+  [29/31] ok KI18.rar (10.8 MB/s overall)
+  [30/31] ok KB24.rar (10.8 MB/s overall)
+  [31/31] ok KI14.rar (10.2 MB/s overall)
+  condensing: /home/homa/work/venv/bin/python /home/homa/work/vibration_anomaly_detection/remote/datasets/condense_pu.py --raw-dir /home/homa/work/scratch/paderborn/zenodo-15845309/raw --out /mnt/vault/datasets/paderborn/zenodo-15845309/condensed.partial --work /home/homa/work/scratch/paderborn/work --src /home/homa/work/vibration_anomaly_detection/src --jobs 7
+condensing 31 codes with 7 workers
+  K004: 80 runs -> K004.npz (13.6 MB)
+  K005: 80 runs -> K005.npz (13.6 MB)
+  K001: 80 runs -> K001.npz (13.7 MB)
+  K003: 80 runs -> K003.npz (13.7 MB)
+  K006: 80 runs -> K006.npz (13.7 MB)
+  K002: 80 runs -> K002.npz (13.7 MB)
+  KA01: 80 runs -> KA01.npz (13.7 MB)
+  K004: v1 80 runs, v2 80 runs
+  K005: v1 80 runs, v2 80 runs
+  KA01: v1 80 runs, v2 80 runs
+  K006: v1 80 runs, v2 80 runs
+  K003: v1 80 runs, v2 80 runs
+  K002: v1 80 runs, v2 80 runs
+  K001: v1 80 runs, v2 80 runs
+  KA04: 80 runs -> KA04.npz (13.7 MB)
+  KA05: 80 runs -> KA05.npz (13.7 MB)
+  KA03: 80 runs -> KA03.npz (13.7 MB)
+  KA06: 80 runs -> KA06.npz (13.6 MB)
+  KA07: 80 runs -> KA07.npz (13.7 MB)
+  KA09: 80 runs -> KA09.npz (13.7 MB)
+  KA15: 80 runs -> KA15.npz (13.6 MB)
+  KA04: v1 80 runs, v2 80 runs
+  KA05: v1 80 runs, v2 80 runs
+  KA06: v1 80 runs, v2 80 runs
+  KA03: v1 80 runs, v2 80 runs
+  KA07: v1 80 runs, v2 80 runs
+  KA09: v1 80 runs, v2 80 runs
+  KA15: v1 80 runs, v2 80 runs
+  KA16: 80 runs -> KA16.npz (13.7 MB)
+  KA22: 80 runs -> KA22.npz (13.6 MB)
+  KA30: 80 runs -> KA30.npz (13.6 MB)
+  KB23: 80 runs -> KB23.npz (13.7 MB)
+  KB24: 80 runs -> KB24.npz (13.7 MB)
+  KB27: 80 runs -> KB27.npz (13.6 MB)
+  KI01: 80 runs -> KI01.npz (13.7 MB)
+  KA16: v1 80 runs, v2 80 runs
+  KA22: v1 80 runs, v2 80 runs
+  KA30: v1 80 runs, v2 80 runs
+  KB23: v1 80 runs, v2 80 runs
+  KB24: v1 80 runs, v2 80 runs
+  KI01: v1 80 runs, v2 80 runs
+  KB27: v1 80 runs, v2 80 runs
+  KI03: 80 runs -> KI03.npz (13.6 MB)
+  KI05: 80 runs -> KI05.npz (13.7 MB)
+  KI04: 80 runs -> KI04.npz (13.6 MB)
+  KI08: 80 runs -> KI08.npz (13.7 MB)
+  KI07: 80 runs -> KI07.npz (13.7 MB)
+  KI14: 80 runs -> KI14.npz (13.6 MB)
+  KI16: 80 runs -> KI16.npz (13.7 MB)
+  KI03: v1 80 runs, v2 80 runs
+  KI05: v1 80 runs, v2 80 runs
+  KI14: v1 80 runs, v2 80 runs
+  KI08: v1 80 runs, v2 80 runs
+  KI07: v1 80 runs, v2 80 runs
+  KI04: v1 80 runs, v2 80 runs
+  KI16: v1 80 runs, v2 80 runs
+  KI17: 80 runs -> KI17.npz (13.7 MB)
+  KI18: 80 runs -> KI18.npz (13.7 MB)
+  KI21: 80 runs -> KI21.npz (13.6 MB)
+  KI17: v1 80 runs, v2 80 runs
+  KI18: v1 80 runs, v2 80 runs
+  KI21: v1 80 runs, v2 80 runs
+v1: 2480 runs, 31 codes
+v2: 2480 runs, 31 codes
+paderborn: complete -> /mnt/vault/datasets/paderborn/zenodo-15845309
+== xjtu_sy (mediafire-20190306, role=dev, stage=ssd)
+  6 files, 4.44 GB; 6 to download (4.44 GB)
+  [1/6] ok XJTU-SY_Bearing_Datasets.part01.rar (14.8 MB/s overall)
+  [2/6] ok XJTU-SY_Bearing_Datasets.part03.rar (29.3 MB/s overall)
+  [3/6] ok XJTU-SY_Bearing_Datasets.part05.rar (43.8 MB/s overall)
+  [4/6] ok XJTU-SY_Bearing_Datasets.part02.rar (57.0 MB/s overall)
+  [5/6] ok XJTU-SY_Bearing_Datasets.part04.rar (65.7 MB/s overall)
+  [6/6] ok XJTU-SY_Bearing_Datasets.part06.rar (54.8 MB/s overall)
+  condensing: /home/homa/work/venv/bin/python /home/homa/work/vibration_anomaly_detection/remote/datasets/condense_xjtu.py --raw-dir /home/homa/work/scratch/xjtu_sy/mediafire-20190306/raw --out /mnt/vault/datasets/xjtu_sy/mediafire-20190306/condensed.partial --work /home/homa/work/scratch/xjtu_sy/work --src /home/homa/work/vibration_anomaly_detection/src --jobs 7
+extracting XJTU-SY_Bearing_Datasets.part01.rar (+ parts)
+  35Hz12kN/Bearing1_5: 52 minutes
+  35Hz12kN/Bearing1_1: 123 minutes
+  35Hz12kN/Bearing1_4: 122 minutes
+  35Hz12kN/Bearing1_3: 158 minutes
+  35Hz12kN/Bearing1_2: 161 minutes
+  37.5Hz11kN/Bearing2_4: 42 minutes
+  37.5Hz11kN/Bearing2_2: 161 minutes
+  37.5Hz11kN/Bearing2_5: 339 minutes
+  37.5Hz11kN/Bearing2_1: 491 minutes  40Hz10kN/Bearing3_3: 371 minutes
+
+  40Hz10kN/Bearing3_5: 114 minutes
+  37.5Hz11kN/Bearing2_3: 533 minutes
+  40Hz10kN/Bearing3_4: 1515 minutes
+  40Hz10kN/Bearing3_2: 2496 minutes
+  40Hz10kN/Bearing3_1: 2538 minutes
+15 bearings, 9216 minutes -> /mnt/vault/datasets/xjtu_sy/mediafire-20190306/condensed.partial
+xjtu_sy: complete -> /mnt/vault/datasets/xjtu_sy/mediafire-20190306
+== paderborn_ldm (hf-int16-repack-of-zenodo-10805042, role=dev, stage=stream)
+  [B01] 5 files, 0.31 GB
+  B01: 377 records x 2 ch -> 12 kHz (0 clipped samples)
+  [B01] condensed -> /mnt/vault/datasets/paderborn_ldm/hf-int16-repack-of-zenodo-10805042/condensed/B01
+  [B02] 5 files, 0.91 GB
+  B02: 1116 records x 2 ch -> 12 kHz (0 clipped samples)
+  [B02] condensed -> /mnt/vault/datasets/paderborn_ldm/hf-int16-repack-of-zenodo-10805042/condensed/B02
+  [B03] 5 files, 0.50 GB
+  B03: 614 records x 2 ch -> 12 kHz (0 clipped samples)
+  [B03] condensed -> /mnt/vault/datasets/paderborn_ldm/hf-int16-repack-of-zenodo-10805042/condensed/B03
+  [B04] 5 files, 0.91 GB
+  B04: 1114 records x 2 ch -> 12 kHz (0 clipped samples)
+  [B04] condensed -> /mnt/vault/datasets/paderborn_ldm/hf-int16-repack-of-zenodo-10805042/condensed/B04
+  [B05] 5 files, 0.47 GB
+  B05: 572 records x 2 ch -> 12 kHz (0 clipped samples)
+  [B05] condensed -> /mnt/vault/datasets/paderborn_ldm/hf-int16-repack-of-zenodo-10805042/condensed/B05
+  [B06] 5 files, 10.62 GB

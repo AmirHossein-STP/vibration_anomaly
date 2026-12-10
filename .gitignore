@@ -98,6 +98,10 @@ outputs/p3/cache/
 papers/
 reports/IRANYekanX_Fonts/
 
-# Phase 4 window caches live on the vault (rebuild: scripts/analysis/p4_cache.py)
+# Phase 4/5 window caches live on the vault (rebuild: scripts/analysis/p4_cache.py, p5_band.py)
 outputs/p4/cache/*.csv.gz
 outputs/p4/cache2/*.csv.gz
+outputs/p5/cache_band/
+
+# VPN profiles (never commit credentials/endpoints)
+*.ovpn

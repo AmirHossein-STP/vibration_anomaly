@@ -1,0 +1,1 @@
+bash -c /home/homa/work/venv/bin/python\ -I\ ~/work/vibration_anomaly_detection/remote/datasets/fetch.py\ --vault\ /mnt/vault\ --scratch\ ~/work/scratch\ --repo\ ~/work/vibration_anomaly_detection\ fetch\ paderborn_ldm\ jnu\ jnu_hr\ dirg\ dirg_hr\ sqv\ sqv_hr\ upm_a\ upm_a_hr\ upm_b\ upm_b_hr\ upm_c\ upm_c_hr 

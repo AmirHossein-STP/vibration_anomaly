@@ -1,0 +1,8 @@
+== mafaulda_hr (ufrj-bearing-parts-native, role=dev, stage=ssd)
+  3 files, 7.38 GB; 3 to download (7.38 GB)
+  [1/3] ok normal.zip (78.6 MB/s overall)
+  [2/3] ok underhang.zip (154.7 MB/s overall)
+  [3/3] ok overhang.zip (226.7 MB/s overall)
+  condensing: /home/homa/work/venv/bin/python /home/homa/work/vibration_anomaly_detection/remote/datasets/condense_mafaulda.py --raw-dir /home/homa/work/scratch/mafaulda_hr/ufrj-bearing-parts-native/raw --out /mnt/vault/datasets/mafaulda_hr/ufrj-bearing-parts-native/condensed.partial --work /home/homa/work/scratch/mafaulda_hr/work --src /home/homa/work/vibration_anomaly_detection/src --jobs 7 --fs-out native
+mafaulda: 1120 records, 1.556 h at 12 kHz -> /mnt/vault/datasets/mafaulda_hr/ufrj-bearing-parts-native/condensed.partial
+mafaulda_hr: complete -> /mnt/vault/datasets/mafaulda_hr/ufrj-bearing-parts-native

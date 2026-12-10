@@ -1,0 +1,197 @@
+{
+ "citation": "Soto Ocampo, Bearing database - evaluation of isolated cases (OR, IR, RE), FAG 22205E1KC3, Zenodo 8241763",
+ "condensed": {
+  "bank.json": {
+   "sha256": "27ac84e5abecbbdcc952c8b267801b5ec3cca0e7de7a4fc4e39a8509d3ec2085",
+   "size": 187
+  },
+  "records.csv": {
+   "sha256": "dcda5509346fdef72759a5e71d8202415d73190df9b3d6046a6498bd4a2c5fac",
+   "size": 3102
+  },
+  "sig/01_500_S1_EE_F0_R1.npy": {
+   "sha256": "6d4856039c9500a5831c59d9e42ee4c0bdd702e9f60fd1697bc859e44bd94907",
+   "size": 4640128
+  },
+  "sig/02_500_S1_EE_F0_R2.npy": {
+   "sha256": "59878bd92975bb427b4e0531bf8e78e94b6228ee2c9f3065978d2589cc8303bb",
+   "size": 4640128
+  },
+  "sig/03_500_S1_EE_F0_R3.npy": {
+   "sha256": "037d122607918a6a75e06f579ae50c9701a74b5db06c814f75eb2251acb44e5b",
+   "size": 4640128
+  },
+  "sig/04_500_S1_OR_F1_R1.npy": {
+   "sha256": "e633460f73b95750c0fb5952ed9338224a4097b03735a48a0118d31da18dd739",
+   "size": 4640128
+  },
+  "sig/05_500_S1_IR_F1_R1.npy": {
+   "sha256": "793c6019b33a32235b25cf963b47d43f7d144e5ddf9a07a1061ba14075889954",
+   "size": 4640128
+  },
+  "sig/06_500_S1_RE_F1_R1.npy": {
+   "sha256": "1449cecdde3b6999639bc13f86623e43f0a6f90b548ace22def5014de4c3dd27",
+   "size": 4640128
+  },
+  "sig/07_500_S1_OR_F2_R1.npy": {
+   "sha256": "c6da09831264d180dbea5b6141859aaf1e05ac664843ac1a3c8f1695d8e836f9",
+   "size": 4640128
+  },
+  "sig/08_500_S1_IR_F2_R1.npy": {
+   "sha256": "ebe67a88bde42dc8a965201e67ef6e95888cb8fb53b814f3aa80192967430c6e",
+   "size": 4640128
+  },
+  "sig/09_500_S1_RE_F2_R1.npy": {
+   "sha256": "b4d9eb357c6505ea43695182b61985b01f6d1fac7ef79a1ab136000fecfcb7ba",
+   "size": 4640128
+  },
+  "sig/10_500_S1_OR_F3_R1.npy": {
+   "sha256": "baf00d3cfa5b18f73d1e45f14b93ce688ed1cd78871ebdf7ef646cded6eb8125",
+   "size": 4640128
+  },
+  "sig/11_500_S1_IR_F3_R1.npy": {
+   "sha256": "c89d6f20e7eb0421294eeb80f62a147a63365c03687deb86527f76df9e334ee9",
+   "size": 4640128
+  },
+  "sig/12_500_S1_RE_F3_R1.npy": {
+   "sha256": "dfa1b3b512a3b6322efa3515f2f80b2becbfa4899128ff320aefce60224b2e60",
+   "size": 4640128
+  },
+  "sig/13_500_S1_OR_F4_R1.npy": {
+   "sha256": "09fea2e7afab5602ca8e510f15ec07d4c0d717b31666f0e117c293eac0785eab",
+   "size": 4640128
+  },
+  "sig/14_500_S1_IR_F4_R1.npy": {
+   "sha256": "1ef20a3554d9819ab5984b945a68390567271c46574db5b5d91770d3668a8e91",
+   "size": 4640128
+  },
+  "sig/15_500_S1_RE_F4_R1.npy": {
+   "sha256": "c4195861cca441aac4bd9c069ffc1311b080f82624b4f14daf150ff99e87bbf6",
+   "size": 4640128
+  }
+ },
+ "dataset": "upm_c_hr",
+ "history": [
+  {
+   "at": "2026-12-10T09:19:17Z",
+   "by": "multidata1-1163",
+   "event": "raw verified"
+  },
+  {
+   "at": "2026-12-10T09:19:18Z",
+   "by": "multidata1-1163",
+   "event": "complete"
+  }
+ ],
+ "license": "CC BY 4.0",
+ "notes": "Native-rate copy (p4bank-2) for WP31.",
+ "raw": {
+  "01_500_S1_EE_F0_R1.mat": {
+   "publisher_checksum": "md5:4bed6ab2f3cd65abc9852ef1ff59e248",
+   "sha256": "252237f7ba216407cccb85285a8d755ef97143e63b4475af9f1326f216c4b8c3",
+   "size": 48190149,
+   "url": "https://zenodo.org/api/records/8241764/files/01_500_S1_EE_F0_R1.mat/content"
+  },
+  "02_500_S1_EE_F0_R2.mat": {
+   "publisher_checksum": "md5:87d0a6164085a98e15918de98d73077f",
+   "sha256": "78cb571c2b4842448223f88763c074b0d27e5eaa0253ec5a1033b7b5b18dc60d",
+   "size": 48451263,
+   "url": "https://zenodo.org/api/records/8241764/files/02_500_S1_EE_F0_R2.mat/content"
+  },
+  "03_500_S1_EE_F0_R3.mat": {
+   "publisher_checksum": "md5:576977712fb3e846029abd2165a68c86",
+   "sha256": "14f4bcf2ff680fc05e6f8c8269c4b602bb4b0173bc0639bdce11ba129e89b712",
+   "size": 48093594,
+   "url": "https://zenodo.org/api/records/8241764/files/03_500_S1_EE_F0_R3.mat/content"
+  },
+  "04_500_S1_OR_F1_R1.mat": {
+   "publisher_checksum": "md5:ee93cc0f0b416357d0a0f04cadcceec3",
+   "sha256": "f3a2ffc3f893ed9184ea88852245cc074fd06c0f8c844d96a36a395d98fee32e",
+   "size": 48931889,
+   "url": "https://zenodo.org/api/records/8241764/files/04_500_S1_OR_F1_R1.mat/content"
+  },
+  "05_500_S1_IR_F1_R1.mat": {
+   "publisher_checksum": "md5:a9d8e2bbb6355ffd16c613b9fbd74ccb",
+   "sha256": "a07ad175b69d2abccb05b25872d0ad1370674c376dcc33d54fc5301d0099620a",
+   "size": 48585271,
+   "url": "https://zenodo.org/api/records/8241764/files/05_500_S1_IR_F1_R1.mat/content"
+  },
+  "06_500_S1_RE_F1_R1.mat": {
+   "publisher_checksum": "md5:79516e8c1210b947f521268579a19fd0",
+   "sha256": "4f4fe492ce1fd7c5ccbfcdc22caa01da305ba124169858f08f7bba511739d2a1",
+   "size": 48205371,
+   "url": "https://zenodo.org/api/records/8241764/files/06_500_S1_RE_F1_R1.mat/content"
+  },
+  "07_500_S1_OR_F2_R1.mat": {
+   "publisher_checksum": "md5:09a86610aa15173d41bdc3226443fe23",
+   "sha256": "a293fb6edb1f383209355d64b3bb8ec93148e9d333702fd1f456f4388cd8f374",
+   "size": 48855129,
+   "url": "https://zenodo.org/api/records/8241764/files/07_500_S1_OR_F2_R1.mat/content"
+  },
+  "08_500_S1_IR_F2_R1.mat": {
+   "publisher_checksum": "md5:ceccf64563680f13e7b26b19f89456df",
+   "sha256": "ba74e96c792595fff0c53ca4dd714529e268271e33e2f63e96e5c3cfde89f0f7",
+   "size": 48725299,
+   "url": "https://zenodo.org/api/records/8241764/files/08_500_S1_IR_F2_R1.mat/content"
+  },
+  "09_500_S1_RE_F2_R1.mat": {
+   "publisher_checksum": "md5:d88bc748b5a1dd61dc3811f8cf4aba2d",
+   "sha256": "31f639529bc70faf115bc737079a60caa59d3f738b60234854570415c3ebf869",
+   "size": 48286626,
+   "url": "https://zenodo.org/api/records/8241764/files/09_500_S1_RE_F2_R1.mat/content"
+  },
+  "10_500_S1_OR_F3_R1.mat": {
+   "publisher_checksum": "md5:caa625748274ff36e9e4b966b4d5ad62",
+   "sha256": "5d3924342af9bd085e41f9fad8c7d09b8c95aa8146ef37552380c76b77f10790",
+   "size": 48705932,
+   "url": "https://zenodo.org/api/records/8241764/files/10_500_S1_OR_F3_R1.mat/content"
+  },
+  "11_500_S1_IR_F3_R1.mat": {
+   "publisher_checksum": "md5:1431ee2c4f116980a5ae46281fa60e8c",
+   "sha256": "d37162b230016f84b6a4471eba97683c8607873c20a912dba318cd95032c5bbd",
+   "size": 48678856,
+   "url": "https://zenodo.org/api/records/8241764/files/11_500_S1_IR_F3_R1.mat/content"
+  },
+  "12_500_S1_RE_F3_R1.mat": {
+   "publisher_checksum": "md5:3e8279277647904e6ee9e1b49c0e0a64",
+   "sha256": "25afa982ddada078e9798cc6e33bcd5529fa8d38fd1acc341e8aec10b8ce226f",
+   "size": 48358164,
+   "url": "https://zenodo.org/api/records/8241764/files/12_500_S1_RE_F3_R1.mat/content"
+  },
+  "13_500_S1_OR_F4_R1.mat": {
+   "publisher_checksum": "md5:5e976266de958ba0f68d658113afc165",
+   "sha256": "b7a8c878b1ea3296b4e65a04c389c853369e5a4fabd57e817fb51faac2b712d5",
+   "size": 49103900,
+   "url": "https://zenodo.org/api/records/8241764/files/13_500_S1_OR_F4_R1.mat/content"
+  },
+  "14_500_S1_IR_F4_R1.mat": {
+   "publisher_checksum": "md5:0398e4a39d57dd3bfb1d5f52852c6477",
+   "sha256": "7bfb5b258f5aede9fe49490a1d4a862b06a645bfc834b2b50813855b28532342",
+   "size": 48700202,
+   "url": "https://zenodo.org/api/records/8241764/files/14_500_S1_IR_F4_R1.mat/content"
+  },
+  "15_500_S1_RE_F4_R1.mat": {
+   "publisher_checksum": "md5:0ebcd59d64c4f45c4ca646c081d56144",
+   "sha256": "4fa3a263b428234980212fe33bee31e99de3745114cec58b470113801c74146d",
+   "size": 48462906,
+   "url": "https://zenodo.org/api/records/8241764/files/15_500_S1_RE_F4_R1.mat/content"
+  },
+  "READ ME.pdf": {
+   "publisher_checksum": "md5:5e35f306d6e913490afe50135dfd6a8a",
+   "sha256": "f24249aef7a78978001b5223ecdd231915d773f30158846ecae0a280fe9ad67b",
+   "size": 123900,
+   "url": "https://zenodo.org/api/records/8241764/files/READ%20ME.pdf/content"
+  }
+ },
+ "raw_on_vault": false,
+ "role": "dev",
+ "sealed": false,
+ "source": {
+  "include": "\\.(mat|pdf)$",
+  "kind": "zenodo",
+  "record": 8241763
+ },
+ "stage": "ssd",
+ "status": "complete",
+ "version": "zenodo-8241763-native"
+}

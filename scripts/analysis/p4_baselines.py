@@ -66,12 +66,12 @@ def halves(ds: str, df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def prepare(ds: str, loader=None) -> pd.DataFrame:
+def prepare(ds: str, loader=None, *, include_typing: bool = True) -> pd.DataFrame:
     """loader(ds) -> raw window frame replaces the v1.1 geofree cache (notes/38: geofree2)."""
     if ds in ORIGINAL:
         return prepare_original(ds, loader)
     df = loader(ds) if loader else load_p4(ds)
-    if ds in GEOMETRY:      # physics lines on the same windows, for v1.1 typing
+    if include_typing and ds in GEOMETRY:      # physics lines on the same windows, for v1.1 typing
         lines = load_p4(ds, "cpw")[["recording", "win", *LINES]]
         df = df.merge(lines, on=["recording", "win"], how="left", validate="one_to_one")
     df["load_n"] = num(df.get("load", np.nan))

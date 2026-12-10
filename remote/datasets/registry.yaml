@@ -400,9 +400,9 @@ datasets:
     sources:
       - kind: url
         files:
-          - {name: normal.zip, url: "https://www02.smt.ufrj.br/~offshore/mfs/database/mafaulda/normal.zip"}
-          - {name: underhang.zip, url: "https://www02.smt.ufrj.br/~offshore/mfs/database/mafaulda/underhang.zip"}
-          - {name: overhang.zip, url: "https://www02.smt.ufrj.br/~offshore/mfs/database/mafaulda/overhang.zip"}
+          - {name: normal.zip, url: "https://www02.smt.ufrj.br/~offshore/mfs/database/mafaulda/normal.zip", size: 325307137, checksum: "sha256:e275cb48c23046a89b5971e8b802e7ff06f26e8a70d46973a231cc5fc56c2fce"}
+          - {name: underhang.zip, url: "https://www02.smt.ufrj.br/~offshore/mfs/database/mafaulda/underhang.zip", size: 3679617780, checksum: "sha256:bb6cfb904fc6af0a55b4d87a80e4dc91a0a2a9b6cbfc994e6082f26e74072a76"}
+          - {name: overhang.zip, url: "https://www02.smt.ufrj.br/~offshore/mfs/database/mafaulda/overhang.zip", size: 3375143053, checksum: "sha256:ece620b44370f17f7bcb4ab12aa25d45e22e8fac6269a8c92c8162c710ffc2e8"}
     condense: condense_mafaulda
 
   saarland:
@@ -557,10 +557,16 @@ datasets:
       files:
       - name: normal.zip
         url: https://www02.smt.ufrj.br/~offshore/mfs/database/mafaulda/normal.zip
+        size: 325307137
+        checksum: sha256:e275cb48c23046a89b5971e8b802e7ff06f26e8a70d46973a231cc5fc56c2fce
       - name: underhang.zip
         url: https://www02.smt.ufrj.br/~offshore/mfs/database/mafaulda/underhang.zip
+        size: 3679617780
+        checksum: sha256:bb6cfb904fc6af0a55b4d87a80e4dc91a0a2a9b6cbfc994e6082f26e74072a76
       - name: overhang.zip
         url: https://www02.smt.ufrj.br/~offshore/mfs/database/mafaulda/overhang.zip
+        size: 3375143053
+        checksum: sha256:ece620b44370f17f7bcb4ab12aa25d45e22e8fac6269a8c92c8162c710ffc2e8
     condense: condense_mafaulda
     condense_args:
     - --fs-out

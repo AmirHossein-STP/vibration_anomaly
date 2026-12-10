@@ -84,3 +84,40 @@ scorer, so it must match exactly.
 **If no design reaches worst-unit FA ≤ 0.10:** detection under speed change needs a reference
 at (or within ×r of) the operating speed. The rule becomes "record healthy data at every
 speed you will monitor".
+
+## 5. Comparison addendum, 2026-11-26
+
+Specified after the Phase 4 audit and before inspecting WP30 design scores.
+The tables in §§2–4 retain the registered designs and weighting.
+
+- Check the full-budget low-speed baseline against the 243 shared Phase 4 keys.
+  The initial count of 242 missed PLA at 2400 rpm because its numeric condition
+  identifier was read as text in one file and as an integer in the other.
+  Compare healthy and fault window counts, AUC, FA and fault-window recall.
+  The input manifest pins the 18 archived v1.1.1 caches by SHA-256.
+- Report recall at each reference’s own threshold alongside AUC and FA.
+  For each pair of full-budget pooled designs, show both results on the same
+  dataset, unit and condition keys and report the number of keys, units and sets.
+- Report acquisition minutes before window caps. For each recording, count time
+  from recording start through the latest selected window end. Across speeds,
+  count a shared recording once for the total. Individual speed costs are
+  stand-alone acquisition times. Order-tracked windows span 20 revolutions.
+- Additional paired comparison, pooled D1-low versus D2-span. Use separate
+  healthy recordings for low and high speeds, each recording at a single
+  condition. Per unit, allocate T = min(available low seconds, twice the
+  available high seconds). D1 spends T at low speed. D2 spends T/2 at each
+  extreme. Divide each level’s allocation among its recordings in proportion
+  to available duration. Include only whole windows ending within their
+  recording budget and require nine windows at each selected level. Report
+  allocated time and the time through the last complete window separately.
+  Use the same held-out conditions in both arms. Report contributing units.
+- The cached metadata give 13 sets for the one-speed designs and six for D3.
+  CWRU, listed as eligible in §1, has only two levels under the registered 2%
+  grouping. A design’s deployment interpretation must include its test coverage
+  and recall. No minimum acceptable recall has been specified.
+
+**Baseline verification, 2026-11-26.** Running
+`python scripts/analysis/p5_coverage.py --check-baseline` verified all 18
+input checksums and reproduced all 243 shared Phase 4 cases. Healthy and
+fault window counts matched exactly. AUC, FA and recall matched the saved
+five-significant-digit results within 0.0001.

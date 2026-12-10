@@ -1,0 +1,74 @@
+{
+  "cwru": {
+    "file": "cwru_geofree2_a79bd616a3a2.csv.gz",
+    "sha256": "7835402aa21a4a3a71fa0bdc71fe496348bfe4fa3754e2fb5ab4bbe25f5b5615"
+  },
+  "dirg": {
+    "file": "dirg_geofree2_2c22f2d5de11.csv.gz",
+    "sha256": "047046cb31aabb0fba26f8b7e54fd7b30a0d7738925eb4dfe6f4b2c30cfc15f6"
+  },
+  "dlr": {
+    "file": "dlr_geofree2_131e4987a5b1.csv.gz",
+    "sha256": "01e2dc394c783ebe1e1ef83fc0af923972bb0db9d3220c42a8f5c75362a479fb"
+  },
+  "hust": {
+    "file": "hust_geofree2_5608c3670d19.csv.gz",
+    "sha256": "dc9e9d7aff11a2f689ea254e1722053725a4f46da71c2194323834269436a476"
+  },
+  "jnu": {
+    "file": "jnu_geofree2_e61bb71a7dce.csv.gz",
+    "sha256": "1b50aeaa027bf2180c2f4a524ab9da110a94b1e4a451dab385c16ed903c9328d"
+  },
+  "mafaulda": {
+    "file": "mafaulda_geofree2_7297367a054c.csv.gz",
+    "sha256": "bdac1730e72955f6009f0415ba9dc86c10b9f685de7202e0098fb572e956ae61"
+  },
+  "ottawa_2018": {
+    "file": "ottawa_2018_geofree2_c69d2fcac017.csv.gz",
+    "sha256": "70d1116303a82175ee81fe474ccfed712612b72c2d39fedfe77693bbb28a710c"
+  },
+  "pla": {
+    "file": "pla_geofree2_9c397f7c184e.csv.gz",
+    "sha256": "9d85383d0931c429c5a697b5902d9938b2da0ba84cdcf64728b58b87dc34f5ea"
+  },
+  "pu": {
+    "file": "pu_geofree2_d601b25b03ab.csv.gz",
+    "sha256": "34884aab1979d5fc4733513f8baee4a0e563b7aa8c44b2b5c7cb2aac565add1b"
+  },
+  "saarland": {
+    "file": "saarland_geofree2_5caac3faac11.csv.gz",
+    "sha256": "bd3faf89819fdfc6f7e1a52388b9c558e494021b1b12e76f9e2cd8abeddd776f"
+  },
+  "sdust": {
+    "file": "sdust_geofree2_975b52cdbe17.csv.gz",
+    "sha256": "77117f67dd7f3ecda2071a15dd2fb647743f66791ccab1911162521401854c1d"
+  },
+  "sqv": {
+    "file": "sqv_geofree2_c622723ee32e.csv.gz",
+    "sha256": "5799ff492db0edf677e5090442550aeb77f6defce0253b2b71b4dd2e8fd28bb0"
+  },
+  "uos_a": {
+    "file": "uos_a_geofree2_81cd00eeeb89.csv.gz",
+    "sha256": "6bea292cb01d0c0888e90bc77dce2ee47b360fe2666cc32be8e6f8e6e059cbf7"
+  },
+  "uos_b": {
+    "file": "uos_b_geofree2_6836bb8d221b.csv.gz",
+    "sha256": "10edcb985b6b2b0da58b6552cd9a2ff46399af9019c68355d77c566f55afc31c"
+  },
+  "uos_c": {
+    "file": "uos_c_geofree2_28d212d79003.csv.gz",
+    "sha256": "d52b8dc67ccd14c48a01b33bac81686a033836ae02b10ab00329d2c795508b7a"
+  },
+  "upm_a": {
+    "file": "upm_a_geofree2_0d7c40eff2df.csv.gz",
+    "sha256": "c47bd567eb3641da569e7f13458e7e4c016579737c65624a07c8f9d66691f148"
+  },
+  "upm_b": {
+    "file": "upm_b_geofree2_8aacea3f0d3b.csv.gz",
+    "sha256": "eb801ded64c9e7aca34c5ee13e333c8a401109079b8ad19492b2a1b50c27d250"
+  },
+  "upm_c": {
+    "file": "upm_c_geofree2_550ed3755bd6.csv.gz",
+    "sha256": "ab78f75f4802e185c8c42dab16c64962938632d49d0c16315babfba416630416"
+  }
+}

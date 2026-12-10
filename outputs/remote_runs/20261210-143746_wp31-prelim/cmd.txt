@@ -1,0 +1,1 @@
+bash -c $'\npython3 - <<PY\nimport sys\nsys.path.insert(0, "src")\nsys.path.insert(0, "scripts/analysis")\nimport p5_band\np5_band.SETS12 = ["cwru", "pu", "jnu", "dirg", "sqv", "upm_a", "upm_b", "upm_c", "mafaulda", "sdust", "saarland"]\np5_band.audit()\np5_band.SETS = ["jnu", "dirg", "sqv", "upm_a", "upm_b", "upm_c", "mafaulda", "sdust", "saarland"]\np5_band.evaluate()\nPY\n' 

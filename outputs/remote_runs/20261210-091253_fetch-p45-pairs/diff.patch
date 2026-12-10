@@ -1,0 +1,556 @@
+diff --git a/MASTER_PLAN.md b/MASTER_PLAN.md
+index 267074d..988131a 100644
+--- a/MASTER_PLAN.md
++++ b/MASTER_PLAN.md
+@@ -102,8 +102,10 @@ The speed response of a healthy spectrum is rig-specific.
+ - **Adopted:** SC AUC unchanged at 0.869; CG FA 0.33 → 0.13, worst unit 0.455 → 0.236;
+   parity bit-exact on the original sets.
+ 
+-**A healthy reference recorded at two speeds and pooled:** CG AUC 0.838, FA 0.022, worst unit
+-0.039 (notes/38 P2). The per-unit speed slope is worse than pooling.
++**Pooling two healthy reference conditions** raised CG AUC from 0.787 to 0.838 and reduced
++worst-unit FA from 0.230 to 0.039. Fault-window recall at the operating threshold fell from
++0.381 to 0.292. The registered speed-slope criterion failed (worst-unit FA 0.264, limit 0.15).
++WP30 examines the data-collection requirement on matched conditions (notes/38–39).
+ 
+ **Phase 5 planned 2026-11-12: find the faults with a healthy-only target.** Owner questions:
+ - "there must be a way";
+diff --git a/notes/38_p4_v111_and_two_speed.md b/notes/38_p4_v111_and_two_speed.md
+index 471d35e..b9e3a46 100644
+--- a/notes/38_p4_v111_and_two_speed.md
++++ b/notes/38_p4_v111_and_two_speed.md
+@@ -120,8 +120,8 @@ healthy data at a second speed buy the transfer that learning across bearings co
+    - PU goes from 0.26 to 0.85 AUC, FA 1.0 → 0.025;
+    - SDUST worst FA goes 0.80 → 0;
+    - UOS-b goes 0.74 → 0.85.
+-   - Both pre-registered conditions hold, so the recommendation is made:
+-     **healthy reference at ≥ 2 speeds** (MASTER_PLAN §0 candidate, for the owner).
++   - Correction, 2026-11-26. The registered recommendation applied to P2-slope. Its worst-unit FA was 0.264, above the 0.15 limit.
++   - Pooling reduced worst-unit FA to 0.039. At the calibrated threshold, mean fault-window recall fell from 0.381 to 0.292 on the same test conditions. SDUST’s two reference conditions had the same median RPM. WP30 will test how much of the benefit comes from speed coverage at a fixed recording budget.
+ 2. **Covering the range beats extrapolating a trend.**
+    - The per-unit log-linear slope is worse than pooling: UOS worst FA 1.0, Ottawa 2018 0.29.
+    - A two-point slope per bin is too noisy to extrapolate.
+diff --git a/notes/39_p5_wp30_healthy_data_requirement.md b/notes/39_p5_wp30_healthy_data_requirement.md
+index b843995..a575fc2 100644
+--- a/notes/39_p5_wp30_healthy_data_requirement.md
++++ b/notes/39_p5_wp30_healthy_data_requirement.md
+@@ -84,3 +84,40 @@ scorer, so it must match exactly.
+ **If no design reaches worst-unit FA ≤ 0.10:** detection under speed change needs a reference
+ at (or within ×r of) the operating speed. The rule becomes "record healthy data at every
+ speed you will monitor".
++
++## 5. Comparison addendum, 2026-11-26
++
++Specified after the Phase 4 audit and before inspecting WP30 design scores.
++The tables in §§2–4 retain the registered designs and weighting.
++
++- Check the full-budget low-speed baseline against the 243 shared Phase 4 keys.
++  The initial count of 242 missed PLA at 2400 rpm because its numeric condition
++  identifier was read as text in one file and as an integer in the other.
++  Compare healthy and fault window counts, AUC, FA and fault-window recall.
++  The input manifest pins the 18 archived v1.1.1 caches by SHA-256.
++- Report recall at each reference’s own threshold alongside AUC and FA.
++  For each pair of full-budget pooled designs, show both results on the same
++  dataset, unit and condition keys and report the number of keys, units and sets.
++- Report acquisition minutes before window caps. For each recording, count time
++  from recording start through the latest selected window end. Across speeds,
++  count a shared recording once for the total. Individual speed costs are
++  stand-alone acquisition times. Order-tracked windows span 20 revolutions.
++- Additional paired comparison, pooled D1-low versus D2-span. Use separate
++  healthy recordings for low and high speeds, each recording at a single
++  condition. Per unit, allocate T = min(available low seconds, twice the
++  available high seconds). D1 spends T at low speed. D2 spends T/2 at each
++  extreme. Divide each level’s allocation among its recordings in proportion
++  to available duration. Include only whole windows ending within their
++  recording budget and require nine windows at each selected level. Report
++  allocated time and the time through the last complete window separately.
++  Use the same held-out conditions in both arms. Report contributing units.
++- The cached metadata give 13 sets for the one-speed designs and six for D3.
++  CWRU, listed as eligible in §1, has only two levels under the registered 2%
++  grouping. A design’s deployment interpretation must include its test coverage
++  and recall. No minimum acceptable recall has been specified.
++
++**Baseline verification, 2026-11-26.** Running
++`python scripts/analysis/p5_coverage.py --check-baseline` verified all 18
++input checksums and reproduced all 243 shared Phase 4 cases. Healthy and
++fault window counts matched exactly. AUC, FA and recall matched the saved
++five-significant-digit results within 0.0001.
+diff --git a/remote/README.md b/remote/README.md
+index a90c959..07937b8 100644
+--- a/remote/README.md
++++ b/remote/README.md
+@@ -9,7 +9,7 @@ on 2026-10-22.
+ | Place | Lifetime | Holds |
+ |---|---|---|
+ | **Mac** (this repo) | permanent | code, `remote/.box.env` (current IP, gitignored), pulled evidence |
+-| **Vault**: the provider's "storage server", a 32 GiB block volume attached to the box, ext4 label `vault`, mounted at `/mnt/vault` | permanent | datasets, env caches, `outputs/` mirror, run records |
++| **Vault**: the provider's "storage server", a block volume (120 GiB) attached to the box, ext4 label `vault`, mounted at `/mnt/vault` | permanent | datasets, env caches, `outputs/` mirror, run records |
+ | **Box SSD** (`~/work`), 100 GB | hours: **deleted with the rental** | code checkout, venv, staged data, live runs |
+ 
+ Rule: anything expensive to rebuild lives on the vault, and anything cheap to rebuild lives on the SSD.
+@@ -70,7 +70,7 @@ remote/box up <ip> --init-vault
+ ```
+ `mount_vault.sh --init` partitions and formats **only** if exactly one disk qualifies:
+ not the root disk, no partitions, no filesystem or partition-table signature, and
+-20–100 GiB. Tested on loop devices: a disk with a filesystem is refused, a
++20–500 GiB. Tested on loop devices: a disk with a filesystem is refused, a
+ 5 GiB disk is refused, and on a formatted disk `--init` just mounts. From then on the
+ vault is found by **label**, never by device name (it was `vdb` on payesh-20, and
+ `vdx` in the provider's help).
+diff --git a/remote/server/mount_vault.sh b/remote/server/mount_vault.sh
+index b5356c0..21d0c95 100755
+--- a/remote/server/mount_vault.sh
++++ b/remote/server/mount_vault.sh
+@@ -7,7 +7,7 @@
+ #   mount_vault.sh --init    FIRST RENTAL ONLY: partition + format a blank
+ #                            volume. Refuses unless exactly one disk qualifies:
+ #                            not the root disk, no partitions, no filesystem or
+-#                            partition-table signature, 20-100 GiB.
++#                            partition-table signature, 20-500 GiB.
+ #   VAULT_DISK=/dev/xyz mount_vault.sh --init
+ #                            name the disk instead of auto-picking it (the same
+ #                            safety checks still apply; used by the loop-device test)
+@@ -30,7 +30,7 @@ blank_reason() {  # prints why $1 is NOT safe to format; prints nothing if it is
+   if [ "$(lsblk -no NAME "$d" | wc -l)" -gt 1 ]; then echo "has partitions"; return; fi
+   if [ -n "$(sudo wipefs -n "$d" 2>/dev/null | tail -n +2)" ]; then echo "has a filesystem/partition signature"; return; fi
+   if sudo blkid -p "$d" >/dev/null 2>&1; then echo "blkid finds a signature"; return; fi
+-  if [ "$size" -lt $((20 * 1024**3)) ] || [ "$size" -gt $((100 * 1024**3)) ]; then echo "size $((size / 1024**3)) GiB outside 20-100"; return; fi
++  if [ "$size" -lt $((20 * 1024**3)) ] || [ "$size" -gt $((500 * 1024**3)) ]; then echo "size $((size / 1024**3)) GiB outside 20-500"; return; fi
+ }
+ 
+ dev=$(sudo blkid -L "$VAULT_LABEL" 2>/dev/null || true)
+diff --git a/scripts/analysis/p4_baselines.py b/scripts/analysis/p4_baselines.py
+index accbd6e..6a1186c 100644
+--- a/scripts/analysis/p4_baselines.py
++++ b/scripts/analysis/p4_baselines.py
+@@ -66,12 +66,12 @@ def halves(ds: str, df: pd.DataFrame) -> pd.DataFrame:
+     return df
+ 
+ 
+-def prepare(ds: str, loader=None) -> pd.DataFrame:
++def prepare(ds: str, loader=None, *, include_typing: bool = True) -> pd.DataFrame:
+     """loader(ds) -> raw window frame replaces the v1.1 geofree cache (notes/38: geofree2)."""
+     if ds in ORIGINAL:
+         return prepare_original(ds, loader)
+     df = loader(ds) if loader else load_p4(ds)
+-    if ds in GEOMETRY:      # physics lines on the same windows, for v1.1 typing
++    if include_typing and ds in GEOMETRY:      # physics lines on the same windows, for v1.1 typing
+         lines = load_p4(ds, "cpw")[["recording", "win", *LINES]]
+         df = df.merge(lines, on=["recording", "win"], how="left", validate="one_to_one")
+     df["load_n"] = num(df.get("load", np.nan))
+diff --git a/scripts/analysis/p5_coverage.py b/scripts/analysis/p5_coverage.py
+index 4d3ac3d..77a99ac 100644
+--- a/scripts/analysis/p5_coverage.py
++++ b/scripts/analysis/p5_coverage.py
+@@ -6,10 +6,13 @@ pooled vs speed-local scorers, a healthy-minutes budget curve, the coverage curv
+ the abstain ratio r*.
+ 
+ Usage (box): python scripts/analysis/p5_coverage.py
+-Output: outputs/p5/wp30/{rows.csv, report.md, summary.json}
++Output: outputs/p5/wp30/{rows.csv, reference_minutes.csv, report.md, summary.json}
+ """
+ from __future__ import annotations
+ 
++import argparse
++import hashlib
++import itertools
+ import json
+ import sys
+ from pathlib import Path
+@@ -20,8 +23,15 @@ import pandas as pd
+ sys.path.insert(0, "src")
+ sys.path.insert(0, str(Path(__file__).parent))
+ from p4_baselines import prepare, reference_condition  # noqa: E402
+-from p4_v111 import SETS, cap, loader2, make_scorer, metrics  # noqa: E402
++from p4_v111 import SETS, cap, make_scorer, metrics  # noqa: E402
+ 
++from wp5_cache import COT_REVS, FS, WIN  # noqa: E402
++
++CACHE_DIR = Path("outputs/p4/cache2")
++CACHE_MANIFEST = Path(__file__).with_name("p5_wp30_caches.json")
++KEY = ["dataset", "unit", "condition"]
++EXPECTED_OVERLAP = 243
++INELIGIBLE = {"cwru", "dlr", "hust", "pu", "upm_c"}
+ OUT = Path("outputs/p5/wp30")
+ LEVEL_TOL = 1.02
+ MIN_REF = 9
+@@ -66,48 +76,110 @@ def budget_cut(f: pd.DataFrame, frac: float) -> pd.DataFrame:
+     return f[rank <= np.ceil(frac * n)]
+ 
+ 
+-def unit_rows(ds: str, u: str, d: pd.DataFrame) -> list[dict]:
+-    h, f = d[d.label == 0], d[d.label > 0]
++def load_frozen(ds: str) -> pd.DataFrame:
++    entry = json.loads(CACHE_MANIFEST.read_text())[ds]
++    path = CACHE_DIR / entry["file"]
++    if hashlib.sha256(path.read_bytes()).hexdigest() != entry["sha256"]:
++        raise ValueError(f"WP30 cache checksum mismatch: {path}")
++    return pd.read_csv(path, dtype={"condition": str}, keep_default_na=False, na_values=[""], low_memory=False).copy()
++
++
++def add_end_times(ds: str, h: pd.DataFrame) -> pd.DataFrame:
++    # v2_cache.rows_of encodes the duration of phase-tracked windows in rpm.
++    tracked = (h["varying_speed"].astype(int).eq(1) if "varying_speed" in h
++               else pd.Series(ds == "ottawa_2018", index=h.index))
++    length = pd.Series(WIN / FS, index=h.index)
++    length.loc[tracked] = 60 * COT_REVS / h.loc[tracked, "rpm"]
++    if not np.isfinite(length).all() or (length <= 0).any():
++        raise ValueError(f"Invalid reference window duration in {ds}")
++    return h.assign(end_s=h.t0 + length)
++
++
++def acquisition_seconds(ref: pd.DataFrame) -> float:
++    return float(ref.groupby("recording").end_s.max().sum())
++
++
++def cut_seconds(ref: pd.DataFrame, seconds: float) -> pd.DataFrame:
++    ends = ref.groupby("recording").end_s.max()
++    deadlines = ends * (seconds / ends.sum())
++    return ref[ref.end_s <= ref.recording.map(deadlines) + 1e-8]
++
++
++def unit_rows(ds: str, u: str, d: pd.DataFrame, *, baseline_only: bool = False) -> list[dict]:
++    h = add_end_times(ds, d[d.label == 0])
++    f = d[d.label > 0]
+     v = cond_speeds(h)
+     levels = speed_levels(v)
+     if len(levels) < 3:
+         return []
+-    base = []            # per level: (base conditions, level speed)
++    bases, speeds, available = [], [], []
+     for lv in levels:
+         hl = h[h.condition.isin(lv)]
+-        b = reference_condition(ds, hl)
+-        if len(hl[hl.condition.isin(b) & (hl.half == 1)]) < MIN_REF:
++        base = reference_condition(ds, hl)
++        part = hl[hl.condition.isin(base) & (hl.half == 1)]
++        if len(part) < MIN_REF:
+             return []
+-        base.append((set(b), float(np.median([v[c] for c in lv]))))
++        bases.append(base)
++        speeds.append(float(np.median([v[c] for c in lv])))
++        available.append(part)
++
++    tests = {c: (cap(h[(h.condition == c) & (h.half == 2)]), cap(f[f.condition == c]))
++             for c in v.index}
+     out = []
+-    for design, kind in DESIGNS.items():
+-        idx = pick(levels, kind)
+-        ref_conds = set().union(*[base[i][0] for i in idx])
+-        ref_speeds = [base[i][1] for i in idx]
+-        for frac in (BUDGETS if design in ("D1-low", "D2-span") else (1.0,)):
+-            refs = {i: cap(budget_cut(h[h.condition.isin(base[i][0]) & (h.half == 1)], frac)) for i in idx}
+-            pooled_ref = cap(budget_cut(h[h.condition.isin(ref_conds) & (h.half == 1)], frac))
+-            if len(pooled_ref) < MIN_REF:
+-                continue
+-            pooled = make_scorer(pooled_ref, mask=True)
+-            local_cache: dict[tuple, tuple] = {}
+-            for c in sorted(set(d.condition) - ref_conds):
+-                if c not in v.index:
+-                    continue
+-                vt = v[c]
+-                dist = [abs(np.log(vt / s)) for s in ref_speeds]
++
++    def evaluate(design, idx, references, experiment, frac, allocated):
++        selected = pd.concat(references).sort_index()
++        pooled_ref = cap(selected)
++        if len(pooled_ref) < MIN_REF:
++            return
++        pooled = make_scorer(pooled_ref, mask=True)
++        ref_speeds = [speeds[i] for i in idx]
++        ref_conds = set.union(*(bases[i] for i in idx))
++        minutes = [acquisition_seconds(ref) / 60 for ref in references]
++        info = {"dataset": ds, "unit": u, "design": design, "experiment": experiment,
++                "budget": frac, "n_levels": len(levels), "n_ref": len(pooled_ref),
++                "ref_rpm": json.dumps(ref_speeds), "minutes_by_speed": json.dumps(minutes),
++                "minutes_total": acquisition_seconds(selected) / 60,
++                "allocated_minutes": allocated / 60}
++        local_cache = {}
++        for c in sorted(tests.keys() - ref_conds):
++            vt = v[c]
++            dist = np.abs(np.log(vt / np.asarray(ref_speeds)))
++            row = {**info, "condition": c, "v_test": vt, "d": float(min(dist)),
++                   "inside": bool(min(ref_speeds) <= vt <= max(ref_speeds))}
++            neg, pos = tests[c]
++            out.append({**row, "scorer": "pooled", **metrics(*pooled, neg, pos)})
++            if len(idx) > 1 and experiment == "registered":
+                 near = tuple(sorted(np.argsort(dist)[:2]))
+                 if near not in local_cache:
+-                    lref = pd.concat([refs[idx[j]] for j in near]).sort_index()
+-                    local_cache[near] = make_scorer(lref, mask=True) if len(idx) > 1 else pooled
+-                neg = cap(h[(h.condition == c) & (h.half == 2)])
+-                pos = cap(f[f.condition == c])
+-                base_row = {"dataset": ds, "unit": u, "condition": c, "design": design, "budget": frac,
+-                            "n_levels": len(levels), "v_test": vt, "d": float(min(dist)),
+-                            "inside": bool(min(ref_speeds) <= vt <= max(ref_speeds)), "n_ref": len(pooled_ref)}
+-                out.append({**base_row, "scorer": "pooled", **metrics(*pooled, neg, pos)})
+-                if len(idx) > 1:
+-                    out.append({**base_row, "scorer": "local", **metrics(*local_cache[near], neg, pos)})
++                    local = pd.concat([cap(budget_cut(available[idx[j]], frac)) for j in near]).sort_index()
++                    local_cache[near] = make_scorer(local, mask=True), len(local)
++                scorer, n_local = local_cache[near]
++                out.append({**row, "scorer": "local", "n_ref": n_local, **metrics(*scorer, neg, pos)})
++
++    for design, kind in DESIGNS.items():
++        if baseline_only and design != "D1-low":
++            continue
++        idx = pick(levels, kind)
++        for frac in (BUDGETS if design in ("D1-low", "D2-span") and not baseline_only else (1.0,)):
++            # Preserve the registered pooled cut across all source records.
++            subset = h[h.condition.isin(set.union(*(bases[i] for i in idx))) & (h.half == 1)]
++            selected = budget_cut(subset, frac)
++            refs = [selected[selected.condition.isin(bases[i])] for i in idx]
++            evaluate(design, idx, refs, "registered", frac, np.nan)
++
++    if baseline_only:
++        return out
++    low, high = available[0], available[-1]
++    records = set(low.recording) | set(high.recording)
++    if h[h.recording.isin(records)].groupby("recording").condition.nunique().max() > 1:
++        return out
++    total = min(acquisition_seconds(low), 2 * acquisition_seconds(high))
++    one = [cut_seconds(low, total)]
++    two = [cut_seconds(ref, total / 2) for ref in (low, high)]
++    if min(map(len, one + two)) >= MIN_REF:
++        evaluate("D1-low", [0], one, "equal_time", np.nan, total)
++        evaluate("D2-span", [0, len(levels) - 1], two, "equal_time", np.nan, total)
+     return out
+ 
+ 
+@@ -118,42 +190,67 @@ def worst_unit(rows: pd.DataFrame) -> pd.Series:
+ 
+ 
+ def set_means(rows: pd.DataFrame) -> dict:
+-    pu = rows.groupby(["dataset", "unit"]).agg(auc=("auc_all", "mean"), fa=("fa", "mean"), fw=("fa", "max"))
++    pu = rows.groupby(["dataset", "unit"]).agg(auc=("auc_all", "mean"), fa=("fa", "mean"), fw=("fa", "max"),
++                                                recall=("recall_all", "mean"))
+     ps = pu.groupby("dataset").mean()
+-    return {"auc": float(ps.auc.mean()), "fa": float(ps.fa.mean()), "fw": float(ps.fw.mean()), "sets": len(ps)}
++    return {"auc": float(ps.auc.mean()), "fa": float(ps.fa.mean()), "fw": float(ps.fw.mean()), "recall": float(ps.recall.mean()),
++            "sets": len(ps), "units": len(pu), "conditions": len(rows)}
+ 
+ 
+ def parity(rows: pd.DataFrame) -> tuple[int, int]:
+     p2 = pd.read_csv("outputs/p4/v111/p2.csv")
+     p2 = p2[(p2.features == "v1.1.1") & (p2.variant == "single")]
+     mine = rows[(rows.design == "D1-low") & (rows.scorer == "pooled") & (rows.budget == 1.0)]
+-    m = mine.merge(p2, on=["dataset", "unit", "condition"], suffixes=("", "_p2"))
+-    tol = dict(rtol=0, atol=1e-4, equal_nan=True)      # p2.csv is written with 5 significant digits
+-    ok = np.isclose(m.auc_all, m.auc_all_p2, **tol) & np.isclose(m.fa, m.fa_p2, **tol)
++    expected = p2[~p2.dataset.isin(INELIGIBLE)]
++    m = expected.merge(mine, on=KEY, how="left", suffixes=("_p2", ""), validate="one_to_one", indicator=True)
++    missing = m.loc[m["_merge"] != "both", KEY]
++    if not missing.empty:
++        raise ValueError(f"Missing Phase 4 conditions: {missing.to_dict('records')}")
++    if len(m) != EXPECTED_OVERLAP:
++        raise ValueError(f"WP30 expected {EXPECTED_OVERLAP} baseline matches, found {len(m)}")
++    ok = (m.n_neg == m.n_neg_p2) & (m.n_pos == m.n_pos_p2)
++    for col in ("auc_all", "fa", "recall_all"):
++        ok &= np.isclose(m[col], m[col + "_p2"], rtol=0, atol=1e-4, equal_nan=True)
++    if not ok.all():
++        raise ValueError(f"WP30 baseline mismatch on {m.loc[~ok, KEY].to_dict('records')}")
+     return int(ok.sum()), len(m)
+ 
+ 
++def paired_means(left, right):
++    left, right = (x.set_index(KEY) for x in (left, right))
++    if not left.index.is_unique or not right.index.is_unique:
++        raise ValueError("Duplicate dataset, unit and condition in paired comparison")
++    common = left.index.intersection(right.index)
++    if common.empty:
++        return None
++    pair = [x.loc[common].reset_index() for x in (left, right)]
++    if not pair[0][["n_neg", "n_pos"]].equals(pair[1][["n_neg", "n_pos"]]):
++        raise ValueError("Different test windows on matched conditions")
++    return [set_means(x) for x in pair]
++
++
+ def main() -> None:
+-    OUT.mkdir(parents=True, exist_ok=True)
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--check-baseline", action="store_true", help="verify frozen inputs and Phase 4 parity only")
++    args = parser.parse_args()
+     rows = []
+     for ds in SETS:
+-        df = prepare(ds, loader2)
+-        n0 = len(rows)
++        df = prepare(ds, load_frozen, include_typing=False)
+         for u, d in df.groupby("unit"):
+-            rows += unit_rows(ds, u, d)
+-        print(f"[{ds}] {len(rows) - n0} rows", flush=True)
++            rows.extend(unit_rows(ds, u, d, baseline_only=args.check_baseline))
+     rows = pd.DataFrame(rows)
+-    rows.to_csv(OUT / "rows.csv", index=False, float_format="%.5g")
+     ok, n = parity(rows)
+     print(f"parity D1-low vs notes/38 P2 single: {ok}/{n}", flush=True)
+-    if ok != n:
+-        raise SystemExit("parity FAILED")
++    if args.check_baseline:
++        return
++    OUT.mkdir(parents=True, exist_ok=True)
++    rows.to_csv(OUT / "rows.csv", index=False, float_format="%.8g")
+     full = rows[rows.budget == 1.0]
+-    summ = {"parity": [ok, n], "designs": {}, "budget": {}, "coverage": [], "abstain": {}}
++    summ = {"parity": [ok, n], "designs": {}, "budget": {}, "coverage": [], "abstain": {}, "paired": {}}
+     L = ["# WP30: healthy-data requirement (notes/39)", "",
+          f"Parity: D1-low pooled equals notes/38 P2 'single' on {ok}/{n} (unit, condition) pairs.", "",
+          "## Designs (v1.1.1; mean over sets of unit means; worst = unit max over test conditions)", "",
+-         "| design | scorer | sets | AUC | FA | worst-unit FA |", "|---|---|---|---|---|---|"]
++         "| design | scorer | sets | conditions | AUC | FA | worst-unit FA | recall |", "|---|---|---|---|---|---|---|---|"]
+     for design in DESIGNS:
+         for sc in ("pooled", "local"):
+             x = full[(full.design == design) & (full.scorer == sc)]
+@@ -161,7 +258,33 @@ def main() -> None:
+                 continue
+             s = set_means(x)
+             summ["designs"][f"{design}:{sc}"] = s
+-            L.append(f"| {design} | {sc} | {s['sets']} | {s['auc']:.3f} | {s['fa']:.3f} | {s['fw']:.3f} |")
++            L.append(f"| {design} | {sc} | {s['sets']} | {s['conditions']} | {s['auc']:.3f} | {s['fa']:.3f} | {s['fw']:.3f} | {s['recall']:.3f} |")
++    L += ["", "## Comparisons on shared test conditions", "",
++          "Each row uses the same healthy and fault windows for both designs.", "",
++          "| experiment | comparison | design | sets | units | conditions | AUC | FA | worst-unit FA | recall |",
++          "|---|---|---|---|---|---|---|---|---|---|"]
++    for experiment, subset, pairs in (
++        ("registered", full, itertools.combinations(DESIGNS, 2)),
++        ("equal_time", rows[rows.experiment == "equal_time"], [("D1-low", "D2-span")]),
++    ):
++        data = subset[subset.scorer == "pooled"]
++        for left, right in pairs:
++            pair = paired_means(data[data.design == left], data[data.design == right])
++            name = f"{experiment}:{left}/{right}"
++            summ["paired"][name] = dict(zip((left, right), pair)) if pair else {}
++            if pair is None:
++                L.append(f"| {experiment} | {left}/{right} | — | 0 | 0 | 0 | — | — | — | — |")
++                continue
++            for design, s in zip((left, right), pair):
++                L.append(f"| {experiment} | {left}/{right} | {design} | {s['sets']} | {s['units']} | "
++                         f"{s['conditions']} | {s['auc']:.3f} | {s['fa']:.3f} | {s['fw']:.3f} | {s['recall']:.3f} |")
++    costs = (rows[rows.scorer == "pooled"]
++             .drop_duplicates(["dataset", "unit", "experiment", "design", "budget"])
++             [["dataset", "unit", "experiment", "design", "budget", "ref_rpm", "minutes_by_speed",
++               "minutes_total", "allocated_minutes"]])
++    costs.to_csv(OUT / "reference_minutes.csv", index=False)
++    L += ["", "Acquisition time per unit and reference speed is in [reference_minutes.csv](reference_minutes.csv).",
++          "Equal-time allocations include any trailing time shorter than a complete window."]
+     L += ["", "Per set, worst-unit FA (pooled): D1-low / D2-adj / D2-span / D3", ""]
+     for ds in sorted(full.dataset.unique()):
+         vals = []
+@@ -170,15 +293,15 @@ def main() -> None:
+             vals.append(f"{x.groupby('unit').fa.max().mean():.3f}" if len(x) else "—")
+         L.append(f"- {ds}: " + " / ".join(vals))
+     L += ["", "## Budget (pooled; fraction of each reference record's first half, earliest windows kept)", "",
+-          "| design | budget | AUC | FA | worst-unit FA |", "|---|---|---|---|---|"]
++          "| design | budget | AUC | FA | worst-unit FA | recall |", "|---|---|---|---|---|---|"]
+     for design in ("D1-low", "D2-span"):
+         for b in BUDGETS:
+             x = rows[(rows.design == design) & (rows.scorer == "pooled") & (rows.budget == b)]
+             s = set_means(x)
+             summ["budget"][f"{design}:{b}"] = s
+-            L.append(f"| {design} | {b:.2f} | {s['auc']:.3f} | {s['fa']:.3f} | {s['fw']:.3f} |")
++            L.append(f"| {design} | {b:.2f} | {s['auc']:.3f} | {s['fa']:.3f} | {s['fw']:.3f} | {s['recall']:.3f} |")
+     L += ["", "## Coverage curve (pooled scorer, all designs, full budget; units weighted equally)", "",
+-          "| d = min |log(v_test/v_ref)| | inside range | n (unit, cond, design) | mean AUC | mean FA | FA 90th pct |",
++          "| nearest log-speed distance | inside range | n (unit, cond, design) | mean AUC | mean FA | FA 90th pct |",
+           "|---|---|---|---|---|---|"]
+     pooled = full[full.scorer == "pooled"].copy()
+     pooled["dbin"] = pd.cut(pooled.d, D_BINS, right=False)
+diff --git a/tests/test_p5_coverage.py b/tests/test_p5_coverage.py
+index e82b322..a0a48ea 100644
+--- a/tests/test_p5_coverage.py
++++ b/tests/test_p5_coverage.py
+@@ -23,3 +23,62 @@ def test_budget_keeps_the_earliest_windows():
+     f = pd.DataFrame({"recording": ["r"] * 8 + ["s"] * 4, "t0": list(range(8)) + list(range(4))})
+     kept = C.budget_cut(f, 0.25)
+     assert sorted(kept[kept.recording == "r"].t0) == [0, 1] and sorted(kept[kept.recording == "s"].t0) == [0]
++
++
++def test_equal_time_report_uses_shared_conditions_and_whole_windows(tmp_path, monkeypatch):
++    import json
++    from p4_v111 import BIN_NAMES
++
++    # Three speeds, one healthy and one fault record per speed. One second per
++    # window, half-second hop, 40 s available per healthy first half.
++    records = []
++    for rpm in (600, 900, 1200):
++        for label in (0, 1):
++            for win in range(159):
++                t0 = win / 2
++                row = dict(dataset="fixture", unit="rig", condition=str(rpm), recording=f"{rpm}_{label}",
++                           win=win, t0=t0, rpm=rpm, rpm_nominal=rpm, label=label, position="")
++                row.update(dict.fromkeys(BIN_NAMES, 0.1 + (win % 7) / 10 + label))
++                records.append(row)
++    frame = pd.DataFrame(records)
++    monkeypatch.setattr(C, "load_frozen", lambda ds: frame.copy())
++    monkeypatch.setattr(C, "SETS", ["fixture"])
++    monkeypatch.setattr(C, "OUT", tmp_path)
++    # Exercise the report writer independently of the separate Phase 4 parity test.
++    monkeypatch.setattr(C, "parity", lambda rows: (1, 1))
++    monkeypatch.setattr(sys, "argv", ["p5_coverage.py"])
++    C.main()
++
++    summary = json.loads((tmp_path / "summary.json").read_text())
++    pair = summary["paired"]["equal_time:D1-low/D2-span"]
++    assert {s["conditions"] for s in pair.values()} == {1}
++    assert {s["units"] for s in pair.values()} == {1}
++    assert all(0 <= s["recall"] <= 1 for s in pair.values())
++    assert summary["paired"]["registered:D1-low/D3"] == {}
++    costs = pd.read_csv(tmp_path / "reference_minutes.csv").query("experiment == 'equal_time'").set_index("design")
++    assert costs.allocated_minutes.nunique() == 1
++    assert (costs.minutes_total <= costs.allocated_minutes + 1e-8).all()
++    assert json.loads(costs.loc["D2-span", "minutes_by_speed"]) == [1 / 3, 1 / 3]
++    assert "worst-unit FA | recall" in (tmp_path / "report.md").read_text()
++
++
++def test_recording_minutes_count_overlap_and_order_tracked_duration():
++    f = pd.DataFrame({"recording": ["a", "a", "b"], "t0": [0, 0.5, 0],
++                      "rpm": [600, 600, 600], "varying_speed": [0, 0, 1]})
++    timed = C.add_end_times("sqv", f)
++    assert timed.end_s.tolist() == [1, 1.5, 2]
++    assert C.acquisition_seconds(timed) == 3.5
++
++
++def test_parity_rejects_missing_and_different_conditions(monkeypatch):
++    import pytest
++
++    p2 = pd.read_csv("outputs/p4/v111/p2.csv")
++    rows = p2.query("features == 'v1.1.1' and variant == 'single'").copy()
++    rows = rows[~rows.dataset.isin(C.INELIGIBLE)].assign(design="D1-low", scorer="pooled", budget=1.0)
++    assert C.parity(rows) == (243, 243)
++    with pytest.raises(ValueError, match="Missing Phase 4 conditions"):
++        C.parity(rows[rows.dataset != "pla"])
++    rows.loc[rows.dataset == "pla", "n_neg"] += 1
++    with pytest.raises(ValueError, match="baseline mismatch"):
++        C.parity(rows)
+untracked: outputs/remote_runs/20261209-171804_fetch-cwru/cmd.txt
+untracked: outputs/remote_runs/20261209-171804_fetch-cwru/diff.patch
+untracked: outputs/remote_runs/20261209-171804_fetch-cwru/env.txt
+untracked: outputs/remote_runs/20261209-171804_fetch-cwru/git.json
+untracked: outputs/remote_runs/20261209-171804_fetch-cwru/log
+untracked: outputs/remote_runs/20261209-171804_fetch-cwru/pid
+untracked: outputs/remote_runs/20261209-174526_fetch-femto/cmd.txt
+untracked: outputs/remote_runs/20261209-174526_fetch-femto/diff.patch
+untracked: outputs/remote_runs/20261209-174526_fetch-femto/env.txt
+untracked: outputs/remote_runs/20261209-174526_fetch-femto/git.json
+untracked: outputs/remote_runs/20261209-174526_fetch-femto/log
+untracked: outputs/remote_runs/20261209-174526_fetch-femto/pid
+untracked: outputs/remote_runs/20261209-175547_fetch-paderborn/cmd.txt
+untracked: outputs/remote_runs/20261209-175547_fetch-paderborn/diff.patch
+untracked: outputs/remote_runs/20261209-175547_fetch-paderborn/env.txt
+untracked: outputs/remote_runs/20261209-175547_fetch-paderborn/git.json
+untracked: outputs/remote_runs/20261209-175547_fetch-paderborn/log
+untracked: outputs/remote_runs/20261209-175547_fetch-paderborn/pid
+untracked: outputs/remote_runs/20261210-063131_fetch-paderborn_ldm/cmd.txt
+untracked: outputs/remote_runs/20261210-063131_fetch-paderborn_ldm/diff.patch
+untracked: outputs/remote_runs/20261210-063131_fetch-paderborn_ldm/env.txt
+untracked: outputs/remote_runs/20261210-063131_fetch-paderborn_ldm/git.json
+untracked: outputs/remote_runs/20261210-063131_fetch-paderborn_ldm/log
+untracked: outputs/remote_runs/20261210-063131_fetch-paderborn_ldm/pid
+untracked: reports/R04_cross_domain_bearing_fault_diagnosis_literature_review.pdf
+untracked: reports/R04_cross_domain_bearing_fault_diagnosis_literature_review.tex
+untracked: reports/hardware_purchase_report.html
+untracked: reports/hardware_purchase_report.md
+untracked: reports/storage_server_setup_plan.md
+untracked: scripts/analysis/p5_wp30_caches.json
+untracked: test_tbl.aux
+untracked: test_tbl.log
+untracked: test_tbl.tex
