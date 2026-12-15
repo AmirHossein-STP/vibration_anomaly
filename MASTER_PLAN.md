@@ -116,9 +116,9 @@ WP30 examines the data-collection requirement on matched conditions (notes/38–
 New papers read (HRPD, Sci. Rep. 2026, is the closest). None solves healthy-only detection
 across speeds, or typing without target faults, at the bearing level.
 
-**Phase 5 status 2026-12-10 (new 120 GB vault initialized; preliminary WP31 on 9/12 sets).**
-- **Vault rebuilt (`120 GB`, ~96 GB free):** 24 datasets complete (`cwru`, `mfpt`, `paderborn` incl. `KA08`, `xjtu_sy`, `paderborn_ldm`, `ims` sealed via OpenVPN, plus all 9 non-Mendeley `p4bank-1` and `*_hr` native sets).
-- **Blocked upstream (`2026-12-10`):** Mendeley file downloads return `403` (`cf-mitigated: challenge` Cloudflare anti-bot gate, affecting `hust`, `ottawa_2018`, `ottawa_2023`, `dlr`/`dlr_hr`, `pla`, `uos_a/b/c`, `ferrara`, `kaist_rtf`); NASA S3 (`femto`) returns `403`. Need manual browser download + `remote/box data push` or non-Mendeley mirrors.
+**Phase 5 status 2026-12-15 (50 GB vault active; 33 datasets complete including WP34/WP35 & full-channel restorations).**
+- **Vault (`50 GB` / 49 GiB formatted, `46G` used, `3.8G` free):** 33 datasets complete (`24` earlier sets + `unsw`, `wind_turbine` sealed, `seu`, `femto` from GitHub mirror, `arkansas`, `nln_emp`, and full-channel/duration `dirg_hr_full`, `sdust_hr_full`, `saarland_hr_full`).
+- **Blocked upstream (`2026-12-10`):** Mendeley file downloads return `403` (`cf-mitigated: challenge` Cloudflare anti-bot gate, affecting `hust`, `ottawa_2018`, `ottawa_2023`, `dlr`/`dlr_hr`, `pla`, `uos_a/b/c`, `ferrara`, `kaist_rtf`); `femto` resolved via GitHub mirror (`Lucky-Loek/ieee-phm-2012-data-challenge-dataset`). Remaining Mendeley sets need manual browser download + `remote/box data push` or non-Mendeley mirrors.
 - **Preliminary WP31 (notes/40, 9/12 `*_hr` sets):** parity PASS (`±0.0016`); `oracle 0.885 vs max-z 0.836`; SC AUC rises `0.829 → 0.891` (`multi 51.2 kHz`), but `Adopted rate: None` on the 9 sets due to `upm_*` drops at high fs and `sdust` P2 worst FA (`0.000 → 0.625`).
 
 **Work packages (§5):**
@@ -514,10 +514,10 @@ Phase 4 still apply:
 - Gate: notes/33 §6 against the best hand method of WP31/32.
 
 #### WP34–WP36
-- **WP34, more data (expanded 2026-12-10 with 120 GB vault):**
-  - Upload remaining Mendeley sets (`hust`, `ottawa_2018/2023`, `dlr`/`dlr_hr`, `pla`, `uos_a/b/c`) and `femto` manually (`box data push`).
-  - Restore channels/durations previously trimmed for the 32 GiB vault: `saarland` full 60 s + 3 axes, `sdust` all 6 channels, `dirg` axial/A2 channels + `EnduranceTest.zip` (1.5 GB), and `paderborn_ldm` native 64/128 kHz.
-  - Add UNSW, HUST-Huazhong (via the Mac), Tier 2 multi-speed sets (`vibrobox`, `mcc5_thu`, `arkansas`, etc.), and speed from vibration for varying-speed records.
+- **WP34, more data (updated 2026-12-15 on 50 GB vault):**
+  - Done: `unsw`, `wind_turbine` (sealed), `seu`, `femto` (GitHub mirror), `arkansas`, `nln_emp`, plus full-channel/duration restorations `dirg_hr_full` (6 ch), `sdust_hr_full` (6 ch), and `saarland_hr_full` (3 axes, full 60 s).
+  - Remaining Mendeley sets (`hust`, `ottawa_2018/2023`, `dlr`/`dlr_hr`, `pla`, `uos_a/b/c`) require manual browser download + `box data push` (vault currently has `3.8 GB` free; prune redundant `saarland_hr` `2.6 GB` or `sdust_hr` `1.5 GB` if needed).
+  - Optional future additions: HUST-Huazhong (via Google Drive/Quark), `dirg_endurance` (`EnduranceTest.zip`), `vibrobox`, `mcc5_thu`, and speed from vibration for varying-speed records.
 - **WP35:** freeze v1.2, run the field-realism sets, then the sealed exam once.
 - **WP36:** the owner report: speeds, minutes, sensor rate, expected detection and false
   alarms, abstain behaviour.

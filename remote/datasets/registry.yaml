@@ -606,3 +606,140 @@ datasets:
     condense_args:
     - --fs-out
     - native
+
+  # --- Phase 5 WP34/WP35 additions (2026-12-15) ---
+
+  unsw:
+    version: hf-alidi-parquet
+    role: dev
+    stage: vault
+    expected_gb: 0.56
+    license: "CC BY 4.0"
+    citation: "UNSW Bearing Run-to-Failure Dataset (Mendeley h4df4mgrfb v3; HF mirror alidi/bearing-run2failure-unsw)"
+    notes: "4 run-to-failure tests, 51.2 kHz + 2 encoders, natural OR spall growth from seeded defect. Parquet format."
+    sources:
+      - kind: hf_tree
+        repo: alidi/bearing-run2failure-unsw
+        include: '^(data/.*\.parquet|README\.md)$'
+
+  wind_turbine:
+    version: mathworks-github-main
+    role: sealed
+    exam: WP35
+    stage: vault
+    expected_gb: 0.23
+    license: "CC BY-NC-SA 4.0"
+    citation: "MathWorks Wind Turbine High-Speed Bearing Prognosis Data, GitHub mathworks/WindTurbineHighSpeedBearingPrognosis-Data"
+    notes: "2 MW wind turbine, real inner-race fault over 50 days, 97.6 kHz, 6 s/day. WP35 field-realism test (never trained on)."
+    sources:
+      - kind: github_tree
+        repo: mathworks/WindTurbineHighSpeedBearingPrognosis-Data
+        ref: main
+        include: '\.(mat|md)$'
+
+  seu:
+    version: github-master-bearing
+    role: dev
+    stage: vault
+    expected_gb: 0.81
+    license: "None stated (public research dataset, SEU)"
+    citation: "Shao et al., Southeast University Gearbox/Bearing Dataset, GitHub cathysiyu/Mechanical-datasets"
+    notes: "gearbox/bearingset/ only (10 CSVs + readme). Dedupe CWRU copies before training (notes/32)."
+    sources:
+      - kind: github_tree
+        repo: cathysiyu/Mechanical-datasets
+        ref: master
+        include: '^gearbox/bearingset/.*'
+
+  dirg_hr_full:
+    version: zenodo-3559553-vsl-native-6ch
+    role: dev
+    stage: ssd
+    expected_gb: 0.7
+    license: CC BY 4.0
+    citation: 'Daga, Fasana, Marchesiello, Garibaldi, The Politecnico di Torino rolling bearing test rig: description and analysis of open access data, MSSP 120 (2019) 252-273; Zenodo 3559553'
+    notes: VariableSpeedAndLoad only; all 6 triaxial channels (A1 + A2) at native 51.2 kHz (p4bank-2).
+    sources:
+    - kind: zenodo
+      record: 3559553
+      include: ^(VariableSpeedAndLoad\.zip|Description and analysis of open access data\.pdf)$
+    condense: condense_dirg
+    condense_args:
+    - --fs-out
+    - native
+    - --all-channels
+
+  sdust_hr_full:
+    version: github-main-bearing-native-6ch
+    role: dev
+    stage: ssd
+    expected_gb: 4.5
+    license: None stated (public; cite the papers listed in the dataset PDF)
+    citation: Wang J. et al., Attention guided multi-wavelet adversarial network for cross domain fault diagnosis, KBS 284 (2024) 111285; GitHub JRWang-SDUST/SDUST-Dataset
+    notes: Bearing folder only (381 .mat, 19.2 GB raw); all 6 triaxial channels (zcjshang + zcjxia) at native 25.6 kHz (p4bank-2).
+    sources:
+    - kind: github_tree
+      repo: JRWang-SDUST/SDUST-Dataset
+      ref: main
+      include: ^(轴承数据集/.*\.mat|.*\.pdf)$
+    condense: condense_sdust
+    condense_args:
+    - --fs-out
+    - native
+    - --all-channels
+
+  saarland_hr_full:
+    version: zenodo-15376389-native-full
+    role: dev
+    stage: ssd
+    expected_gb: 7.8
+    license: CC BY 4.0
+    citation: A Machine Learning Dataset of Artificial Inner Ring Damages on Cylindrical Roller Bearings Measured Under Varying Cross-Influences, Saarland University / ZeMA, Zenodo 15376389 (doi 10.5281/zenodo.11108503)
+    notes: Full 3 axes (ai0, ai1, ai2) and full 60 s recordings at native 20 kHz (p4bank-2).
+    sources:
+    - kind: zenodo
+      record: 15376389
+      include: ^(Data\.zip|info\.csv|readdata\.py|Metadata\.zip)$
+    condense: condense_saarland
+    condense_args:
+    - --fs-out
+    - native
+    - --all-channels
+    - --keep-s
+    - "0"
+
+  arkansas:
+    version: figshare-22693120-native
+    role: dev
+    stage: ssd
+    expected_gb: 2.8
+    license: "CC BY 4.0 / public (Figshare 22693120)"
+    citation: "Jensen, David (2023). Single and Double Fault Scenarios for a Rotary Machine. figshare. https://doi.org/10.6084/m9.figshare.22693120.v1"
+    notes: "39 scenarios (single/double bearing + shaft faults + healthy) x 25 trials x 3 speeds (25/50/75 rpm), 10 s at 6400 Hz, 8 accel channels (g). Condensed to p4bank-2 native."
+    sources:
+    - kind: url
+      files:
+      - {name: "Fault data split 25.zip", url: "https://ndownloader.figshare.com/files/40288855", size: 4726862392}
+      - {name: "Fault data split 50.zip", url: "https://ndownloader.figshare.com/files/40292614", size: 4983597508}
+      - {name: "Fault data split 75.zip", url: "https://ndownloader.figshare.com/files/40292608", size: 5122519200}
+    condense: condense_arkansas
+    condense_args:
+    - --fs-out
+    - native
+
+  nln_emp:
+    version: 4tu-2b61183e-native
+    role: dev
+    stage: ssd
+    expected_gb: 3.0
+    license: "CC0 (4TU.ResearchData 2b61183e-c14f-4131-829b-cc4822c369d0)"
+    citation: "Bruinsma, S., Geertsma, R.D., Loendersloot, R., Tinga, T. (2023). Motor Current and Vibration Monitoring Dataset for various Faults in an E-motor-driven Centrifugal Pump. 4TU.ResearchData."
+    notes: "5 Wilcoxon 786B-10 accelerometers at 20 kHz, 12 s x 15 repeats across 115 fault/healthy conditions on Motor-2 (50/75/100%) and Motor-4 (70%). Condensed to p4bank-2 native."
+    sources:
+    - kind: url
+      files:
+      - {name: "Motor Current and Vibration Monitoring Dataset for various Faults in an E-motor-driven Centrifugal Pump.7z", url: "https://data.4tu.nl/file/2b61183e-c14f-4131-829b-cc4822c369d0/8d84b13f-98f7-4baf-a7ea-60dee1e8876f", size: 20803099256}
+    condense: condense_nln_emp
+    condense_args:
+    - --fs-out
+    - native

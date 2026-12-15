@@ -2,12 +2,12 @@
  "citation": "Liu, Chen, He, Shi, Zhou, Few-shot learning under domain shift ... sharp speed variation, MSSP 189 (2023) 110071; GitHub shenliuuu/SQ-dataset-with-variable-speed-for-fault-diagnosis",
  "condensed": {
   "bank.json": {
-   "sha256": "4f8ade99b0fcf082a8d5cc70abd6354ae6ab890892c8b4692fd8730ac1760686",
+   "sha256": "d240fd890e9021cb4dd87644fed22259f6797a41245f96aa843031542a8a20bc",
    "size": 170
   },
   "records.csv": {
-   "sha256": "da4c7a47de3c9a6ca2f91d8008c81e555db09e12278704b9f67bd34be1f1d759",
-   "size": 11273
+   "sha256": "9ec6d2432a65a3f079e1b529fe03e15603ae3feae2294d77eeed6e42c0bc3464",
+   "size": 11473
   },
   "revs/IF_1_REC3597.npy": {
    "sha256": "209bc84b22e66d5e996c67c4be6d38049961eeac66bbe8cc0372b42fc516e3ec",
@@ -32,10 +32,6 @@
   "revs/IF_1_REC3602.npy": {
    "sha256": "2507903a45ea652826c9d5ba6410695ad7da507eba1b26ed458d2be8170ed3cb",
    "size": 6224
-  },
-  "revs/IF_1_REC3603.npy": {
-   "sha256": "876e689eb1700468e725523dbeb4c48f20f4770030a7c06675894606c30c89ff",
-   "size": 2976
   },
   "revs/IF_1_REC3604.npy": {
    "sha256": "ececeb622360ad05280ba07bf9933f282dd9d4200dd6e20b3f50ec1dfa17ad27",
@@ -98,8 +94,8 @@
    "size": 3880
   },
   "revs/IF_3_REC3535.npy": {
-   "sha256": "dce2503340b86e006b4d1d828e7b346a9939ec0b571deaf5392d0c0bd9ecee0a",
-   "size": 6216
+   "sha256": "e922651777d63ef7e79a11bddd1cf13e9613f6cf1ded2536323ad48e1e56994f",
+   "size": 6208
   },
   "revs/IF_3_REC3536.npy": {
    "sha256": "b77ea30464b7e6b2604818193aa64253f6997c2df9d367fe96ae573ada4f65ff",
@@ -194,8 +190,8 @@
    "size": 6192
   },
   "revs/OF_3_REC3476.npy": {
-   "sha256": "65ccad006b46589fcef7cadd3509e520d96db4dc0e350714099f26a0f9a760c1",
-   "size": 3872
+   "sha256": "6f3d0977daf9f85dfb9cac81c5447d655f448a053bc6c80670e7656b2f9a5381",
+   "size": 3864
   },
   "revs/OF_3_REC3477.npy": {
    "sha256": "580b99915d95badbde1a6538202c992f3ac9b16802f1d75977c1a313ea52ea4c",
@@ -240,10 +236,6 @@
   "sig/IF_1_REC3602.npy": {
    "sha256": "ec32cbcaed63b62150ceb8c144d357deb76bd88dcfcba47a157490ba8455633c",
    "size": 720128
-  },
-  "sig/IF_1_REC3603.npy": {
-   "sha256": "587c2b64c9f33f903219c599b0a73de32104cb95a339a02b78346c3744cf1a96",
-   "size": 35648
   },
   "sig/IF_1_REC3604.npy": {
    "sha256": "5e3ff4494b4d037ddf640646a7ca4e77033ec2cb0e5c5b9fbe4fa9e5fc43838b",
@@ -429,13 +421,13 @@
  "dataset": "sqv",
  "history": [
   {
-   "at": "2026-11-12T07:28:56Z",
-   "by": "multidataaa-1050",
+   "at": "2026-12-10T07:46:17Z",
+   "by": "multidata1-1163",
    "event": "raw verified"
   },
   {
-   "at": "2026-11-12T07:29:01Z",
-   "by": "multidataaa-1050",
+   "at": "2026-12-10T07:46:21Z",
+   "by": "multidata1-1163",
    "event": "complete"
   }
  ],

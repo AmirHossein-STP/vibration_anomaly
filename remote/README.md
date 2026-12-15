@@ -110,7 +110,7 @@ verified.
 
 **Not reachable from the box without VPN/manual relay (updated 2026-12-10):**
 - **Mendeley (`data.mendeley.com/public-files/...`):** returns `403` with `cf-mitigated: challenge` (Cloudflare anti-bot gate, both on the box and from the laptop, and over VPN). Affects `hust`, `ottawa_2018`, `ottawa_2023`, `dlr`, `dlr_hr`, `pla`, `uos_a/b/c`, `ferrara`, `kaist_rtf` — requires browser download + `box data push` or non-Mendeley mirrors.
-- **NASA S3 (`phm-datasets.s3.amazonaws.com`):** returns `403` (`AccessDenied`, affects `femto`).
+- **NASA S3 (`phm-datasets.s3.amazonaws.com`):** returns `403` (`AccessDenied`, affects `femto`; resolved via GitHub `Lucky-Loek/ieee-phm-2012-data-challenge-dataset` mirror).
 - **`download.docker.com`:** `403 Forbidden` (pass `-o Dir::Etc::sourcelist="sources.list" -o Dir::Etc::sourceparts="-"` to `apt-get update`).
 - **Kaggle / Google Cloud Storage / Google Drive:** "service not available in your location" (and Kaggle returned `403` over VPN).
 - KAt DataCenter (`uni-paderborn.de`) / `engineering.case.edu` (CWRU): unreachable / timeout.
@@ -123,9 +123,9 @@ Untrusted data: each archive is listed before extraction and refused if any memb
 or contains `..`. It is extracted into a new empty directory, which is then checked for symlinks.
 Scripts never run with a data directory on `sys.path`.
 
-### Space budget (120 GiB, upgraded 2026-12-09 from 32 GiB)
+### Space budget (50 GB vault, migrated 2026-12-14 from 120 GB; 49 GiB formatted)
 
-24 datasets currently complete on the vault use ~21 GB (`cwru`, `mfpt`, `paderborn`, `xjtu_sy`, `paderborn_ldm`, `ims`, plus 9 `p4bank-1` and 9 `*_hr` native sets), plus `~1.1 GB` in `outputs/p5/cache_band/` and `~0.4 GB` in `env/`, leaving `~96 GB` free for remaining/expanded datasets, WP33 `.pt` checkpoints, and run records. `fetch` refuses to start a dataset whose expected size would leave less than 1 GB free. `box status` shows usage.
+33 datasets complete on the vault use ~46 GB (`cwru`, `mfpt`, `paderborn`, `xjtu_sy`, `paderborn_ldm`, `ims` [sealed], `femto`, `unsw`, `wind_turbine` [sealed], `seu`, `arkansas`, `nln_emp`, 9 `p4bank-1` sets, 9 `*_hr` native sets, plus full-channel/duration `dirg_hr_full`, `sdust_hr_full`, `saarland_hr_full`), plus `~1.1 GB` in `outputs/p5/cache_band/` and `~0.4 GB` in `env/`, leaving `3.8 GB` free. `fetch` refuses to start a dataset whose expected size would leave less than 1 GB free. `box status` shows usage.
 
 ## Vault layout
 

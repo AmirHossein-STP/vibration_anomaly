@@ -265,23 +265,23 @@
  "dataset": "paderborn",
  "history": [
   {
-   "at": "2026-10-21T22:15:09Z",
-   "by": "payesh-20-947",
+   "at": "2026-12-09T18:04:15Z",
+   "by": "multidata1-1163",
    "event": "raw verified"
   },
   {
-   "at": "2026-10-21T22:16:54Z",
-   "by": "payesh-20-947",
+   "at": "2026-12-09T18:05:48Z",
+   "by": "multidata1-1163",
    "event": "complete"
   },
   {
-   "at": "2026-10-21T22:17:47Z",
-   "by": "payesh-20-947",
+   "at": "2026-12-09T18:08:57Z",
+   "by": "multidata1-1163",
    "event": "rehash condensed"
   }
  ],
  "license": "CC BY-NC 4.0 (KAt DataCenter); Zenodo mirror lists CC BY 4.0",
- "notes": "The Zenodo mirror has 31 of the 32 bearing codes: KA08 is missing. KA08 v1 is copied from the laptop's Kaggle-built store with `box data push`, so v1 stays complete; v2 has no KA08. condensed/v1/KA08.npz merged 2026-10-22 from the laptop Kaggle-built store (dippatel03/paderborn-db mirror; 79 runs, KA08/N15_M01_F10_KA08_2 unreadable there).",
+ "notes": "The Zenodo mirror has 31 of the 32 bearing codes: KA08 is missing. KA08 v1 is copied from the laptop's Kaggle-built store with `box data push`, so v1 stays complete; v2 has no KA08.",
  "raw": {
   "K001.rar": {
    "publisher_checksum": "md5:af6dc58283d356cd438e7738a2d525b8",

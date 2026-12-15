@@ -1,0 +1,50 @@
+{
+ "citation": "UNSW Bearing Run-to-Failure Dataset (Mendeley h4df4mgrfb v3; HF mirror alidi/bearing-run2failure-unsw)",
+ "condensed": {},
+ "dataset": "unsw",
+ "history": [
+  {
+   "at": "2026-12-15T09:04:30Z",
+   "by": "migration3-1204",
+   "event": "raw verified"
+  },
+  {
+   "at": "2026-12-15T09:04:30Z",
+   "by": "migration3-1204",
+   "event": "complete"
+  }
+ ],
+ "license": "CC BY 4.0",
+ "notes": "4 run-to-failure tests, 51.2 kHz + 2 encoders, natural OR spall growth from seeded defect. Parquet format.",
+ "raw": {
+  "README.md": {
+   "publisher_checksum": "gitsha1:b2cb81736613b053e4247866c1a9befce350d2f1",
+   "sha256": "ba95dfe3395a006059706cea244c6b5c599a3a3e93098099ce47aa1457adee97",
+   "size": 1500,
+   "url": "https://huggingface.co/datasets/alidi/bearing-run2failure-unsw/resolve/main/README.md"
+  },
+  "data/test1-00000-of-00001.parquet": {
+   "publisher_checksum": "sha256:ed354223759742fbd717e09c513d85da6b707167822ccaf53feb88f6081e9363",
+   "sha256": "ed354223759742fbd717e09c513d85da6b707167822ccaf53feb88f6081e9363",
+   "size": 267835585,
+   "url": "https://huggingface.co/datasets/alidi/bearing-run2failure-unsw/resolve/main/data/test1-00000-of-00001.parquet"
+  },
+  "data/test3-00000-of-00001.parquet": {
+   "publisher_checksum": "sha256:a5b40bbc2b1e2a884d8506e576aa6be062f1212d14d63faf3589f0a6227cbf65",
+   "sha256": "a5b40bbc2b1e2a884d8506e576aa6be062f1212d14d63faf3589f0a6227cbf65",
+   "size": 281123703,
+   "url": "https://huggingface.co/datasets/alidi/bearing-run2failure-unsw/resolve/main/data/test3-00000-of-00001.parquet"
+  }
+ },
+ "raw_on_vault": true,
+ "role": "dev",
+ "sealed": false,
+ "source": {
+  "include": "^(data/.*\\.parquet|README\\.md)$",
+  "kind": "hf_tree",
+  "repo": "alidi/bearing-run2failure-unsw"
+ },
+ "stage": "vault",
+ "status": "complete",
+ "version": "hf-alidi-parquet"
+}

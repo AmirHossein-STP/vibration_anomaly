@@ -6,8 +6,8 @@
    "size": 166
   },
   "records.csv": {
-   "sha256": "c1fad8a7b07ddfc523e3dec751e56d9b21bbc7653ef141a2426622bed4eaecd9",
-   "size": 79274
+   "sha256": "5127972c27b81807a284dec6969174dd5ce8e002fdbb9a21f7d29f972b476605",
+   "size": 82325
   },
   "sig/IF0.2_1000-2000_0.npy": {
    "sha256": "9491a4c46e52c212323ce1019d184ebd420af7acb0bdcd181222e8d6703be2a1",
@@ -1537,33 +1537,13 @@
  "dataset": "sdust",
  "history": [
   {
-   "at": "2026-11-12T08:37:44Z",
-   "by": "multidataaa-1050",
+   "at": "2026-12-10T09:41:45Z",
+   "by": "multidata1-1163",
    "event": "raw verified"
   },
   {
-   "at": "2026-11-12T08:37:59Z",
-   "by": "multidataaa-1050",
-   "event": "complete"
-  },
-  {
-   "at": "2026-11-12T10:22:45Z",
-   "by": "multidataaa-1050",
-   "event": "raw verified"
-  },
-  {
-   "at": "2026-11-12T10:23:03Z",
-   "by": "multidataaa-1050",
-   "event": "complete"
-  },
-  {
-   "at": "2026-11-12T11:11:49Z",
-   "by": "multidataaa-1050",
-   "event": "raw verified"
-  },
-  {
-   "at": "2026-11-12T11:12:04Z",
-   "by": "multidataaa-1050",
+   "at": "2026-12-10T09:41:55Z",
+   "by": "multidata1-1163",
    "event": "complete"
   }
  ],

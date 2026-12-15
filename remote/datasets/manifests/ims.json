@@ -4,13 +4,13 @@
  "dataset": "ims",
  "history": [
   {
-   "at": "2026-10-21T22:10:33Z",
-   "by": "payesh-20-947",
+   "at": "2026-12-10T19:39:02Z",
+   "by": "multidata1-1163",
    "event": "raw verified"
   },
   {
-   "at": "2026-10-21T22:10:33Z",
-   "by": "payesh-20-947",
+   "at": "2026-12-10T19:39:02Z",
+   "by": "multidata1-1163",
    "event": "complete"
   }
  ],
@@ -30,6 +30,9 @@
  "source": {
   "files": [
    {
+    "mirrors": [
+     "https://phm-datasets.s3.amazonaws.com/NASA/4.+Bearings.zip"
+    ],
     "name": "IMS.zip",
     "url": "https://data.nasa.gov/docs/legacy/IMS.zip"
    }

@@ -25,29 +25,42 @@ from bank import Bank, common_args, jobs_arg, write_record
 
 FS_RAW = 20000
 KEEP_S = 30
+DEFAULT_COLS = ["Mod1/ai0", "Mod1/ai2"]
+ALL_COLS = ["Mod1/ai0", "Mod1/ai1", "Mod1/ai2"]
 
 
-def job(item: tuple[str, dict], out: Path) -> list[dict]:
-    zpath, r = item
-    with zipfile.ZipFile(zpath) as z:
-        df = pd.read_csv(io.BytesIO(z.read(r["member"])), usecols=["Mod1/ai0", "Mod1/ai2"], nrows=FS_RAW * KEEP_S)
-    x = df.to_numpy(dtype=np.float64)
-    b, ds = int(r["Bearing"]), int(r["DamageState"])
-    pos = "ABCD"[int(r["Position"]) - 1]
-    row = {"source_file": r["member"], "dataset": "saarland", "lab": "zema", "rig": "saarland",
-           "unit": f"saarland/B{b}", "bearing_id": f"saarland/B{b}", "bearing_model": "NU206-E-XL-TVP2",
-           "condition": f"S{int(r['SpeedTarget'])}_F{int(r['ForceLevel'])}_P{pos}", "rpm": float(r["SpeedRPM"]),
-           "varying_speed": 0, "load": int(r["ForceLevel"]), "load_unit": "force level 0-3",
-           "label": 1 if ds else 0, "fault_raw": r["folder_damage"], "severity": float(r["DamageWidthMM"]),
-           "damage_mode": "artificial", "position": pos, "repeat": int(r["Run"]),
-           "note": ";".join(f"{k}={r[k]}" for k in ("SensorMounting", "CouplingMounting", "SecondShaft")
-                            if str(r[k]) not in ("0", "0.0", "nan"))}
-    rec = r["Filename"][:-4]
-    return [write_record(out, rec, x, FS_RAW, row, ["ai0", "ai2"])]
+class Job:
+    """Condense one Saarland CSV member with configurable channels and duration."""
+
+    def __init__(self, all_channels: bool = False, keep_s: int = KEEP_S) -> None:
+        self.cols = ALL_COLS if all_channels else DEFAULT_COLS
+        self.channels = [c.split("/", 1)[-1] for c in self.cols]
+        self.nrows = FS_RAW * keep_s if keep_s > 0 else None
+
+    def __call__(self, item: tuple[str, dict], out: Path) -> list[dict]:
+        zpath, r = item
+        with zipfile.ZipFile(zpath) as z:
+            df = pd.read_csv(io.BytesIO(z.read(r["member"])), usecols=self.cols, nrows=self.nrows)
+        x = df[self.cols].to_numpy(dtype=np.float64)
+        b, ds = int(r["Bearing"]), int(r["DamageState"])
+        pos = "ABCD"[int(r["Position"]) - 1]
+        row = {"source_file": r["member"], "dataset": "saarland", "lab": "zema", "rig": "saarland",
+               "unit": f"saarland/B{b}", "bearing_id": f"saarland/B{b}", "bearing_model": "NU206-E-XL-TVP2",
+               "condition": f"S{int(r['SpeedTarget'])}_F{int(r['ForceLevel'])}_P{pos}", "rpm": float(r["SpeedRPM"]),
+               "varying_speed": 0, "load": int(r["ForceLevel"]), "load_unit": "force level 0-3",
+               "label": 1 if ds else 0, "fault_raw": r["folder_damage"], "severity": float(r["DamageWidthMM"]),
+               "damage_mode": "artificial", "position": pos, "repeat": int(r["Run"]),
+               "note": ";".join(f"{k}={r[k]}" for k in ("SensorMounting", "CouplingMounting", "SecondShaft")
+                                if str(r[k]) not in ("0", "0.0", "nan"))}
+        rec = r["Filename"][:-4]
+        return [write_record(out, rec, x, FS_RAW, row, self.channels)]
 
 
 def main() -> None:
-    a = common_args(__doc__).parse_args()
+    p = common_args(__doc__)
+    p.add_argument("--all-channels", action="store_true", help="Keep all 3 axes (ai0, ai1, ai2) instead of ai0/ai2 only")
+    p.add_argument("--keep-s", type=int, default=KEEP_S, help="Seconds per recording to keep (0 = full recording)")
+    a = p.parse_args()
     zp = next(a.raw_dir.rglob("Data.zip"))
     info = pd.read_csv(next(a.raw_dir.rglob("info.csv")))
     with zipfile.ZipFile(zp) as z:
@@ -71,7 +84,8 @@ def main() -> None:
           f"not in zip {missing}, folder/name mismatch {mism}", flush=True)
     Bank(a.out, "saarland", {"lab": "Saarland University / ZeMA", "geometry": "NU206-E-XL-TVP2 [catalogue]",
                              "taken": len(items), "info_rows": len(info), "missing": missing,
-                             "folder_name_mismatch": mism, "kept_seconds": KEEP_S}).run(items, job, jobs_arg(a.jobs))
+                             "folder_name_mismatch": mism, "kept_seconds": a.keep_s if a.keep_s > 0 else "full"}).run(
+        items, Job(all_channels=a.all_channels, keep_s=a.keep_s), jobs_arg(a.jobs))
 
 
 if __name__ == "__main__":

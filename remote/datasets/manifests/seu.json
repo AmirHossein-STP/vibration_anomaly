@@ -1,0 +1,99 @@
+{
+ "citation": "Shao et al., Southeast University Gearbox/Bearing Dataset, GitHub cathysiyu/Mechanical-datasets",
+ "condensed": {},
+ "dataset": "seu",
+ "history": [
+  {
+   "at": "2026-12-15T09:05:19Z",
+   "by": "migration3-1204",
+   "event": "raw verified"
+  },
+  {
+   "at": "2026-12-15T09:05:19Z",
+   "by": "migration3-1204",
+   "event": "complete"
+  }
+ ],
+ "license": "None stated (public research dataset, SEU)",
+ "notes": "gearbox/bearingset/ only (10 CSVs + readme). Dedupe CWRU copies before training (notes/32).",
+ "raw": {
+  "gearbox/bearingset/4 kinds of bearing faults": {
+   "publisher_checksum": "gitsha1:da98d11e569c906d17a9956e42a15e9d77500cc0",
+   "sha256": "5e8c452371c6f91dcc23ecf043e44fa9e7df9765023665e06e6eff408f5dd6e8",
+   "size": 118,
+   "url": "https://raw.githubusercontent.com/cathysiyu/Mechanical-datasets/master/gearbox/bearingset/4%20kinds%20of%20bearing%20faults"
+  },
+  "gearbox/bearingset/ball_20_0.csv": {
+   "publisher_checksum": "gitsha1:5c31daf260048692b52466ce5751e097840f11b5",
+   "sha256": "9f76bcf11ef2817405eb47de020044adaf5e7f35f0496e6a42f7fb4784a0f0ee",
+   "size": 79957011,
+   "url": "https://raw.githubusercontent.com/cathysiyu/Mechanical-datasets/master/gearbox/bearingset/ball_20_0.csv"
+  },
+  "gearbox/bearingset/ball_30_2.csv": {
+   "publisher_checksum": "gitsha1:d9c40a39b0a6d09b5384c2e4dc70a4d45b55d409",
+   "sha256": "6845b3b866420a11a9616c99abbcfe8e7b3d1a231698580c8c7cb65a102b06f9",
+   "size": 80200560,
+   "url": "https://raw.githubusercontent.com/cathysiyu/Mechanical-datasets/master/gearbox/bearingset/ball_30_2.csv"
+  },
+  "gearbox/bearingset/comb_20_0.csv": {
+   "publisher_checksum": "gitsha1:f4b34b4255fc14405fcb2019e840afcef799ef17",
+   "sha256": "ce78c42a51d302e7c856153807efcd0d9f5c0f975726c466eb97c8199276afb4",
+   "size": 79868771,
+   "url": "https://raw.githubusercontent.com/cathysiyu/Mechanical-datasets/master/gearbox/bearingset/comb_20_0.csv"
+  },
+  "gearbox/bearingset/comb_30_2.csv": {
+   "publisher_checksum": "gitsha1:78e7a492c293b2cd1857156c35276ba02a46433d",
+   "sha256": "83b7f9616a1d7c17b63f6846d717d7e31a858788c52a37392fca410fc952fb4f",
+   "size": 80269961,
+   "url": "https://raw.githubusercontent.com/cathysiyu/Mechanical-datasets/master/gearbox/bearingset/comb_30_2.csv"
+  },
+  "gearbox/bearingset/health_20_0.csv": {
+   "publisher_checksum": "gitsha1:418d32421da25a88992b92107ef91a447ecfa275",
+   "sha256": "12b9e98ecd8b29e23c8c931710f7031620382796e37022e6b7a147b6c502dc8a",
+   "size": 80061736,
+   "url": "https://raw.githubusercontent.com/cathysiyu/Mechanical-datasets/master/gearbox/bearingset/health_20_0.csv"
+  },
+  "gearbox/bearingset/health_30_2.csv": {
+   "publisher_checksum": "gitsha1:9b54d93b4a0583837cf5ef4336760a7a727d4785",
+   "sha256": "23404ca73e7b848c8d7afdbcb349ac4b8d04bea59c93fd48da5525ff5204584e",
+   "size": 80208353,
+   "url": "https://raw.githubusercontent.com/cathysiyu/Mechanical-datasets/master/gearbox/bearingset/health_30_2.csv"
+  },
+  "gearbox/bearingset/inner_20_0.csv": {
+   "publisher_checksum": "gitsha1:d90f53bb6143a0ee366218878304572d0eb2a9d6",
+   "sha256": "eace9f1e15bb0a8e02ad06eb2e12c9f660dcd806824430b8a9137f1d583c0a3a",
+   "size": 80129050,
+   "url": "https://raw.githubusercontent.com/cathysiyu/Mechanical-datasets/master/gearbox/bearingset/inner_20_0.csv"
+  },
+  "gearbox/bearingset/inner_30_2.csv": {
+   "publisher_checksum": "gitsha1:156ecf9446e17bc1fe7c3da169973793228c45db",
+   "sha256": "fd2402b8e63cfeb446b8ee15915849fffde522cfa70adb4a2fa044dd04738560",
+   "size": 80291118,
+   "url": "https://raw.githubusercontent.com/cathysiyu/Mechanical-datasets/master/gearbox/bearingset/inner_30_2.csv"
+  },
+  "gearbox/bearingset/outer_20_0.csv": {
+   "publisher_checksum": "gitsha1:58d10225a6b25abefff62aae46a696215abf5e27",
+   "sha256": "340103613c44a6572933e8396f8369472a007f55bce0622fe3b1b64f88c775b6",
+   "size": 79732483,
+   "url": "https://raw.githubusercontent.com/cathysiyu/Mechanical-datasets/master/gearbox/bearingset/outer_20_0.csv"
+  },
+  "gearbox/bearingset/outer_30_2.csv": {
+   "publisher_checksum": "gitsha1:154cdc24b50d4ed4278313ebcc41ba80737f00bd",
+   "sha256": "bd742b6c2e6656b89ca1334a2d929026b22de6d5a2e06e2ae9a976c3299c91f5",
+   "size": 80174707,
+   "url": "https://raw.githubusercontent.com/cathysiyu/Mechanical-datasets/master/gearbox/bearingset/outer_30_2.csv"
+  }
+ },
+ "raw_on_vault": true,
+ "role": "dev",
+ "sealed": false,
+ "source": {
+  "include": "^gearbox/bearingset/.*",
+  "kind": "github_tree",
+  "ref": "master",
+  "repo": "cathysiyu/Mechanical-datasets"
+ },
+ "stage": "vault",
+ "status": "complete",
+ "version": "github-master-bearing"
+}
