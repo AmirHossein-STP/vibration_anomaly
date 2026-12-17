@@ -34,6 +34,8 @@ FAMILY_LABEL = {"inner": 1, "outer": 2, "ball": 3, "cage": 4}
 
 def bsf(g: BearingGeometry) -> float:
     """Ball spin frequency in orders of shaft rate."""
+    if hasattr(g, "bsf"):
+        return float(g.bsf)
     r = g.ball_diameter / g.pitch_diameter * np.cos(np.radians(g.contact_angle_deg))
     return g.pitch_diameter / (2 * g.ball_diameter) * (1 - r ** 2)
 
