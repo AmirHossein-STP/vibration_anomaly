@@ -267,7 +267,7 @@ def apply_coherent_episode_aug(
     B, K, C, F, T = s_x.shape
     device = q_x.device
 
-    # Smooth random EQ curve along frequency axis (64 bins) via cosine basis
+    # Smooth random EQ curve along frequency axis (F bins) via cosine basis
     freqs = torch.linspace(0, np.pi, F, device=device).view(1, 1, F)  # (1, 1, F)
     n_harm = 5
     coeffs = torch.randn(B, n_harm, 1, device=device) * (eq_std / np.sqrt(n_harm))

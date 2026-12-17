@@ -1,7 +1,7 @@
-"""Path 2 Architectures:
+"""Path 2 Architectures (v2, for angle-aligned (1, 24, 512) log-STFT):
   - NaiveConvNeXt (Step 1 Control: query-only, no healthy support)
-  - RefConditionedConvNeXt (Arch 1: latent subtraction + FiLM metadata + GRL rig-adversarial)
-  - InContextCrossAttnTransformer (Arch 2: self-attn + cross-attn to K healthy support + SupCon/Cosine head)
+  - RefConditionedConvNeXt (Arch 1: latent subtraction + latent rfft order branch + FiLM + GRL)
+  - InContextCrossAttnTransformer (Arch 2: 64 angular tokens + meta tokens + Cross-Attn + SupCon/Cosine)
 """
 from __future__ import annotations
 
@@ -40,9 +40,9 @@ class LayerNorm2d(nn.Module):
 
 
 class ConvNeXtBlock(nn.Module):
-    def __init__(self, dim: int) -> None:
+    def __init__(self, dim: int, k: tuple[int, int] = (3, 7)) -> None:
         super().__init__()
-        self.dw = nn.Conv2d(dim, dim, kernel_size=7, padding=3, groups=dim)
+        self.dw = nn.Conv2d(dim, dim, kernel_size=k, padding=(k[0] // 2, k[1] // 2), groups=dim)
         self.norm = LayerNorm2d(dim)
         self.pw1 = nn.Conv2d(dim, 4 * dim, kernel_size=1)
         self.act = nn.GELU()
@@ -57,12 +57,12 @@ class ConvNeXtBlock(nn.Module):
 
 
 class ConvNeXtBackbone(nn.Module):
-    """(B, 2, 64, 64) -> (B, dims[-1], 8, 8)."""
+    """(B, 1, 24, 512) -> (B, dims[-1], 6, 64)."""
 
     def __init__(self, dims: tuple[int, int, int] = (64, 128, 256), depths: tuple[int, int, int] = (2, 2, 3)) -> None:
         super().__init__()
         self.stem = nn.Sequential(
-            nn.Conv2d(2, dims[0], kernel_size=4, stride=2, padding=1),
+            nn.Conv2d(1, dims[0], kernel_size=(3, 4), stride=(1, 2), padding=(1, 1)),
             LayerNorm2d(dims[0]),
         )
         stages = []
@@ -97,7 +97,7 @@ class NaiveConvNeXt(nn.Module):
 
 
 class RefConditionedConvNeXt(nn.Module):
-    """Architecture 1: Shared ConvNeXt + Latent Subtraction + FiLM Metadata + GRL Rig Adversarial."""
+    """Architecture 1: Shared ConvNeXt + Latent Subtraction + Latent Order FFT + FiLM + GRL."""
 
     def __init__(self, num_classes: int = 5, num_rigs: int = 20, meta_dim: int = 7) -> None:
         super().__init__()
@@ -109,20 +109,27 @@ class RefConditionedConvNeXt(nn.Module):
             nn.GELU(),
             ConvNeXtBlock(D),
         )
+        # Differentiable order-spectrum branch on latent residual (along angle axis 64 -> rfft 33 bins)
+        self.order_net = nn.Sequential(
+            nn.Conv1d(D, D, kernel_size=5, padding=2),
+            nn.GELU(),
+            nn.Conv1d(D, D, kernel_size=5, padding=2),
+            nn.GELU(),
+        )
         self.film = nn.Sequential(
             nn.Linear(meta_dim, 128),
             nn.GELU(),
-            nn.Linear(128, 2 * D),
+            nn.Linear(128, 4 * D),
         )
         self.classifier = nn.Sequential(
-            nn.LayerNorm(D),
-            nn.Linear(D, D),
+            nn.LayerNorm(2 * D),
+            nn.Linear(2 * D, D),
             nn.GELU(),
             nn.Dropout(0.1),
             nn.Linear(D, num_classes),
         )
         self.rig_disc = nn.Sequential(
-            nn.Linear(D, 128),
+            nn.Linear(2 * D, 128),
             nn.GELU(),
             nn.Linear(128, num_rigs),
         )
@@ -136,20 +143,26 @@ class RefConditionedConvNeXt(nn.Module):
         grl_lambda: float = 0.0,
     ) -> dict[str, torch.Tensor]:
         B, K, C, H, W = s_x.shape
-        f_q = self.backbone(q_x)  # (B, D, 8, 8)
-        f_s = self.backbone(s_x.view(B * K, C, H, W)).view(B, K, -1, 8, 8)
+        f_q = self.backbone(q_x)  # (B, D, 6, 64)
+        _, D, Hf, Wf = f_q.shape
+        f_s = self.backbone(s_x.view(B * K, C, H, W)).view(B, K, D, Hf, Wf)
 
         mu_s = f_s.mean(dim=1)
         sd_s = f_s.std(dim=1) + 1e-4
         diff = f_q - mu_s
-        res = torch.cat([diff, diff / sd_s, f_q * mu_s], dim=1)  # (B, 3D, 8, 8)
-        h = self.res_proj(res)
+        res = torch.cat([diff, diff / sd_s, f_q * mu_s], dim=1)  # (B, 3D, 6, 64)
+        h_ang = self.res_proj(res).mean(dim=(-2, -1))  # (B, D)
 
-        m_in = torch.cat([meta_vec, gmask.unsqueeze(1)], dim=1)  # (B, 7)
+        # Latent order-spectrum magnitude of normalized residual along angle axis
+        r_spec = torch.fft.rfft((diff / sd_s).float().mean(dim=2), dim=-1).abs()  # (B, D, 33)
+        r_spec = torch.log1p(r_spec)
+        h_ord = self.order_net(r_spec).mean(dim=-1)  # (B, D)
+
+        emb = torch.cat([h_ang, h_ord], dim=1)  # (B, 2D)
+        m_in = torch.cat([meta_vec, gmask.unsqueeze(1)], dim=1)
         gamma, beta = self.film(m_in).chunk(2, dim=1)
-        h = h * (1.0 + gamma[:, :, None, None]) + beta[:, :, None, None]
+        emb = emb * (1.0 + gamma) + beta
 
-        emb = h.mean(dim=(-2, -1))  # (B, D)
         logits = self.classifier(emb)
         rig_logits = self.rig_disc(grad_reverse(emb, grl_lambda)) if grl_lambda > 0 else None
         return {"logits": logits, "emb": F.normalize(emb, dim=-1), "rig_logits": rig_logits}
@@ -184,11 +197,11 @@ class CrossAttnBlock(nn.Module):
 
 
 class InContextCrossAttnTransformer(nn.Module):
-    """Architecture 2: Patchified STFT + Metadata Tokens + Cross-Attention to K Healthy Support + Cosine Head."""
+    """Architecture 2: 64 Angular Tokens (24x8 patches) + Metadata Tokens + Cross-Attention + Cosine Head."""
 
     def __init__(self, dim: int = 256, depth: int = 4, num_heads: int = 8, num_classes: int = 5, num_rigs: int = 20) -> None:
         super().__init__()
-        self.patch_embed = nn.Conv2d(2, dim, kernel_size=8, stride=8)  # 64x64 -> 8x8 = 64 tokens
+        self.patch_embed = nn.Conv2d(1, dim, kernel_size=(24, 8), stride=(24, 8))  # -> 64 angular tokens
         self.pos_embed = nn.Parameter(torch.randn(1, 64, dim) * 0.02)
         self.meta_proj = nn.Sequential(
             nn.Linear(7, dim),
@@ -226,7 +239,6 @@ class InContextCrossAttnTransformer(nn.Module):
         for blk in self.blocks:
             x_tok = blk(x_tok, s_tok)
 
-        # Pool query tokens (skip 2 meta tokens)
         emb = self.norm(x_tok[:, 2:, :]).mean(dim=1)
         z = F.normalize(emb, dim=-1)
         protos = F.normalize(self.prototypes, dim=-1)

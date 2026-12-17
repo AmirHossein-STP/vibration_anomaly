@@ -117,18 +117,21 @@ def evaluate_fold(
     probs = np.concatenate(probs_all, axis=0)
     y_true = ev["label"]
     y_pred = np.argmax(probs, axis=1)
+    y_pred_4way = np.argmax(probs[:, 1:], axis=1) + 1
     anom = 1.0 - probs[:, 0]
 
-    # Fault typing (on faulty windows 1..4, and overall 0..4)
+    # Fault typing (4-way on faulty windows 1..4, plus 5-way)
     f_mask = y_true > 0
-    fault_bacc = float(balanced_accuracy_score(y_true[f_mask], y_pred[f_mask])) if f_mask.any() and len(np.unique(y_true[f_mask])) >= 1 else np.nan
+    fault_bacc = float(balanced_accuracy_score(y_true[f_mask], y_pred_4way[f_mask])) if f_mask.any() else np.nan
+    fault_bacc_5way = float(balanced_accuracy_score(y_true[f_mask], y_pred[f_mask])) if f_mask.any() else np.nan
     all_bacc = float(balanced_accuracy_score(y_true, y_pred))
 
-    # Per-class recall
+    # Per-class recall (4-way typing recall on faulty classes, Healthy recall on 0)
     recalls = {}
     for c, cname in CLASS_NAMES.items():
         cm = y_true == c
-        recalls[f"rec_{cname}"] = float((y_pred[cm] == c).mean()) if cm.any() else np.nan
+        pred_arr = y_pred if c == 0 else y_pred_4way
+        recalls[f"rec_{cname}"] = float((pred_arr[cm] == c).mean()) if cm.any() else np.nan
 
     # Detection AUC and worst-unit FA (conformal threshold on healthy windows)
     h_mask = y_true == 0
@@ -149,6 +152,7 @@ def evaluate_fold(
         "regime": regime,
         "n_eval": N,
         "fault_bacc": fault_bacc,
+        "fault_bacc_5way": fault_bacc_5way,
         "all_bacc": all_bacc,
         "auc": auc,
         "worst_fa": worst_fa,
