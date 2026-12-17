@@ -85,6 +85,7 @@ def make_model(arch: str, num_rigs: int) -> nn.Module:
 def evaluate_fold(
     model: nn.Module,
     store: BankStore,
+    X_dev: torch.Tensor,
     held_out_group: str,
     regime: str,
     device: torch.device,
@@ -100,8 +101,8 @@ def evaluate_fold(
     probs_all = []
     bs = 128
     for i in range(0, N, bs):
-        q = store.X[ev["q_idx"][i : i + bs]].float().to(device)
-        s = store.X[ev["s_idx"][i : i + bs]].float().to(device)
+        q = X_dev[ev["q_idx"][i : i + bs]].float()
+        s = X_dev[ev["s_idx"][i : i + bs]].float()
         if no_support:
             s = torch.zeros_like(s)
         m = ev["meta_vec"][i : i + bs].to(device)
@@ -157,6 +158,7 @@ def evaluate_fold(
 
 def train_one_fold(
     store: BankStore,
+    X_dev: torch.Tensor,
     held_out_group: str,
     arch: str,
     seed: int,
@@ -182,19 +184,20 @@ def train_one_fold(
         keep_g = sorted(rng.choice(ds.train_groups, size=max_groups, replace=False).tolist())
         ds.train_groups = keep_g
 
-    loader = DataLoader(ds, batch_size=batch_size, shuffle=False, num_workers=4, pin_memory=True, persistent_workers=True)
     model = make_model(arch, len(store.groups)).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs)
     scaler = torch.amp.GradScaler("cuda", enabled=(device.type == "cuda"))
 
+    steps_per_epoch = max(1, episodes_per_epoch // batch_size)
     t0 = time.time()
     for ep in range(epochs):
         model.train()
         grl_lam = 0.0 if (no_grl or arch == "naive") else min(0.3, 0.3 * (ep + 1) / max(1, epochs // 2))
-        for q, s, m, gm, lbl, rid in loader:
-            q = q.to(device, non_blocking=True)
-            s = s.to(device, non_blocking=True)
+        for _ in range(steps_per_epoch):
+            q_idx, s_idx, m, gm, lbl, rid = ds.sample_batch(batch_size)
+            q = X_dev[q_idx].float()
+            s = X_dev[s_idx].float()
             m = m.to(device, non_blocking=True)
             gm = gm.to(device, non_blocking=True)
             lbl = lbl.to(device, non_blocking=True)
@@ -230,11 +233,11 @@ def train_one_fold(
 
     rows = []
     for regime in ("SC", "CG"):
-        res = evaluate_fold(model, store, held_out_group, regime, device, K=K, no_support=no_support)
+        res = evaluate_fold(model, store, X_dev, held_out_group, regime, device, K=K, no_support=no_support)
         if res:
             rows.append({**res, "arch": arch, "seed": seed, "train_s": round(dt, 1)})
         if arch != "naive":
-            res_ng = evaluate_fold(model, store, held_out_group, regime, device, K=K, eval_nogeom=True, no_support=no_support)
+            res_ng = evaluate_fold(model, store, X_dev, held_out_group, regime, device, K=K, eval_nogeom=True, no_support=no_support)
             if res_ng:
                 rows.append({**res_ng, "arch": f"{arch}_nogeom", "seed": seed, "train_s": round(dt, 1)})
     return rows
@@ -263,13 +266,14 @@ def main() -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     store = BankStore.load(datasets=LABELED_SETS)
-    print(f"[{tag}] Loaded {len(store.meta)} windows, device={device}, seeds={a.seeds}, epochs={a.epochs}", flush=True)
+    X_dev = store.X.to(device)
+    print(f"[{tag}] Loaded {len(store.meta)} windows onto {device} ({X_dev.numel() * 2 / 1e9:.2f} GB), seeds={a.seeds}, epochs={a.epochs}", flush=True)
 
     all_rows = []
     for seed in a.seeds:
         for grp in EVAL_GROUPS:
             rows = train_one_fold(
-                store, grp, a.arch, seed, a.epochs, a.episodes, a.batch_size, a.lr, a.K, device,
+                store, X_dev, grp, a.arch, seed, a.epochs, a.episodes, a.batch_size, a.lr, a.K, device,
                 no_support=a.no_support, no_eq=a.no_eq, no_grl=a.no_grl, max_groups=a.max_groups,
                 save_dir=(out_dir / "ckpt") if a.save_ckpt else None,
             )

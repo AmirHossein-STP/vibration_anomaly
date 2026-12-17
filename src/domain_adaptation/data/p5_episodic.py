@@ -147,6 +147,60 @@ class EpisodicTrainDataset(Dataset):
     def __len__(self) -> int:
         return self.episodes_per_epoch
 
+    def sample_batch(self, batch_size: int) -> tuple[np.ndarray, np.ndarray, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+        """Fast index-only batch sampling (use with GPU-resident store.X)."""
+        q_idx_l = np.empty(batch_size, dtype=np.int64)
+        s_idx_l = np.empty((batch_size, self.K), dtype=np.int64)
+        meta_l = np.empty((batch_size, 6), dtype=np.float32)
+        gmask_l = np.empty(batch_size, dtype=np.float32)
+        lbl_l = np.empty(batch_size, dtype=np.int64)
+        rid_l = np.empty(batch_size, dtype=np.int64)
+
+        n_grp = len(self.train_groups)
+        g_choices = self.rng.integers(n_grp, size=batch_size)
+        for i in range(batch_size):
+            grp = self.train_groups[g_choices[i]]
+            rids = self.group_rigs[grp]
+            rig = self.rig_list[rids[self.rng.integers(len(rids))]]
+            lbl = rig["labels"][self.rng.integers(len(rig["labels"]))]
+            cond_list = rig["q_by_lbl"][lbl]
+            q_cond, q_pool = cond_list[self.rng.integers(len(cond_list))]
+            q_idx = int(q_pool[self.rng.integers(len(q_pool))])
+
+            h_conds = rig["h_conds"]
+            other_conds = [c for c in h_conds if c != q_cond]
+            if other_conds and self.rng.random() < self.cg_prob:
+                s_cond = other_conds[self.rng.integers(len(other_conds))]
+            elif q_cond in rig["h_by_cond"]:
+                s_cond = q_cond
+            else:
+                s_cond = h_conds[self.rng.integers(len(h_conds))]
+
+            s_pool = rig["h_by_cond"][s_cond]
+            if lbl == 0 and s_cond == q_cond and len(s_pool) > 1:
+                s_pool = s_pool[s_pool != q_idx]
+            s_idx = self.rng.choice(s_pool, size=self.K, replace=len(s_pool) < self.K)
+
+            rpm_q = float(rig["cond_rpm"].get(q_cond, 1500.0) or 1500.0)
+            rpm_s = float(rig["cond_rpm"].get(s_cond, 1500.0) or 1500.0)
+            q_idx_l[i] = q_idx
+            s_idx_l[i] = s_idx
+            meta_l[i, 0] = np.log(max(rpm_q, 10.0) / 1500.0)
+            meta_l[i, 1] = np.log(max(rpm_s, 10.0) / 1500.0)
+            meta_l[i, 2:] = rig["geom"]
+            gmask_l[i] = rig["gmask"]
+            lbl_l[i] = lbl
+            rid_l[i] = rig["rig_id"]
+
+        return (
+            q_idx_l,
+            s_idx_l,
+            torch.from_numpy(meta_l),
+            torch.from_numpy(gmask_l),
+            torch.from_numpy(lbl_l),
+            torch.from_numpy(rid_l),
+        )
+
     def __getitem__(self, idx: int):
         # 1. Sample source group uniformly (prevents huge datasets from dominating)
         grp = self.train_groups[self.rng.integers(len(self.train_groups))]
