@@ -230,7 +230,7 @@ class InContextCrossAttnTransformer(nn.Module):
     ) -> dict[str, torch.Tensor]:
         B, K, C, H, W = s_x.shape
         q_tok = self._encode_patches(q_x)  # (B, 64, D)
-        s_tok = self._encode_patches(s_x.view(B * K, C, H, W)).view(B, K * 64, -1)
+        s_tok = self._encode_patches(s_x.reshape(B * K, C, H, W)).reshape(B, K * 64, -1)
         s_tok = self.support_proj(s_tok)
 
         m_in = torch.cat([meta_vec, gmask.unsqueeze(1)], dim=1)
