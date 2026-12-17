@@ -59,7 +59,7 @@ class ConvNeXtBlock(nn.Module):
 class ConvNeXtBackbone(nn.Module):
     """(B, 1, 24, 512) -> (B, dims[-1], 6, 64)."""
 
-    def __init__(self, dims: tuple[int, int, int] = (64, 128, 256), depths: tuple[int, int, int] = (2, 2, 3)) -> None:
+    def __init__(self, dims: tuple[int, int, int] = (48, 96, 192), depths: tuple[int, int, int] = (2, 2, 2)) -> None:
         super().__init__()
         self.stem = nn.Sequential(
             nn.Conv2d(1, dims[0], kernel_size=(3, 4), stride=(1, 2), padding=(1, 1)),
@@ -101,7 +101,7 @@ class RefConditionedConvNeXt(nn.Module):
 
     def __init__(self, num_classes: int = 5, num_rigs: int = 20, meta_dim: int = 7) -> None:
         super().__init__()
-        self.backbone = ConvNeXtBackbone(dims=(64, 128, 256), depths=(2, 2, 3))
+        self.backbone = ConvNeXtBackbone(dims=(48, 96, 192), depths=(2, 2, 2))
         D = self.backbone.out_dim
         self.res_proj = nn.Sequential(
             nn.Conv2d(3 * D, D, kernel_size=1),
@@ -148,13 +148,14 @@ class RefConditionedConvNeXt(nn.Module):
         f_s = self.backbone(s_x.view(B * K, C, H, W)).view(B, K, D, Hf, Wf)
 
         mu_s = f_s.mean(dim=1)
-        sd_s = f_s.std(dim=1) + 1e-4
+        sd_s = f_s.std(dim=1).clamp(min=0.05)
         diff = f_q - mu_s
-        res = torch.cat([diff, diff / sd_s, f_q * mu_s], dim=1)  # (B, 3D, 6, 64)
+        norm_diff = torch.clamp(diff / sd_s, -10.0, 10.0)
+        res = torch.cat([diff, norm_diff, mu_s], dim=1)  # (B, 3D, 6, 64)
         h_ang = self.res_proj(res).mean(dim=(-2, -1))  # (B, D)
 
         # Latent order-spectrum magnitude of normalized residual along angle axis
-        r_spec = torch.fft.rfft((diff / sd_s).float().mean(dim=2), dim=-1).abs()  # (B, D, 33)
+        r_spec = torch.fft.rfft(norm_diff.float().mean(dim=2), dim=-1).abs()  # (B, D, 33)
         r_spec = torch.log1p(r_spec)
         h_ord = self.order_net(r_spec).mean(dim=-1)  # (B, D)
 

@@ -99,7 +99,7 @@ def evaluate_fold(
     model.eval()
     N = len(ev["q_idx"])
     probs_all = []
-    bs = 128
+    bs = 64
     for i in range(0, N, bs):
         q = X_dev[ev["q_idx"][i : i + bs]].float()
         s = X_dev[ev["s_idx"][i : i + bs]].float()
@@ -191,13 +191,14 @@ def train_one_fold(
     model = make_model(arch, len(store.groups)).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs)
-    scaler = torch.amp.GradScaler("cuda", enabled=(device.type == "cuda"))
+    use_bf16 = device.type == "cuda"
 
     steps_per_epoch = max(1, episodes_per_epoch // batch_size)
     t0 = time.time()
     for ep in range(epochs):
         model.train()
         grl_lam = 0.0 if (no_grl or arch == "naive") else min(0.3, 0.3 * (ep + 1) / max(1, epochs // 2))
+        ep_loss, ep_correct, ep_n = 0.0, 0, 0
         for _ in range(steps_per_epoch):
             q_idx, s_idx, m, gm, lbl, rid = ds.sample_batch(batch_size)
             q = X_dev[q_idx].float()
@@ -217,18 +218,23 @@ def train_one_fold(
                 s = torch.zeros_like(s)
 
             opt.zero_grad(set_to_none=True)
-            with torch.amp.autocast("cuda", enabled=(device.type == "cuda")):
+            with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=use_bf16):
                 out = model(q, s, m, gm, grl_lambda=grl_lam)
                 loss = F.cross_entropy(out["logits"], lbl)
                 if out.get("rig_logits") is not None:
                     loss = loss + 0.2 * F.cross_entropy(out["rig_logits"], rid)
                 if arch == "transformer" and "emb" in out:
-                    loss = loss + 0.3 * supcon_loss(out["emb"], lbl, temp=0.1)
+                    loss = loss + 0.3 * supcon_loss(out["emb"].float(), lbl, temp=0.1)
 
-            scaler.scale(loss).backward()
-            scaler.step(opt)
-            scaler.update()
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
+            opt.step()
+            ep_loss += float(loss.item()) * len(lbl)
+            ep_correct += int((out["logits"].argmax(1) == lbl).sum().item())
+            ep_n += len(lbl)
         sched.step()
+        if (ep + 1) in (1, epochs // 2, epochs):
+            print(f"    ep {ep+1:2d}/{epochs}: loss={ep_loss/ep_n:.3f} train_acc={ep_correct/ep_n:.3f}", flush=True)
 
     dt = time.time() - t0
     if save_dir is not None:
@@ -251,11 +257,11 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--arch", required=True, choices=["naive", "convnext", "transformer"])
     ap.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
-    ap.add_argument("--epochs", type=int, default=15)
-    ap.add_argument("--episodes", type=int, default=4096)
-    ap.add_argument("--batch-size", type=int, default=64)
-    ap.add_argument("--lr", type=float, default=3e-4)
-    ap.add_argument("--K", type=int, default=8)
+    ap.add_argument("--epochs", type=int, default=12)
+    ap.add_argument("--episodes", type=int, default=2048)
+    ap.add_argument("--batch-size", type=int, default=32)
+    ap.add_argument("--lr", type=float, default=4e-4)
+    ap.add_argument("--K", type=int, default=4)
     ap.add_argument("--no-support", action="store_true")
     ap.add_argument("--no-eq", action="store_true")
     ap.add_argument("--no-grl", action="store_true")
