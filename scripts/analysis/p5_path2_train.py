@@ -16,7 +16,10 @@ import argparse
 import json
 import sys
 import time
+import warnings
 from pathlib import Path
+
+warnings.filterwarnings("ignore", message="y_pred contains classes not in y_true")
 
 import numpy as np
 import pandas as pd

@@ -62,6 +62,9 @@ class BankStore:
             xs.append(torch.from_numpy(x))
 
         meta = pd.concat(metas, ignore_index=True)
+        # Paderborn KAt bearings are recorded per bearing code (K001 healthy, KA/KI/KB faulty);
+        # group them under one rig unit so healthy K001..K006 serve as support for KA/KI/KB.
+        meta.loc[meta["dataset"] == "paderborn", "unit"] = "paderborn/rig"
         X = torch.cat(xs, dim=0)
         groups = sorted(meta["group"].unique().tolist())
         return cls(X=X, meta=meta, groups=groups, group_to_id={g: i for i, g in enumerate(groups)})
