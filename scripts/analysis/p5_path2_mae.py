@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from domain_adaptation.data.p5_episodic import (  # noqa: E402
     EVAL_GROUPS,
+    STFT_DIR,
     BankStore,
     EpisodicTrainDataset,
     apply_coherent_episode_aug,
@@ -28,7 +29,7 @@ from domain_adaptation.models.p5_models import InContextCrossAttnTransformer  # 
 from domain_adaptation.models.p5_vibmae import VibMAE, load_mae_into_transformer  # noqa: E402
 from p5_path2_train import LABELED_SETS, evaluate_fold, supcon_loss  # noqa: E402
 
-ALL_18_DEV = LABELED_SETS + ["paderborn_ldm", "xjtu_sy", "unsw"]
+ALL_18_DEV = [d for d in (LABELED_SETS + ["paderborn_ldm", "xjtu_sy", "unsw"]) if (STFT_DIR / f"{d}.npz").is_file()]
 OUT_DIR = Path("outputs/p5/path2/vibmae")
 
 
