@@ -120,6 +120,10 @@ across speeds, or typing without target faults, at the bearing level.
 - **Vault (`50 GB` / 49 GiB formatted, `46G` used, `3.8G` free):** 33 datasets complete (`24` earlier sets + `unsw`, `wind_turbine` sealed, `seu`, `femto` from GitHub mirror, `arkansas`, `nln_emp`, and full-channel/duration `dirg_hr_full`, `sdust_hr_full`, `saarland_hr_full`).
 - **Blocked upstream (`2026-12-10`):** Mendeley file downloads return `403` (`cf-mitigated: challenge` Cloudflare anti-bot gate, affecting `hust`, `ottawa_2018`, `ottawa_2023`, `dlr`/`dlr_hr`, `pla`, `uos_a/b/c`, `ferrara`, `kaist_rtf`); `femto` resolved via GitHub mirror (`Lucky-Loek/ieee-phm-2012-data-challenge-dataset`). Remaining Mendeley sets need manual browser download + `remote/box data push` or non-Mendeley mirrors.
 - **Preliminary WP31 (notes/40, 9/12 `*_hr` sets):** parity PASS (`±0.0016`); `oracle 0.885 vs max-z 0.836`; SC AUC rises `0.829 → 0.891` (`multi 51.2 kHz`), but `Adopted rate: None` on the 9 sets due to `upm_*` drops at high fs and `sdust` P2 worst FA (`0.000 → 0.625`).
+- **Phase 5 Path 2 & WP35 Sealed Exam (`2026-12-20`, notes/41–45):**
+  - Built `p5bank-v1` (18 complete dev sets, 0 duplicate hashes) and angle-aligned `(1, 24, 512)` STFT episodic loader (`2,368` ep/s on RTX 3090).
+  - **LOGO (12 groups):** `NaiveConvNeXt` collapsed (`0.229/0.218` bacc, `0.567/0.578` AUC); `RefConditionedConvNeXt` (Cosine+SupCon) reached `0.807` SC / `0.725` CG detection AUC (`0.318/0.347` bacc); `InContextCrossAttnTransformer` reached `0.355` CG bacc (`0.381` at 6 groups); `VibMAE` pretraining failed Gate 4 (`0.329` CG bacc vs `0.355`, though `+0.07` AUC).
+  - **WP35 Sealed Exam (`e4b5df4`, `wind_turbine` + `ims`):** `Path2_convnext` achieved `0.832` mean AUC across all 5 sealed bearings (winning 4/4 IMS tests at `0.868` mean AUC), while `Path1_v1.2_topk5` won `wind_turbine` (`1.000` vs `0.690`, mean `0.760`). Zero-shot typing remains unsolved (`1/5` sealed).
 
 **Work packages (§5):**
 - **WP30:** what healthy data is needed (1/2/3 speeds, spacing, minutes, an abstain rule).
