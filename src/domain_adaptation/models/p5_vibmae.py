@@ -105,6 +105,6 @@ def load_mae_into_transformer(mae_state: dict, model: InContextCrossAttnTransfor
                   "attn.in_proj_weight", "attn.in_proj_bias",
                   "attn.out_proj.weight", "attn.out_proj.bias",
                   "norm2.weight", "norm2.bias",
-                  "mlp.0.weight", "mlp.0.bias", "mlp.3.weight", "mlp.3.bias"):
-            dst_k = k.replace("attn.", "self_attn.").replace("norm2.", "norm3.")
+                  "mlp.0.weight", "mlp.0.bias", "mlp.2.weight", "mlp.2.bias"):
+            dst_k = k.replace("attn.", "self_attn.").replace("norm2.", "norm3.").replace("mlp.2.", "mlp.3.")
             own[f"blocks.{i}.{dst_k}"].copy_(mae_state[f"blocks.{i}.{k}"])
