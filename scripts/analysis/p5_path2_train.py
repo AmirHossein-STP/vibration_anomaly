@@ -220,10 +220,10 @@ def train_one_fold(
             opt.zero_grad(set_to_none=True)
             with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=use_bf16):
                 out = model(q, s, m, gm, grl_lambda=grl_lam)
-                loss = F.cross_entropy(out["logits"], lbl)
+                loss = F.cross_entropy(out["logits"], lbl, label_smoothing=0.05)
                 if out.get("rig_logits") is not None:
                     loss = loss + 0.2 * F.cross_entropy(out["rig_logits"], rid)
-                if arch == "transformer" and "emb" in out:
+                if arch in ("convnext", "transformer") and "emb" in out:
                     loss = loss + 0.3 * supcon_loss(out["emb"].float(), lbl, temp=0.1)
 
             loss.backward()

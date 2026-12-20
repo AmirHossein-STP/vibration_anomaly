@@ -121,13 +121,15 @@ class RefConditionedConvNeXt(nn.Module):
             nn.GELU(),
             nn.Linear(128, 4 * D),
         )
-        self.classifier = nn.Sequential(
+        self.proj = nn.Sequential(
             nn.LayerNorm(2 * D),
             nn.Linear(2 * D, D),
             nn.GELU(),
             nn.Dropout(0.1),
-            nn.Linear(D, num_classes),
+            nn.Linear(D, D),
         )
+        self.prototypes = nn.Parameter(torch.randn(num_classes, D) * 0.02)
+        self.scale = nn.Parameter(torch.tensor(16.0))
         self.rig_disc = nn.Sequential(
             nn.Linear(2 * D, 128),
             nn.GELU(),
@@ -164,9 +166,11 @@ class RefConditionedConvNeXt(nn.Module):
         gamma, beta = self.film(m_in).chunk(2, dim=1)
         emb = emb * (1.0 + gamma) + beta
 
-        logits = self.classifier(emb)
+        z = F.normalize(self.proj(emb), dim=-1)
+        protos = F.normalize(self.prototypes, dim=-1)
+        logits = self.scale.clamp(min=1.0, max=64.0) * (z @ protos.t())
         rig_logits = self.rig_disc(grad_reverse(emb, grl_lambda)) if grl_lambda > 0 else None
-        return {"logits": logits, "emb": F.normalize(emb, dim=-1), "rig_logits": rig_logits}
+        return {"logits": logits, "emb": z, "rig_logits": rig_logits}
 
 
 class CrossAttnBlock(nn.Module):
