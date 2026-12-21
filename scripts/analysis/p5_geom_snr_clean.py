@@ -49,7 +49,7 @@ from p5_geom_snr_v3 import phys_probs  # noqa: E402
 from p5_geom_snr_v4 import CosineMLP3  # noqa: E402
 from p5_geom_typing import supcon_loss  # noqa: E402
 
-CACHE_DIR = Path("/home/homa/work/cache_p5_geom_snr_v2")
+CACHE_DIR = Path("/home/homa/work/cache_p5_geom_snr_v3")
 GEOM_SETS = ["cwru", "paderborn", "sqv_hr", "mafaulda_hr", "mfpt", "dirg_hr_full", "sdust_hr_full"]
 CLASS_NAMES = {1: "IR", 2: "OR", 3: "Ball", 4: "Cage"}
 
@@ -106,7 +106,7 @@ def read_24_orders_masked_snr(orders: np.ndarray, spec: np.ndarray, geom) -> np.
     return np.concatenate([raw, snr])
 
 
-def _extract_sig(x_raw: np.ndarray, fs_raw: float, rpm: float | None, ph: np.ndarray | None, geom, base: dict, do_refine: bool = True) -> tuple[list[dict], np.ndarray]:
+def _extract_sig(x_raw: np.ndarray, fs_raw: float, rpm: float | None, ph: np.ndarray | None, geom, base: dict, do_refine: bool = False) -> tuple[list[dict], np.ndarray]:
     x, fs = resample_to_cap(np.asarray(x_raw, dtype=np.float64), fs_raw, 51200)
     bands = active_bands(fs)
     rows, feats = [], []
@@ -376,7 +376,7 @@ def main() -> None:
             out = []
             for fp in files:
                 w = np.loadtxt(fp)[:, col].astype(np.float64)[:20000]
-                rpm_w = refine_rpm(w, 20000.0, 2000.0)
+                rpm_w = 2000.0
                 fv = np.zeros((4, 48), dtype=np.float64)
                 for k, b in enumerate(bands):
                     env = time_envelope(w, 20000.0, band_hz=b, whiten=True, squared=True)
