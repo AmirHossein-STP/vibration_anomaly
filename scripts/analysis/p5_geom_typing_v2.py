@@ -130,7 +130,8 @@ def main() -> None:
                         sel_src = c_idx[srng.integers(len(c_idx), size=128)]
                         sel_h = srng.integers(len(X_te_h), size=128)
                         scale = srng.uniform(0.5, 1.5, size=(128, 1)).astype(np.float32)
-                        x_trans = X_te_h[sel_h, :80] + np.maximum(X_tr[sel_src, :80], 0.0) * scale
+                        base_dim = X_tr.shape[1] - 34
+                        x_trans = X_te_h[sel_h, :base_dim] + np.maximum(X_tr[sel_src, :base_dim], 0.0) * scale
                         x_trans = add_direction_features(x_trans)
                         z_tr_c = model.encode(torch.from_numpy(x_trans))
                         protos.append(F.normalize(z_tr_c.mean(dim=0), dim=0))
