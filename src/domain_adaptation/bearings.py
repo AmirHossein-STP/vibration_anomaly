@@ -73,6 +73,8 @@ CATALOG: dict[str, tuple[BearingGeometry | FaultOrders, str]] = {
                       "MAFAULDA database description (SpectraQuest ABVT); BPFO 2.9980, BPFI 5.0020"),
     "SDUST 6205": (BearingGeometry("SDUST 6205", 9, 7.938, (25 + 52) / 2),
                    "SDUST dataset PDF, Table 1 (Z, Dw); pitch = (bore+OD)/2 approximation"),
+    "NU206-E-XL-TVP2 (Saarland)": (BearingGeometry("NU206-E-XL-TVP2", 13, 9.0, 46.5),
+                                   "Schaeffler FAG NU206-E-XL-TVP2 cylindrical roller (Saarland/ZeMA, Zenodo 15376389)"),
 }
 # HUST (Thuan & Hong 2023): balls and ball diameter from the paper; pitch
 # diameter is NOT published -- (bore + OD) / 2 is the standard approximation.

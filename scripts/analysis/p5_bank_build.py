@@ -67,7 +67,7 @@ DATASET_META: dict[str, tuple[str, str | None]] = {
     "xjtu_sy": ("G07_xjtu", "LDK UER204"),
     "dirg_hr_full": ("G10_dirg", "DIRG B1 roller"),
     "unsw": ("G11_unsw", None),
-    "saarland_hr_full": ("G12_saarland", None),
+    "saarland_hr_full": ("G12_saarland", "NU206-E-XL-TVP2 (Saarland)"),
     "sdust_hr_full": ("G15_sdust", "SDUST 6205"),
     "jnu_hr": ("G16_jnu", None),
     "nln_emp": ("G17_nln_emp", None),
