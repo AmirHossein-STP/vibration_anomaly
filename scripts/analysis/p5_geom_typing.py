@@ -279,6 +279,8 @@ def main() -> None:
                     b_idx = []
                     for c in range(4):
                         pools = pair_pools.get(c, [])
+                        if not pools:
+                            continue
                         for _ in range(16):
                             p = pools[srng.integers(len(pools))]
                             b_idx.append(p[srng.integers(len(p))])
@@ -303,6 +305,9 @@ def main() -> None:
                     protos = []
                     for c in range(4):
                         pools = pair_pools.get(c, [])
+                        if not pools:
+                            protos.append(torch.zeros(64))
+                            continue
                         c_idx = np.concatenate(pools)
                         sel_src = c_idx[srng.integers(len(c_idx), size=128)]
                         sel_h = srng.integers(len(X_te_h), size=128)
