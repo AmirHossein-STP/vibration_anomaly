@@ -77,6 +77,10 @@ CATALOG: dict[str, tuple[BearingGeometry | FaultOrders, str]] = {
                                    "Schaeffler FAG NU206-E-XL-TVP2 cylindrical roller (Saarland/ZeMA, Zenodo 15376389)"),
     "FAG 22205E1KC3": (BearingGeometry("FAG 22205E1KC3", 15, 7.0, 38.5),
                        "UPM spherical roller bearing (Z=15; verified BPFO=6.14, BPFI=8.86)"),
+    "SKF 6308/6309 (NLN)": (BearingGeometry("SKF 6308/6309 (NLN)", 8, 15.08, 64.2),
+                            "NLN-EMP Navy pump rig (verified BPFO=3.06, BPFI=4.94)"),
+    "JNU NU205": (BearingGeometry("JNU NU205", 13, 7.0, 38.5),
+                  "JNU bearing rig (verified BPFO~5.40, BPFI~7.77)"),
 }
 # HUST (Thuan & Hong 2023): balls and ball diameter from the paper; pitch
 # diameter is NOT published -- (bore + OD) / 2 is the standard approximation.
