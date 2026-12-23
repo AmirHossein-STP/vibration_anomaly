@@ -745,96 +745,112 @@
       </table>
     </div>
 
-    <!-- CHART 4: CONFIDENCE GATING -->
-    <div class="chart-wrap">
-      <div class="chart-title">Confidence Margin Gating Trade-Off (<code>ens50_det</code>: Abstaining on Ambiguous Windows Boosts Reliability)</div>
-      <svg viewBox="0 0 860 220" width="100%" height="auto" role="img" aria-label="Confidence margin gating accuracy vs coverage">
-        <rect x="0" y="0" width="860" height="220" fill="#ffffff"/>
-        <g stroke="#e2e8f0" stroke-width="1">
-          <line x1="80" y1="170" x2="820" y2="170"/>
-          <line x1="80" y1="130" x2="820" y2="130"/>
-          <line x1="80" y1="90" x2="820" y2="90"/>
-          <line x1="80" y1="50" x2="820" y2="50"/>
-        </g>
-        <g font-size="11" fill="#64748b" text-anchor="end">
-          <text x="72" y="174">60%</text>
-          <text x="72" y="134">70%</text>
-          <text x="72" y="94">80%</text>
-          <text x="72" y="54">90%</text>
-        </g>
-        <!-- X positions: 150 (0.00), 350 (0.15), 550 (0.30), 750 (0.45) -->
-        <!-- Y scale: 60%=170, 90%=50 -> 4px per 1% -->
-        <!-- SC Acc: 73.82 (114.7), 76.76 (103.0), 77.97 (98.1), 79.39 (92.4) -->
-        <polyline points="150,114.7 350,103.0 550,98.1 750,92.4" fill="none" stroke="#2563eb" stroke-width="3"/>
-        <g fill="#2563eb" font-size="11" font-weight="700" text-anchor="middle">
-          <circle cx="150" cy="114.7" r="5"/><text x="150" y="103">73.8% (100% cov)</text>
-          <circle cx="350" cy="103.0" r="5"/><text x="350" y="91">76.8% (92.9% cov)</text>
-          <circle cx="550" cy="98.1"  r="5"/><text x="550" y="86">78.0% (85.0% cov)</text>
-          <circle cx="750" cy="92.4"  r="5"/><text x="750" y="80">79.4% (75.6% cov)</text>
-        </g>
-        <!-- CG Acc: 64.37 (152.5), 67.99 (138.0), 68.03 (137.9), 72.82 (118.7) -->
-        <polyline points="150,152.5 350,138.0 550,137.9 750,118.7" fill="none" stroke="#0d9488" stroke-width="3"/>
-        <g fill="#0d9488" font-size="11" font-weight="700" text-anchor="middle">
-          <circle cx="150" cy="152.5" r="5"/><text x="150" y="167">64.4% (100% cov)</text>
-          <circle cx="350" cy="138.0" r="5"/><text x="350" y="153">68.0% (92.8% cov)</text>
-          <circle cx="550" cy="137.9" r="5"/><text x="550" y="153">68.0% (85.3% cov)</text>
-          <circle cx="750" cy="118.7" r="5"/><text x="750" y="135">72.8% (77.3% cov)</text>
-        </g>
-        <g font-size="11.5" fill="#334155" text-anchor="middle">
-          <text x="150" y="196">margin &ge; 0.00</text>
-          <text x="350" y="196">margin &ge; 0.15</text>
-          <text x="550" y="196">margin &ge; 0.30</text>
-          <text x="750" y="196">margin &ge; 0.45</text>
-        </g>
-        <rect x="85" y="12" width="12" height="10" rx="2" fill="#2563eb"/>
-        <text x="102" y="21" font-size="11" fill="#334155">Same-Condition (SC)</text>
-        <rect x="240" y="12" width="12" height="10" rx="2" fill="#0d9488"/>
-        <text x="257" y="21" font-size="11" fill="#334155">Condition-Gap (CG)</text>
-      </svg>
-    </div>
-
     <!-- STAGE 6 & 7 -->
     <div class="card">
-      <h3>Stage 6 &amp; 7 &mdash; Dual-Head Classification (<code>CosineMLP</code> + <code>wp32c</code>) &amp; Confidence Gating</h3>
+      <h3>Stage 6 &mdash; Dual-Head Classification: Global Classifier + Target-Adapted Prototypes</h3>
       <p>
-        Rather than relying on one classifier, <code>ZeroShotFaultTyper</code> combines <strong>two complementary decision heads</strong> in a 50/50 ensemble:
+        At the end of Stage 5, each vibration window is represented by a clean 44-number fingerprint (<code>shape_44</code>).
+        Now we need to decide: <strong>is this Inner Race (IR), Outer Race (OR), or Ball?</strong>
+        To make this decision as reliable as possible on a brand-new machine, our model uses <strong>two complementary brains</strong>
+        and averages their probabilities 50/50.
       </p>
-      <div class="two-col">
-        <div class="card" style="margin-bottom:0;background:#f8fafc;">
-          <h4 style="margin-top:0;color:#1e3a8a;">Head A: 5-Seed <code>CosineMLP</code> (Global Classifier)</h4>
-          <p style="font-size:14px;">
-            A compact neural network: <code>LayerNorm(44) &rarr; Linear(44&rarr;64) &rarr; GELU &rarr; Dropout(0.15) &rarr; Linear(64&rarr;64) &rarr; GELU &rarr; Dropout(0.15) &rarr; Linear(64&rarr;32)</code>,
-            followed by L2-normalization onto a 32-D unit hypersphere. It compares each window's embedding against 3 learnable unit prototypes (<code>IR, OR, Ball</code>)
-            via scaled cosine similarity (<code>12.0 &middot; cos(z, p_c)</code>).
-          </p>
-          <p style="font-size:14px;margin-bottom:0;">
-            <strong>Training recipe:</strong> Balanced batching samples equally across all classes and all training rigs; trained for 500 steps with
-            <code>Cross-Entropy (label_smoothing=0.05) + 0.3 &middot; SupConLoss</code> and random amplitude/noise augmentation, averaged over 5 random seeds.
-          </p>
-        </div>
-        <div class="card" style="margin-bottom:0;background:#f0fdfa;">
-          <h4 style="margin-top:0;color:#115e59;">Head B: <code>wp32c</code> (Target-Adapted Prototypes)</h4>
-          <p style="font-size:14px;">
-            Even after Z-scoring, a new target machine has its own subtle baseline shape <code>feats_h</code>. At test time (with <strong>zero target fault labels</strong>),
-            <code>wp32c</code> takes random healthy windows from the <em>target machine</em> and adds scaled positive fault patterns from the training rigs:
-            <code>x_synth = feats_h + scale &middot; max(feats_train_c, 0)</code>.
-          </p>
-          <p style="font-size:14px;margin-bottom:0;">
-            Encoding 128 such synthetic examples per class through <code>CosineMLP</code> produces <strong>target-calibrated prototypes <code>P_target</code></strong>.
-            The final probabilities are <code>P = 0.5 &middot; P_mlp + 0.5 &middot; P_proto</code>.
-          </p>
-        </div>
+
+      <div class="card" style="background:#f8fafc;margin-bottom:14px;">
+        <h4 style="margin-top:0;color:#1e3a8a;">Brain 1: Global Cosine Neural Network (5-Seed <code>CosineMLP</code>)</h4>
+        <p style="font-size:14.5px;">
+          A compact neural network takes the 44 numbers and projects them onto a 32-dimensional "direction" (a point on a unit sphere):
+          <code>LayerNorm(44) &rarr; Linear(44&rarr;64) &rarr; GELU &rarr; Dropout(0.15) &rarr; Linear(64&rarr;64) &rarr; GELU &rarr; Dropout(0.15) &rarr; Linear(64&rarr;32) &rarr; L2-Normalize</code>.
+        </p>
+        <p style="font-size:14.5px;">
+          During training on the 11 known rigs, the network learns <strong>3 global reference directions ("prototypes")</strong> &mdash; one for IR, one for OR, and one for Ball.
+          For any new window, it measures the angle (cosine similarity, scaled by <code>12.0</code>) between the window's 32-D direction and each of the 3 prototypes,
+          turning those scores into probabilities <code>P_global</code> via softmax.
+        </p>
+        <p style="font-size:14px;margin-bottom:0;color:#475569;">
+          <strong>Training recipe:</strong> Every training batch samples equally from all 3 fault classes and all training rigs (so large datasets never drown out small ones),
+          uses <code>Cross-Entropy (label_smoothing=0.05) + 0.3 &middot; Supervised Contrastive Loss</code> with random amplitude/noise jitter,
+          and averages 5 independently trained networks (5 seeds) to eliminate luck.
+        </p>
       </div>
 
-      <h4 style="margin-top:18px;">Stage 7: Detection Gate &amp; Confidence Margin Abstention</h4>
+      <div class="card" style="background:#f0fdfa;border-color:#99f6e4;">
+        <h4 style="margin-top:0;color:#115e59;">Brain 2: Target-Adapted Prototypes (Code name: <code>wp32c</code>) &mdash; Explained From Scratch</h4>
+        <p style="font-size:14.5px;">
+          <strong>Why isn't Brain 1 alone enough?</strong><br>
+          Even after Z-scoring, a brand-new machine has its own subtle "personality" when healthy &mdash; maybe a slight 1&times; shaft imbalance,
+          or a slightly higher noise floor at higher speeds. Because of that healthy offset, <em>all</em> windows from the new machine can sit slightly
+          shifted in the 32-D space compared to the training rigs. If you only compare against fixed global prototypes learned on other machines,
+          that shift can nudge a borderline window toward the wrong class.
+        </p>
+        <p style="font-size:14.5px;">
+          <strong>What is a "Prototype"?</strong><br>
+          A prototype is simply the <strong>average 32-D direction</strong> of examples from a fault class &mdash; think of it as the "center of gravity"
+          or "ideal reference card" for IR, OR, and Ball.
+        </p>
+        <p style="font-size:14.5px;">
+          <strong>How Target-Adapted Prototypes solve the shift (with ZERO target fault data):</strong><br>
+          At test time, we <em>do</em> have healthy windows from the new target machine (<code>feats_h</code>), and we <em>do</em> have known fault patterns
+          from the training machines (<code>feats_train</code>). So right before classifying the new machine, we ask:
+          <em>"What would an IR, OR, or Ball fault look like if it happened on <strong>this exact target machine</strong>?"</em>
+        </p>
+        <ol style="font-size:14.5px;">
+          <li>Pick a random healthy 44-D window <code>h_target</code> from the <strong>new target machine</strong>.</li>
+          <li>Pick a random positive fault pattern <code>f_train</code> from the <strong>training rigs</strong> for class <code>c</code> (IR, OR, or Ball),
+              and multiply it by a random severity scale (<code>scale ~ Uniform(0.5, 1.5)</code>).</li>
+          <li><strong>Add them together:</strong> <code>x_synthetic = h_target + scale &middot; max(f_train, 0)</code>.
+              This grafts a real fault signature directly onto the target machine's own healthy background!</li>
+          <li>Repeat this 128 times per class, pass those synthetic windows through the trained <code>CosineMLP</code> encoder, and average their 32-D directions.
+              The result is <strong>3 custom, target-anchored prototypes (<code>P_IR, P_OR, P_Ball</code>)</strong> tailored specifically to this machine.</li>
+          <li>Compare the real unknown target window against these 3 custom prototypes via scaled cosine similarity (<code>12.0 &middot; cos(z_target, P_target)</code>)
+              to get <code>P_adapted</code>.</li>
+        </ol>
+
+        <div class="chart-wrap" style="margin:12px 0 6px;">
+          <div class="chart-title">Visual Intuition: Why Target-Adapted Prototypes Beat Fixed Global Prototypes</div>
+          <svg viewBox="0 0 840 175" width="100%" height="auto" role="img" aria-label="Target-adapted prototypes shift reference points onto the target machine">
+            <rect x="0" y="0" width="840" height="175" fill="#ffffff"/>
+            <rect x="10" y="10" width="390" height="155" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="205" y="30" font-size="11.5" font-weight="700" fill="#1e293b" text-anchor="middle">Without Adaptation (Fixed Global Prototypes)</text>
+            <circle cx="110" cy="70" r="7" fill="#94a3b8"/><text x="110" y="57" font-size="10" fill="#475569" text-anchor="middle">Global IR</text>
+            <circle cx="130" cy="125" r="7" fill="#94a3b8"/><text x="130" y="143" font-size="10" fill="#475569" text-anchor="middle">Global OR</text>
+            <circle cx="290" cy="95" r="22" fill="#e0f2fe" stroke="#38bdf8" stroke-dasharray="3 2"/>
+            <text x="290" y="99" font-size="9.5" fill="#0369a1" text-anchor="middle">Target Healthy</text>
+            <polygon points="315,62 322,74 308,74" fill="#e11d48"/>
+            <text x="325" y="56" font-size="10" font-weight="700" fill="#be123c" text-anchor="middle">New Target Fault (?)</text>
+            <text x="205" y="156" font-size="10" fill="#64748b" text-anchor="middle">Target machine is shifted &rarr; global prototypes sit far away</text>
+
+            <rect x="430" y="10" width="400" height="155" rx="8" fill="#f0fdfa" stroke="#99f6e4"/>
+            <text x="630" y="30" font-size="11.5" font-weight="700" fill="#115e59" text-anchor="middle">With Target-Adapted Prototypes (Zero Target Faults Needed)</text>
+            <circle cx="570" cy="95" r="22" fill="#ccfbf1" stroke="#14b8a6"/>
+            <text x="570" y="99" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">Target Healthy</text>
+            <line x1="590" y1="84" x2="665" y2="62" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+            <line x1="590" y1="106" x2="665" y2="128" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+            <text x="625" y="65" font-size="9" fill="#0f766e" text-anchor="middle">+ Train IR</text>
+            <text x="625" y="132" font-size="9" fill="#0f766e" text-anchor="middle">+ Train OR</text>
+            <circle cx="675" cy="60" r="7" fill="#2563eb"/><text x="720" y="63" font-size="10" font-weight="700" fill="#1e40af">Adapted IR</text>
+            <circle cx="675" cy="130" r="7" fill="#0d9488"/><text x="720" y="133" font-size="10" font-weight="700" fill="#115e59">Adapted OR</text>
+            <polygon points="695,62 702,74 688,74" fill="#e11d48"/>
+            <text x="748" y="83" font-size="9.5" font-weight="700" fill="#be123c">Target Fault</text>
+            <text x="630" y="156" font-size="10" fill="#0f766e" text-anchor="middle">Custom prototypes sit right in the target machine's neighborhood!</text>
+          </svg>
+        </div>
+
+        <p style="font-size:14.5px;margin-bottom:0;">
+          <strong>Final 50/50 Blend:</strong> Combining both brains (<code>P = 0.5 &middot; P_global + 0.5 &middot; P_adapted</code>) gives us the best of both worlds:
+          global cross-rig knowledge plus local target calibration.
+        </p>
+      </div>
+
+      <h4 style="margin-top:18px;">Stage 7 &mdash; Detection Gate &amp; Confidence Margin Abstention</h4>
       <p>
-        Finally, for every window (and recording summary), the model makes a disciplined, three-tier decision:
+        Finally, for every window (and for the whole recording summary), the model follows a strict 3-step safety check:
       </p>
-      <ul>
-        <li><strong>If <code>det_score &le; 2.5</code>:</strong> Output <strong>Healthy / Undetected</strong> (no fault order stands 2.5&sigma; above healthy).</li>
-        <li><strong>Else if <code>p_top1 &minus; p_top2 &lt; margin_thr</code></strong> (e.g. <code>0.30</code> or <code>0.45</code>): Output <strong>Abstain</strong> (a fault is detected, but two classes are too close to call reliably).</li>
-        <li><strong>Else:</strong> Output the confident fault type: <strong>IR (1)</strong>, <strong>OR (2)</strong>, or <strong>Ball (3)</strong>.</li>
-      </ul>
+      <ol>
+        <li><strong>Is there actually a fault?</strong> If <code>det_score &le; 2.5</code> (no fault order is more than 2.5&sigma; above healthy), output <strong>Healthy / Undetected</strong>.</li>
+        <li><strong>Is the prediction clear, or is it a toss-up?</strong> Compute the margin between the #1 and #2 predicted probabilities:
+            <code>margin = p_top1 &minus; p_top2</code>. If <code>margin &lt; margin_thr</code> (e.g. <code>0.30</code> or <code>0.45</code>), output <strong>Abstain</strong> instead of guessing.</li>
+        <li><strong>Otherwise:</strong> Output the confident fault type: <strong>IR (1)</strong>, <strong>OR (2)</strong>, or <strong>Ball (3)</strong>.</li>
+      </ol>
     </div>
   </section>
 
