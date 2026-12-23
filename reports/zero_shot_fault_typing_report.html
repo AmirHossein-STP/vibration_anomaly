@@ -409,13 +409,22 @@
     </div>
   </section>
 
-  <!-- 3. COMPLETE FINAL ARCHITECTURE (FROM RAW VIBRATION TO FAULT TYPE) -->
+  <!-- 3. COMPLETE FINAL ARCHITECTURE (DEEP-DIVE TEACHING GUIDE) -->
   <section>
-    <h2>3. Final Architecture: From Raw Vibration to Fault Type</h2>
+    <h2>3. Complete Architecture: From Raw Vibration to Fault Type (Step-by-Step Guide)</h2>
     <p>
-      Our final packaged system (<code>ZeroShotFaultTyper</code> in <code>src/domain_adaptation/zero_shot_typer.py</code>)
-      processes a target machine's vibration signals alongside its healthy baseline in <strong>seven clear stages</strong>:
+      This section explains the entire final model (<code>ZeroShotFaultTyper</code> in <code>src/domain_adaptation/zero_shot_typer.py</code>)
+      from scratch. If you have basic science or engineering knowledge, you will understand <strong>every single step</strong>:
+      what goes in, what math happens at each stage, <em>why</em> that step is needed, and how the final decision is made.
     </p>
+
+    <div class="callout teal">
+      <strong>The Core Idea in One Sentence:</strong>
+      Instead of asking a neural network to guess fault types from raw vibration waves (which sound completely different on different machines),
+      we first translate every machine's vibration into a <strong>universal, physics-aligned language</strong> &mdash;
+      <em>"How loudly do the exact inner-race, outer-race, and ball-spin harmonics ring compared to the machine's own healthy noise floor?"</em> &mdash;
+      and then classify that universal pattern.
+    </div>
 
     <!-- CHART 2: ARCHITECTURE DIAGRAM -->
     <div class="chart-wrap">
@@ -427,10 +436,9 @@
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
           </marker>
         </defs>
-        <!-- Boxes -->
         <g font-family="sans-serif" text-anchor="middle">
           <rect x="10" y="30" width="115" height="90" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-          <text x="67" y="56" font-size="11.5" font-weight="700" fill="#1e3a8a">1. Raw Signals</text>
+          <text x="67" y="56" font-size="11.5" font-weight="700" fill="#1e3a8a">0. Raw Inputs</text>
           <text x="67" y="74" font-size="10" fill="#334155">Target + Healthy</text>
           <text x="67" y="89" font-size="10" fill="#334155">(N, C) at fs_hz,</text>
           <text x="67" y="104" font-size="10" fill="#334155">RPM &amp; geometry</text>
@@ -438,7 +446,7 @@
           <line x1="125" y1="75" x2="147" y2="75" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
 
           <rect x="149" y="30" width="122" height="90" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-          <text x="210" y="56" font-size="11.5" font-weight="700" fill="#1e3a8a">2. 4-Band Envelope</text>
+          <text x="210" y="56" font-size="11.5" font-weight="700" fill="#1e3a8a">1. 4-Band Envelope</text>
           <text x="210" y="74" font-size="10" fill="#334155">Full, 0.5-2k, 2-4k,</text>
           <text x="210" y="89" font-size="10" fill="#334155">4-6.5 kHz + Spectral</text>
           <text x="210" y="104" font-size="10" fill="#334155">Whitening + FFT</text>
@@ -446,10 +454,10 @@
           <line x1="271" y1="75" x2="293" y2="75" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
 
           <rect x="295" y="30" width="125" height="90" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
-          <text x="357" y="56" font-size="11.5" font-weight="700" fill="#115e59">3. Masked Order SNR</text>
-          <text x="357" y="74" font-size="10" fill="#334155">24 fault orders &plusmn;0.12</text>
-          <text x="357" y="89" font-size="10" fill="#334155">vs local median</text>
-          <text x="357" y="104" font-size="10" fill="#334155">(fault peaks masked)</text>
+          <text x="357" y="56" font-size="11.5" font-weight="700" fill="#115e59">2-3. Masked SNR</text>
+          <text x="357" y="74" font-size="10" fill="#334155">Order = f / f_shaft</text>
+          <text x="357" y="89" font-size="10" fill="#334155">24 fault orders &plusmn;0.12</text>
+          <text x="357" y="104" font-size="10" fill="#334155">vs clean local bg</text>
 
           <line x1="420" y1="75" x2="442" y2="75" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
 
@@ -477,104 +485,356 @@
           <text x="826" y="110" font-size="10.5" font-weight="700" fill="#5eead4">7. Det + Margin Gate</text>
           <text x="826" y="124" font-size="9.5" fill="#cbd5e1">IR / OR / Ball / Abstain</text>
         </g>
-        <!-- Bottom caption -->
         <text x="460" y="175" font-size="12" fill="#475569" text-anchor="middle">
           Output per window &amp; recording: Fault Detection Score (max_z &gt; 2.5) &rarr; Class Probabilities [P(IR), P(OR), P(Ball)] &rarr; Margin Gate (p1 &minus; p2 &ge; 0.30..0.45)
         </text>
         <text x="460" y="195" font-size="11.5" fill="#64748b" text-anchor="middle">
-          No target fault data is ever seen during training &mdash; only target healthy windows are used to normalize baseline noise &amp; adapt class prototypes.
+          Zero target fault data is ever seen during training &mdash; only target healthy windows are used to normalize baseline noise &amp; adapt class prototypes.
         </text>
       </svg>
     </div>
 
-    <div class="step-list">
-      <div class="step">
-        <div class="step-num">1</div>
-        <div>
-          <h4>Multi-Band Envelope Extraction &amp; Spectral Whitening</h4>
-          <p>
-            A bearing impact rings the machine's housing at high resonance frequencies. We filter each vibration window into
-            <strong>4 frequency bands</strong> (Full-band, 500&ndash;2000 Hz, 2000&ndash;4000 Hz, 4000&ndash;6500 Hz; automatically skipping bands above Nyquist),
-            apply <strong>spectral whitening</strong> (flattening dominant gear/shaft tones so sharp bearing impulses stand out),
-            square the analytic envelope, and compute its FFT spectrum.
+    <!-- STAGE 0 -->
+    <div class="card">
+      <h3>Stage 0 &mdash; What Goes Into the Model (Inputs)</h3>
+      <p>
+        Suppose you want to diagnose a brand-new machine (a pump, wind turbine, motor, or gearbox) that the model has <strong>never seen before</strong>.
+        To run inference, you provide only four things:
+      </p>
+      <ol>
+        <li><strong>Healthy Reference Windows (<code>raw_healthy</code>):</strong> Short vibration clips (typically 1&ndash;2 seconds each, from 1 or more accelerometer channels) recorded when the bearing was healthy.</li>
+        <li><strong>Target Windows (<code>raw_target</code>):</strong> New vibration clips you want to inspect.</li>
+        <li><strong>Sampling Rate (<code>fs_hz</code>) &amp; Shaft Speed (<code>RPM</code>):</strong> How fast the sensor records (e.g., 20,000 samples/second) and how fast the shaft spins (e.g., 1,800 RPM = 30 rotations/second).</li>
+        <li><strong>Bearing Datasheet Geometry:</strong> Four numbers from the bearing catalog: number of balls/rollers (<code>Z</code>), ball diameter (<code>d</code>), pitch diameter (<code>D</code>), and contact angle (<code>&alpha;</code>).</li>
+      </ol>
+    </div>
+
+    <!-- STAGE 1 -->
+    <div class="card">
+      <h3>Stage 1 &mdash; Finding Hidden Impacts: 4-Band Envelope &amp; Spectral Whitening</h3>
+      <p>
+        <strong>Why can't we just take a normal FFT of raw vibration?</strong><br>
+        Imagine a tiny 0.2 mm pit on a bearing race. Every time a ball rolls over that pit, it delivers a microscopic "tap" to the steel ring.
+        That tap does <em>not</em> shake the machine slowly &mdash; instead, it makes the metal housing <strong>ring like a bell at high frequencies</strong> (1,000&ndash;6,500 Hz),
+        like a burst of high-pitched static repeating at the fault's rhythm. Meanwhile, normal shaft imbalance and gear teeth create huge, loud low-frequency waves
+        that completely drown out the tiny fault taps in a raw FFT.
+      </p>
+      <p>
+        To uncover those hidden taps, Stage 1 processes every channel <code>c</code> of every window in <strong>4 frequency bands</strong>:
+        <code>Band 0: Full signal</code>, <code>Band 1: 500&ndash;2000 Hz</code>, <code>Band 2: 2000&ndash;4000 Hz</code>, and <code>Band 3: 4000&ndash;6500 Hz</code>
+        (any band whose upper edge exceeds Nyquist <code>fs_hz / 2</code> is automatically skipped). Inside each band:
+      </p>
+      <ol>
+        <li><strong>Bandpass Filter:</strong> Isolates that frequency slice so low-frequency shaft/gear rumble is removed.</li>
+        <li><strong>Spectral Whitening:</strong> In the frequency domain, we divide each frequency bin by its magnitude: <code>X_white(f) = X(f) / (|X(f)| + &epsilon;)</code>.
+            In plain words, this turns down any constant loud humming tones (like gear mesh) so that <em>impulsive bursts</em> (which spread energy across many frequencies) jump out sharply.</li>
+        <li><strong>Analytic Squared Envelope:</strong> Using the Hilbert transform, we trace the outer "outline" (amplitude envelope) of the bursts and square it.
+            This converts a 3,000 Hz ringing burst repeating 100 times/second into a clean 100 Hz pulse!</li>
+        <li><strong>Envelope FFT Spectrum:</strong> Taking the FFT of that squared envelope gives us a clean spectrum showing <em>exactly how many times per second</em> impacts are repeating.</li>
+      </ol>
+
+      <!-- SVG DIAGRAM: ENVELOPE + WHITENING -->
+      <div class="chart-wrap" style="margin:14px 0 4px;">
+        <div class="chart-title">Visual Intuition: How Stage 1 Turns Hidden High-Frequency Ringing into Clean Fault Peaks</div>
+        <svg viewBox="0 0 860 150" width="100%" height="auto" role="img" aria-label="Raw signal to squared envelope to envelope FFT">
+          <rect x="0" y="0" width="860" height="150" fill="#ffffff"/>
+          <!-- Panel 1: Raw signal -->
+          <rect x="10" y="15" width="250" height="115" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="135" y="34" font-size="11.5" font-weight="700" fill="#1e293b" text-anchor="middle">Raw Vibration (Time)</text>
+          <path d="M 22 78 Q 40 42, 58 78 T 94 78 T 130 78 T 166 78 T 202 78 T 238 78" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+          <path d="M 55 78 l 2 -18 l 2 34 l 2 -28 l 2 20 l 2 -10 M 127 78 l 2 -20 l 2 36 l 2 -30 l 2 22 l 2 -10 M 199 78 l 2 -18 l 2 34 l 2 -28 l 2 20 l 2 -10" fill="none" stroke="#ef4444" stroke-width="1.3"/>
+          <text x="135" y="118" font-size="10" fill="#475569" text-anchor="middle">Huge slow rumble + tiny high-freq taps</text>
+
+          <line x1="264" y1="72" x2="292" y2="72" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+          <!-- Panel 2: Whitened Bandpass Envelope -->
+          <rect x="296" y="15" width="255" height="115" rx="6" fill="#f0fdfa" stroke="#99f6e4"/>
+          <text x="423" y="34" font-size="11.5" font-weight="700" fill="#115e59" text-anchor="middle">Whitened Squared Envelope</text>
+          <path d="M 310 100 L 348 100 L 354 48 L 360 100 L 418 100 L 424 46 L 430 100 L 488 100 L 494 48 L 500 100 L 538 100" fill="none" stroke="#0d9488" stroke-width="2.2"/>
+          <text x="423" y="118" font-size="10" fill="#0f766e" text-anchor="middle">Slow rumble gone; clean impact pulses remain</text>
+
+          <line x1="555" y1="72" x2="583" y2="72" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+          <!-- Panel 3: Envelope FFT -->
+          <rect x="587" y="15" width="260" height="115" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+          <text x="717" y="34" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Envelope FFT (Order Axis)</text>
+          <line x1="605" y1="100" x2="830" y2="100" stroke="#64748b" stroke-width="1.2"/>
+          <path d="M 605 97 L 642 96 L 647 45 L 652 96 L 690 95 L 695 55 L 700 96 L 740 97 L 745 68 L 750 97 L 830 97" fill="none" stroke="#2563eb" stroke-width="2"/>
+          <text x="647" y="42" font-size="9.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">1&times;</text>
+          <text x="695" y="52" font-size="9.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">2&times;</text>
+          <text x="745" y="65" font-size="9.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">3&times;</text>
+          <text x="717" y="118" font-size="10" fill="#1e40af" text-anchor="middle">Sharp harmonics at exact fault order!</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- STAGE 2 -->
+    <div class="card">
+      <h3>Stage 2 &mdash; Order-Axis Alignment: Speaking One Universal Language</h3>
+      <p>
+        A frequency in Hertz (cycles/second) changes whenever a machine speeds up or slows down, and changes from one bearing model to another.
+        So we divide every frequency bin by the shaft rotation frequency:
+      </p>
+      <p style="text-align:center;font-size:15px;font-weight:700;color:#1e3a8a;margin:10px 0;">
+        <code>order = f_Hz / f_shaft</code> &nbsp;&nbsp;(where <code>f_shaft = RPM / 60</code>)
+      </p>
+      <p>
+        Now <code>order = 1.0</code> always means "once per shaft revolution," regardless of RPM! Next, using the bearing's geometry
+        (<code>Z</code> balls, ball diameter <code>d</code>, pitch diameter <code>D</code>, contact angle <code>&alpha;</code>, let <code>r = (d/D) cos(&alpha;)</code>),
+        kinematics tells us the <strong>exact 4 characteristic fault orders</strong>:
+      </p>
+      <table>
+        <thead>
+          <tr><th>Fault Type</th><th>Order Formula</th><th>Physical Meaning &amp; Signature</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Cage (FTF)</strong></td>
+            <td><code>FTF = 0.5 &middot; (1 &minus; r)</code></td>
+            <td>How fast the ball cage orbits the shaft (always ~0.38&times;&ndash;0.45&times;).</td>
+          </tr>
+          <tr>
+            <td><strong>Outer Race (OR)</strong></td>
+            <td><code>BPFO = Z &middot; FTF</code></td>
+            <td>Stationary crack on outer ring. Balls hit it uniformly &rarr; clean harmonics <code>1&times;, 2&times;, 3&times; BPFO</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Inner Race (IR)</strong></td>
+            <td><code>BPFI = Z &middot; (1 &minus; FTF)</code></td>
+            <td>Crack spins with the shaft, moving in &amp; out of the load zone once per revolution &rarr; <code>BPFI</code> harmonics <strong>plus strong <code>&plusmn;1X, &plusmn;2X</code> sidebands!</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Ball Spin (Ball)</strong></td>
+            <td><code>BSF = (D / 2d) &middot; (1 &minus; r&sup2;)</code></td>
+            <td>Crack on a spinning ball hits <em>both</em> inner and outer races once per spin &rarr; strongest peak at <strong><code>2&times;BSF</code></strong> with <code>&plusmn;FTF</code> sidebands!</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:14px;color:#475569;margin-top:8px;">
+        <strong>Concrete Example:</strong> On CWRU (<code>SKF 6205</code>, 9 balls), <code>BPFO = 3.58</code> and <code>BPFI = 5.42</code>.
+        On NASA IMS (<code>Rexnord ZA-2115</code>, 16 rollers), <code>BPFO = 7.76</code> and <code>BPFI = 11.24</code>.
+        On SDUST (10 rollers), <code>BPFO = 4.06</code> and <code>BPFI = 5.94</code>.
+        By looking up each bearing's own <code>[BPFO, BPFI, BSF, FTF]</code> positions, all three machines line up on the exact same feature slots!
+      </p>
+    </div>
+
+    <!-- STAGE 3 -->
+    <div class="card">
+      <h3>Stage 3 &mdash; Fault-Order-Masked Local Log-SNR (No Self-Contamination)</h3>
+      <p>
+        At each of <strong>24 diagnostic orders</strong>:
+      </p>
+      <ul>
+        <li><code>0..4</code>: <code>BPFO &times; 1, 2, 3, 4, 5</code> (Outer Race harmonics)</li>
+        <li><code>5..9</code>: <code>BPFI &times; 1, 2, 3, 4, 5</code> (Inner Race harmonics)</li>
+        <li><code>10..13</code>: <code>BPFI &minus; 1X, BPFI + 1X, BPFI &minus; 2X, BPFI + 2X</code> (Inner Race modulation sidebands)</li>
+        <li><code>14..15</code>: <code>BPFO &minus; 1X, BPFO + 1X</code> (Outer Race sideband control &mdash; should be weaker than IR sidebands)</li>
+        <li><code>16..18</code>: <code>BSF &times; 1, 2, 3</code> (Ball Spin harmonics; index <code>17</code> is the crucial <code>2&times;BSF</code>!)</li>
+        <li><code>19..20</code>: <code>2&times;BSF &minus; FTF, 2&times;BSF + FTF</code> (Ball modulation sidebands)</li>
+        <li><code>21..23</code>: <code>FTF &times; 1, 2</code> and <code>1X</code> (shaft rotation)</li>
+      </ul>
+      <p>
+        For each target order <code>o_i</code>, we take the maximum spectrum value within <code>o_i &plusmn; 0.12</code> orders (<code>peak</code>) to allow for tiny speed slip.
+        Then, instead of trusting raw amplitude (which changes 100&times; across rigs and speeds), we measure <strong>how tall the peak stands above its local neighborhood</strong>
+        (<code>o_i &plusmn; 1.0</code> order):
+      </p>
+      <p style="text-align:center;font-size:15px;font-weight:700;color:#0f766e;margin:10px 0;">
+        <code>local_SNR(o_i) = log1p( peak / clean_local_median )</code>
+      </p>
+      <p>
+        <strong>The Masking Trick:</strong> What if a strong fault has harmonics or sidebands sitting inside the <code>&plusmn;1.0</code> neighborhood?
+        If they were included in the neighborhood median, the fault would raise its own noise floor and hide itself!
+        So we <strong>mask out (exclude) a <code>&plusmn;0.12</code> order strip around all 19 known fault/shaft harmonic centers</strong> before computing the median.
+      </p>
+
+      <!-- SVG DIAGRAM: MASKED LOCAL SNR -->
+      <div class="chart-wrap" style="margin:14px 0 4px;">
+        <div class="chart-title">How Fault-Order-Masked Local SNR Measures a Peak Cleanly</div>
+        <svg viewBox="0 0 860 155" width="100%" height="auto" role="img" aria-label="Masked local SNR diagram">
+          <rect x="0" y="0" width="860" height="155" fill="#ffffff"/>
+          <!-- Neighborhood box -->
+          <rect x="130" y="25" width="600" height="95" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+          <text x="430" y="18" font-size="11" fill="#475569" text-anchor="middle">Local Background Window (target order &plusmn; 1.0 order)</text>
+          <!-- Masked zones -->
+          <rect x="245" y="25" width="44" height="95" fill="#ffe4e6" opacity="0.75"/>
+          <rect x="408" y="25" width="44" height="95" fill="#dbeafe" opacity="0.75"/>
+          <rect x="572" y="25" width="44" height="95" fill="#ffe4e6" opacity="0.75"/>
+          <!-- Spectrum curve -->
+          <path d="M 60 112 L 150 110 L 200 109 L 257 108 L 267 58 L 277 109 L 330 111 L 418 109 L 430 34 L 442 109 L 510 110 L 584 109 L 594 62 L 604 109 L 680 111 L 790 112" fill="none" stroke="#1e293b" stroke-width="2"/>
+          <!-- Clean median line -->
+          <line x1="130" y1="110" x2="730" y2="110" stroke="#0d9488" stroke-width="2" stroke-dasharray="6 3"/>
+          <text x="738" y="113" font-size="10.5" font-weight="700" fill="#0f766e">Clean Local Median</text>
+          <!-- Labels -->
+          <text x="430" y="50" font-size="10.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">Target Peak</text>
+          <text x="430" y="136" font-size="10" fill="#1e40af" text-anchor="middle">&plusmn;0.12 order search</text>
+          <text x="267" y="136" font-size="10" fill="#9f1239" text-anchor="middle">Masked neighbor (&plusmn;0.12)</text>
+          <text x="594" y="136" font-size="10" fill="#9f1239" text-anchor="middle">Masked neighbor (&plusmn;0.12)</text>
+        </svg>
+      </div>
+      <p style="font-size:14px;color:#475569;margin-top:8px;">
+        Each window now has shape <code>(Channels, Bands, 48)</code>: indices <code>0..23</code> store raw log-energy, and indices <code>24..47</code> store masked local log-SNR.
+      </p>
+    </div>
+
+    <!-- STAGE 4 -->
+    <div class="card">
+      <h3>Stage 4 &mdash; Healthy Reference Normalization, <code>top2</code> Channel Consensus &amp; Band Centering</h3>
+      <p>
+        Even on a completely healthy bearing, gear teeth or structural ribs can happen to sit near a fault order.
+        Stage 4 removes those machine-specific quirks in three clean steps:
+      </p>
+      <ol>
+        <li><strong>Healthy Baseline Z-Score:</strong> Using the target machine's own healthy windows, we compute the mean <code>&mu;_h</code> and standard deviation <code>&sigma;_h</code>
+            for every <code>(channel, band, order)</code> slot, and compute <code>Z = (X_target &minus; &mu;_h) / max(&sigma;_h, 10<sup>&minus;4</sup>)</code>.
+            Now <code>Z = 0</code> means "looks just like this machine when healthy," and <code>Z = +5</code> means "5 standard deviations louder than healthy!"</li>
+        <li><strong>Multi-Channel <code>top2</code> Consensus:</strong> Industrial rigs often have 2 to 6 sensors. A localized crack strongly excites the 1&ndash;2 closest sensors while distant sensors stay quiet.
+            Taking <code>max</code> across channels can be fooled by 1 glitchy sensor; taking <code>median</code> dilutes the signal when 4 of 6 sensors are far away.
+            Taking the <strong>2nd-highest channel (<code>top2</code>)</strong> (or the single channel if <code>C=1</code>) captures real faults reliably while rejecting single-sensor glitches.</li>
+        <li><strong>Per-Band Cross-Order Centering (<code>bctr</code>):</strong> In Condition-Gap (<code>CG</code>), when the machine runs faster than the healthy reference,
+            broadband friction noise rises across <em>every</em> order in a frequency band at once. Subtracting each band's median across the 24 orders
+            (<code>Z[:, b, 24:] &minus;= median(Z[:, b, 24:])</code>) removes that broadband speed offset cleanly!
+            (This single insight + <code>top2</code> boosted CG accuracy by <strong>+5.0 points</strong>.)</li>
+      </ol>
+    </div>
+
+    <!-- STAGE 5 -->
+    <div class="card">
+      <h3>Stage 5 &mdash; Building the 44-Dimensional <code>shape_44</code> Feature Vector</h3>
+      <p>
+        Next, we take the <strong>2nd-strongest frequency band</strong> per order (clipped to <code>[&minus;3, 20]</code>, positive part <code>s_pos = max(s, 0)</code>)
+        so a fault must appear cleanly without relying on one noisy band. From this 24-order vector, we construct the <strong>44-dimensional <code>shape_44</code></strong> representation:
+      </p>
+      <table>
+        <thead>
+          <tr><th>Indices</th><th>Name</th><th>Exact Definition &amp; Why It Matters</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>0..3</code></td>
+            <td><strong>Family Shares (4D)</strong></td>
+            <td><code>[ir_sum, or_sum, ba_sum, ca_sum] / total_sum</code> &mdash; scale-invariant fraction of fault energy belonging to each fault family.</td>
+          </tr>
+          <tr>
+            <td><code>4..7</code></td>
+            <td><strong>Family Sums (4D)</strong></td>
+            <td><code>ir_sum</code> = top-2 of <code>BPFI 1..3</code>; <code>or_sum</code> = top-2 of <code>BPFO 1..3</code>;
+                <strong><code>ba_sum = max(1.5 &middot; bsf_h2, top2(BSF 1..3))</code></strong> (fixes the physical bias where Ball faults mainly excite <code>2&times;BSF</code> rather than 2 equal harmonics!);
+                <code>ca_sum = FTF 1+2</code>.</td>
+          </tr>
+          <tr>
+            <td><code>8..11</code></td>
+            <td><strong>Family Max Z (4D)</strong></td>
+            <td><code>[ir_max, or_max, ba_max, ca_max]</code> &mdash; peak Z-score in each family. The maximum of these 4 numbers is our <strong>Detection Score (<code>det_score</code>)</strong>.</td>
+          </tr>
+          <tr>
+            <td><code>12..15</code></td>
+            <td><strong>Sideband Contrast (4D)</strong></td>
+            <td><code>[ir_sb, or_sb, ba_sb, ir_sb &minus; or_sb]</code> &mdash; max SNR on <code>BPFI&plusmn;1X/&plusmn;2X</code>, <code>BPFO&plusmn;1X</code>, and <code>2&times;BSF&plusmn;FTF</code>. Separates IR from OR even when harmonics overlap.</td>
+          </tr>
+          <tr>
+            <td><code>16..19</code></td>
+            <td><strong>Pairwise &amp; 2&times;BSF Dominance (4D)</strong></td>
+            <td><code>[ba_sum &minus; or_sum, ba_sum &minus; ir_sum, ir_sum &minus; or_sum, s_pos[2&times;BSF] / (s_pos[1&times;BSF] + s_pos[2&times;BSF])]</code>. Explicitly encodes Ball even-harmonic dominance.</td>
+          </tr>
+          <tr>
+            <td><code>20..43</code></td>
+            <td><strong>L2-Normalized 24-Order Shape (24D)</strong></td>
+            <td><code>s_pos / (||s_pos||_2 + 10<sup>&minus;4</sup>)</code> &mdash; the exact unit-length fingerprint across all 24 orders, so a mild early fault and a severe late fault point in the <strong>exact same direction</strong>!</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- CHART 4: CONFIDENCE GATING -->
+    <div class="chart-wrap">
+      <div class="chart-title">Confidence Margin Gating Trade-Off (<code>ens50_det</code>: Abstaining on Ambiguous Windows Boosts Reliability)</div>
+      <svg viewBox="0 0 860 220" width="100%" height="auto" role="img" aria-label="Confidence margin gating accuracy vs coverage">
+        <rect x="0" y="0" width="860" height="220" fill="#ffffff"/>
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="80" y1="170" x2="820" y2="170"/>
+          <line x1="80" y1="130" x2="820" y2="130"/>
+          <line x1="80" y1="90" x2="820" y2="90"/>
+          <line x1="80" y1="50" x2="820" y2="50"/>
+        </g>
+        <g font-size="11" fill="#64748b" text-anchor="end">
+          <text x="72" y="174">60%</text>
+          <text x="72" y="134">70%</text>
+          <text x="72" y="94">80%</text>
+          <text x="72" y="54">90%</text>
+        </g>
+        <!-- X positions: 150 (0.00), 350 (0.15), 550 (0.30), 750 (0.45) -->
+        <!-- Y scale: 60%=170, 90%=50 -> 4px per 1% -->
+        <!-- SC Acc: 73.82 (114.7), 76.76 (103.0), 77.97 (98.1), 79.39 (92.4) -->
+        <polyline points="150,114.7 350,103.0 550,98.1 750,92.4" fill="none" stroke="#2563eb" stroke-width="3"/>
+        <g fill="#2563eb" font-size="11" font-weight="700" text-anchor="middle">
+          <circle cx="150" cy="114.7" r="5"/><text x="150" y="103">73.8% (100% cov)</text>
+          <circle cx="350" cy="103.0" r="5"/><text x="350" y="91">76.8% (92.9% cov)</text>
+          <circle cx="550" cy="98.1"  r="5"/><text x="550" y="86">78.0% (85.0% cov)</text>
+          <circle cx="750" cy="92.4"  r="5"/><text x="750" y="80">79.4% (75.6% cov)</text>
+        </g>
+        <!-- CG Acc: 64.37 (152.5), 67.99 (138.0), 68.03 (137.9), 72.82 (118.7) -->
+        <polyline points="150,152.5 350,138.0 550,137.9 750,118.7" fill="none" stroke="#0d9488" stroke-width="3"/>
+        <g fill="#0d9488" font-size="11" font-weight="700" text-anchor="middle">
+          <circle cx="150" cy="152.5" r="5"/><text x="150" y="167">64.4% (100% cov)</text>
+          <circle cx="350" cy="138.0" r="5"/><text x="350" y="153">68.0% (92.8% cov)</text>
+          <circle cx="550" cy="137.9" r="5"/><text x="550" y="153">68.0% (85.3% cov)</text>
+          <circle cx="750" cy="118.7" r="5"/><text x="750" y="135">72.8% (77.3% cov)</text>
+        </g>
+        <g font-size="11.5" fill="#334155" text-anchor="middle">
+          <text x="150" y="196">margin &ge; 0.00</text>
+          <text x="350" y="196">margin &ge; 0.15</text>
+          <text x="550" y="196">margin &ge; 0.30</text>
+          <text x="750" y="196">margin &ge; 0.45</text>
+        </g>
+        <rect x="85" y="12" width="12" height="10" rx="2" fill="#2563eb"/>
+        <text x="102" y="21" font-size="11" fill="#334155">Same-Condition (SC)</text>
+        <rect x="240" y="12" width="12" height="10" rx="2" fill="#0d9488"/>
+        <text x="257" y="21" font-size="11" fill="#334155">Condition-Gap (CG)</text>
+      </svg>
+    </div>
+
+    <!-- STAGE 6 & 7 -->
+    <div class="card">
+      <h3>Stage 6 &amp; 7 &mdash; Dual-Head Classification (<code>CosineMLP</code> + <code>wp32c</code>) &amp; Confidence Gating</h3>
+      <p>
+        Rather than relying on one classifier, <code>ZeroShotFaultTyper</code> combines <strong>two complementary decision heads</strong> in a 50/50 ensemble:
+      </p>
+      <div class="two-col">
+        <div class="card" style="margin-bottom:0;background:#f8fafc;">
+          <h4 style="margin-top:0;color:#1e3a8a;">Head A: 5-Seed <code>CosineMLP</code> (Global Classifier)</h4>
+          <p style="font-size:14px;">
+            A compact neural network: <code>LayerNorm(44) &rarr; Linear(44&rarr;64) &rarr; GELU &rarr; Dropout(0.15) &rarr; Linear(64&rarr;64) &rarr; GELU &rarr; Dropout(0.15) &rarr; Linear(64&rarr;32)</code>,
+            followed by L2-normalization onto a 32-D unit hypersphere. It compares each window's embedding against 3 learnable unit prototypes (<code>IR, OR, Ball</code>)
+            via scaled cosine similarity (<code>12.0 &middot; cos(z, p_c)</code>).
+          </p>
+          <p style="font-size:14px;margin-bottom:0;">
+            <strong>Training recipe:</strong> Balanced batching samples equally across all classes and all training rigs; trained for 500 steps with
+            <code>Cross-Entropy (label_smoothing=0.05) + 0.3 &middot; SupConLoss</code> and random amplitude/noise augmentation, averaged over 5 random seeds.
+          </p>
+        </div>
+        <div class="card" style="margin-bottom:0;background:#f0fdfa;">
+          <h4 style="margin-top:0;color:#115e59;">Head B: <code>wp32c</code> (Target-Adapted Prototypes)</h4>
+          <p style="font-size:14px;">
+            Even after Z-scoring, a new target machine has its own subtle baseline shape <code>feats_h</code>. At test time (with <strong>zero target fault labels</strong>),
+            <code>wp32c</code> takes random healthy windows from the <em>target machine</em> and adds scaled positive fault patterns from the training rigs:
+            <code>x_synth = feats_h + scale &middot; max(feats_train_c, 0)</code>.
+          </p>
+          <p style="font-size:14px;margin-bottom:0;">
+            Encoding 128 such synthetic examples per class through <code>CosineMLP</code> produces <strong>target-calibrated prototypes <code>P_target</code></strong>.
+            The final probabilities are <code>P = 0.5 &middot; P_mlp + 0.5 &middot; P_proto</code>.
           </p>
         </div>
       </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <div>
-          <h4>Order-Axis Normalization &amp; Kinematic Fault-Order Lookup</h4>
-          <p>
-            Instead of raw Hertz, we divide the frequency axis by the shaft speed (<code>order = f / f_shaft</code>).
-            Using the bearing's datasheet geometry (number of balls <code>Z</code>, ball diameter <code>d</code>, pitch diameter <code>D</code>, contact angle),
-            we compute the exact theoretical fault orders: <code>BPFO</code> (outer race), <code>BPFI</code> (inner race),
-            <code>BSF</code> (ball spin), and <code>FTF</code> (cage). Now every machine speaks the same coordinate language.
-          </p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num teal">3</div>
-        <div>
-          <h4>Fault-Order-Masked Local Order-Line SNR (24 Orders &times; 4 Bands)</h4>
-          <p>
-            Raw peak energy varies wildly across machines and speeds. Instead, for each of <strong>24 diagnostic orders</strong>
-            (<code>BPFO 1..5</code>, <code>BPFI 1..5</code>, <code>BPFI&plusmn;1X/&plusmn;2X</code> sidebands, <code>BPFO&plusmn;1X</code>,
-            <code>BSF 1..3</code>, <code>2&times;BSF&plusmn;FTF</code>, <code>FTF 1..2</code>, and <code>1X</code> shaft), we measure how high the peak
-            stands above its local neighborhood (<code>&plusmn;1.0</code> order) as <code>log1p(peak / local_median)</code>.
-            Crucially, we <strong>mask out (&plusmn;0.12 orders) all known fault harmonics from the background median</strong> so a strong fault
-            never contaminates its own noise baseline.
-          </p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num teal">4</div>
-        <div>
-          <h4>Healthy Reference Normalization, <code>top2</code> Channel Consensus &amp; Per-Band Centering</h4>
-          <p>
-            We z-score each target window against the target machine's own healthy windows (<code>(X_target - mu_healthy) / sd_healthy</code>).
-            On multi-sensor rigs (2&ndash;6 accelerometers), we take the <strong>2nd-highest channel (<code>top2</code>)</strong> rather than the median:
-            a localized fault often excites 2 nearby sensors strongly while distant sensors stay quiet, and <code>top2</code> captures it without
-            being fooled by 1 noisy channel. We then <strong>subtract each band's cross-order median</strong> (<code>bctr</code>) to cancel
-            broadband noise-floor jumps caused by speed changes (the primary Condition-Gap shift).
-          </p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">5</div>
-        <div>
-          <h4><code>shape_44</code> Feature Vector (<code>2&times;BSF</code> Parity Fix + Order-Spectrum Shape)</h4>
-          <p>
-            Across the active frequency bands, we take the 2nd-strongest band per order and build <strong>44 scale- and severity-invariant features</strong>:
-            20 summary/contrast features (including <code>ba_sum = max(1.5 * bsf_h2, top2(bsf_h1..3))</code> to fix the fact that ball faults
-            predominantly excite <code>2&times;BSF</code> rather than two equal harmonics, plus <code>IR vs OR</code>, <code>Ball vs OR</code>, and
-            <code>2&times;BSF/(1&times;+2&times;BSF)</code> dominance) concatenated with the <strong>L2-normalized 24-order SNR direction vector</strong>.
-          </p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num navy">6</div>
-        <div>
-          <h4>Dual-Head Ensemble: 5-Seed <code>CosineMLP</code> + Healthy-Adapted Prototypes (<code>wp32c</code>)</h4>
-          <p>
-            A lightweight 3-layer <code>CosineMLP</code> (LayerNorm &rarr; 64 &rarr; 64 &rarr; 32 L2-normalized embedding, trained with Cross-Entropy +
-            Supervised Contrastive Loss and balanced multi-group sampling) produces class probabilities <code>P_mlp</code>.
-            In parallel, <code>wp32c</code> synthesizes <strong>target-specific fault prototypes</strong> by adding training-rig fault residuals onto the
-            <em>target machine's own healthy windows</em> and encoding them through the same network (<code>P_proto</code>).
-            The final prediction is a 50/50 ensemble: <code>P = 0.5 &middot; P_mlp + 0.5 &middot; P_proto</code>.
-          </p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num navy">7</div>
-        <div>
-          <h4>Detection Gating &amp; Confidence Margin Abstention</h4>
-          <p>
-            First, windows below the anomaly threshold (<code>max_z &le; 2.5</code>) are marked <strong>Healthy/Undetected</strong> so the classifier never
-            guesses on healthy noise. Second, on detected faulty windows, if the top-1 vs. top-2 probability margin (<code>p1 - p2</code>) is below
-            the confidence threshold (e.g. <code>0.30</code> or <code>0.45</code>), the system outputs <strong>Abstain</strong> instead of risking a false diagnosis.
-          </p>
-        </div>
-      </div>
+
+      <h4 style="margin-top:18px;">Stage 7: Detection Gate &amp; Confidence Margin Abstention</h4>
+      <p>
+        Finally, for every window (and recording summary), the model makes a disciplined, three-tier decision:
+      </p>
+      <ul>
+        <li><strong>If <code>det_score &le; 2.5</code>:</strong> Output <strong>Healthy / Undetected</strong> (no fault order stands 2.5&sigma; above healthy).</li>
+        <li><strong>Else if <code>p_top1 &minus; p_top2 &lt; margin_thr</code></strong> (e.g. <code>0.30</code> or <code>0.45</code>): Output <strong>Abstain</strong> (a fault is detected, but two classes are too close to call reliably).</li>
+        <li><strong>Else:</strong> Output the confident fault type: <strong>IR (1)</strong>, <strong>OR (2)</strong>, or <strong>Ball (3)</strong>.</li>
+      </ul>
     </div>
   </section>
 
@@ -653,6 +913,54 @@
           </tr>
         </tbody>
       </table>
+    </div>
+
+    <!-- CHART 4: CONFIDENCE GATING -->
+    <div class="chart-wrap">
+      <div class="chart-title">Confidence Margin Gating Trade-Off (<code>ens50_det</code>: Abstaining on Ambiguous Windows Boosts Reliability)</div>
+      <svg viewBox="0 0 860 220" width="100%" height="auto" role="img" aria-label="Confidence margin gating accuracy vs coverage">
+        <rect x="0" y="0" width="860" height="220" fill="#ffffff"/>
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="80" y1="170" x2="820" y2="170"/>
+          <line x1="80" y1="130" x2="820" y2="130"/>
+          <line x1="80" y1="90" x2="820" y2="90"/>
+          <line x1="80" y1="50" x2="820" y2="50"/>
+        </g>
+        <g font-size="11" fill="#64748b" text-anchor="end">
+          <text x="72" y="174">60%</text>
+          <text x="72" y="134">70%</text>
+          <text x="72" y="94">80%</text>
+          <text x="72" y="54">90%</text>
+        </g>
+        <!-- X positions: 150 (0.00), 350 (0.15), 550 (0.30), 750 (0.45) -->
+        <!-- Y scale: 60%=170, 90%=50 -> 4px per 1% -->
+        <!-- SC Acc: 73.82 (114.7), 76.76 (103.0), 77.97 (98.1), 79.39 (92.4) -->
+        <polyline points="150,114.7 350,103.0 550,98.1 750,92.4" fill="none" stroke="#2563eb" stroke-width="3"/>
+        <g fill="#2563eb" font-size="11" font-weight="700" text-anchor="middle">
+          <circle cx="150" cy="114.7" r="5"/><text x="150" y="103">73.8% (100% cov)</text>
+          <circle cx="350" cy="103.0" r="5"/><text x="350" y="91">76.8% (92.9% cov)</text>
+          <circle cx="550" cy="98.1"  r="5"/><text x="550" y="86">78.0% (85.0% cov)</text>
+          <circle cx="750" cy="92.4"  r="5"/><text x="750" y="80">79.4% (75.6% cov)</text>
+        </g>
+        <!-- CG Acc: 64.37 (152.5), 67.99 (138.0), 68.03 (137.9), 72.82 (118.7) -->
+        <polyline points="150,152.5 350,138.0 550,137.9 750,118.7" fill="none" stroke="#0d9488" stroke-width="3"/>
+        <g fill="#0d9488" font-size="11" font-weight="700" text-anchor="middle">
+          <circle cx="150" cy="152.5" r="5"/><text x="150" y="167">64.4% (100% cov)</text>
+          <circle cx="350" cy="138.0" r="5"/><text x="350" y="153">68.0% (92.8% cov)</text>
+          <circle cx="550" cy="137.9" r="5"/><text x="550" y="153">68.0% (85.3% cov)</text>
+          <circle cx="750" cy="118.7" r="5"/><text x="750" y="135">72.8% (77.3% cov)</text>
+        </g>
+        <g font-size="11.5" fill="#334155" text-anchor="middle">
+          <text x="150" y="196">margin &ge; 0.00</text>
+          <text x="350" y="196">margin &ge; 0.15</text>
+          <text x="550" y="196">margin &ge; 0.30</text>
+          <text x="750" y="196">margin &ge; 0.45</text>
+        </g>
+        <rect x="85" y="12" width="12" height="10" rx="2" fill="#2563eb"/>
+        <text x="102" y="21" font-size="11" fill="#334155">Same-Condition (SC)</text>
+        <rect x="240" y="12" width="12" height="10" rx="2" fill="#0d9488"/>
+        <text x="257" y="21" font-size="11" fill="#334155">Condition-Gap (CG)</text>
+      </svg>
     </div>
 
     <!-- CHART 3: PER-GROUP RESULTS -->
@@ -766,6 +1074,54 @@
         </tbody>
       </table>
     </div>
+
+    <!-- CHART 4: CONFIDENCE GATING -->
+    <div class="chart-wrap">
+      <div class="chart-title">Confidence Margin Gating Trade-Off (<code>ens50_det</code>: Abstaining on Ambiguous Windows Boosts Reliability)</div>
+      <svg viewBox="0 0 860 220" width="100%" height="auto" role="img" aria-label="Confidence margin gating accuracy vs coverage">
+        <rect x="0" y="0" width="860" height="220" fill="#ffffff"/>
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="80" y1="170" x2="820" y2="170"/>
+          <line x1="80" y1="130" x2="820" y2="130"/>
+          <line x1="80" y1="90" x2="820" y2="90"/>
+          <line x1="80" y1="50" x2="820" y2="50"/>
+        </g>
+        <g font-size="11" fill="#64748b" text-anchor="end">
+          <text x="72" y="174">60%</text>
+          <text x="72" y="134">70%</text>
+          <text x="72" y="94">80%</text>
+          <text x="72" y="54">90%</text>
+        </g>
+        <!-- X positions: 150 (0.00), 350 (0.15), 550 (0.30), 750 (0.45) -->
+        <!-- Y scale: 60%=170, 90%=50 -> 4px per 1% -->
+        <!-- SC Acc: 73.82 (114.7), 76.76 (103.0), 77.97 (98.1), 79.39 (92.4) -->
+        <polyline points="150,114.7 350,103.0 550,98.1 750,92.4" fill="none" stroke="#2563eb" stroke-width="3"/>
+        <g fill="#2563eb" font-size="11" font-weight="700" text-anchor="middle">
+          <circle cx="150" cy="114.7" r="5"/><text x="150" y="103">73.8% (100% cov)</text>
+          <circle cx="350" cy="103.0" r="5"/><text x="350" y="91">76.8% (92.9% cov)</text>
+          <circle cx="550" cy="98.1"  r="5"/><text x="550" y="86">78.0% (85.0% cov)</text>
+          <circle cx="750" cy="92.4"  r="5"/><text x="750" y="80">79.4% (75.6% cov)</text>
+        </g>
+        <!-- CG Acc: 64.37 (152.5), 67.99 (138.0), 68.03 (137.9), 72.82 (118.7) -->
+        <polyline points="150,152.5 350,138.0 550,137.9 750,118.7" fill="none" stroke="#0d9488" stroke-width="3"/>
+        <g fill="#0d9488" font-size="11" font-weight="700" text-anchor="middle">
+          <circle cx="150" cy="152.5" r="5"/><text x="150" y="167">64.4% (100% cov)</text>
+          <circle cx="350" cy="138.0" r="5"/><text x="350" y="153">68.0% (92.8% cov)</text>
+          <circle cx="550" cy="137.9" r="5"/><text x="550" y="153">68.0% (85.3% cov)</text>
+          <circle cx="750" cy="118.7" r="5"/><text x="750" y="135">72.8% (77.3% cov)</text>
+        </g>
+        <g font-size="11.5" fill="#334155" text-anchor="middle">
+          <text x="150" y="196">margin &ge; 0.00</text>
+          <text x="350" y="196">margin &ge; 0.15</text>
+          <text x="550" y="196">margin &ge; 0.30</text>
+          <text x="750" y="196">margin &ge; 0.45</text>
+        </g>
+        <rect x="85" y="12" width="12" height="10" rx="2" fill="#2563eb"/>
+        <text x="102" y="21" font-size="11" fill="#334155">Same-Condition (SC)</text>
+        <rect x="240" y="12" width="12" height="10" rx="2" fill="#0d9488"/>
+        <text x="257" y="21" font-size="11" fill="#334155">Condition-Gap (CG)</text>
+      </svg>
+    </div>
   </section>
 
   <!-- 5. PREVIOUS MODELS & WHAT WE LEARNED -->
@@ -826,6 +1182,54 @@
           </tr>
         </tbody>
       </table>
+    </div>
+
+    <!-- CHART 4: CONFIDENCE GATING -->
+    <div class="chart-wrap">
+      <div class="chart-title">Confidence Margin Gating Trade-Off (<code>ens50_det</code>: Abstaining on Ambiguous Windows Boosts Reliability)</div>
+      <svg viewBox="0 0 860 220" width="100%" height="auto" role="img" aria-label="Confidence margin gating accuracy vs coverage">
+        <rect x="0" y="0" width="860" height="220" fill="#ffffff"/>
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="80" y1="170" x2="820" y2="170"/>
+          <line x1="80" y1="130" x2="820" y2="130"/>
+          <line x1="80" y1="90" x2="820" y2="90"/>
+          <line x1="80" y1="50" x2="820" y2="50"/>
+        </g>
+        <g font-size="11" fill="#64748b" text-anchor="end">
+          <text x="72" y="174">60%</text>
+          <text x="72" y="134">70%</text>
+          <text x="72" y="94">80%</text>
+          <text x="72" y="54">90%</text>
+        </g>
+        <!-- X positions: 150 (0.00), 350 (0.15), 550 (0.30), 750 (0.45) -->
+        <!-- Y scale: 60%=170, 90%=50 -> 4px per 1% -->
+        <!-- SC Acc: 73.82 (114.7), 76.76 (103.0), 77.97 (98.1), 79.39 (92.4) -->
+        <polyline points="150,114.7 350,103.0 550,98.1 750,92.4" fill="none" stroke="#2563eb" stroke-width="3"/>
+        <g fill="#2563eb" font-size="11" font-weight="700" text-anchor="middle">
+          <circle cx="150" cy="114.7" r="5"/><text x="150" y="103">73.8% (100% cov)</text>
+          <circle cx="350" cy="103.0" r="5"/><text x="350" y="91">76.8% (92.9% cov)</text>
+          <circle cx="550" cy="98.1"  r="5"/><text x="550" y="86">78.0% (85.0% cov)</text>
+          <circle cx="750" cy="92.4"  r="5"/><text x="750" y="80">79.4% (75.6% cov)</text>
+        </g>
+        <!-- CG Acc: 64.37 (152.5), 67.99 (138.0), 68.03 (137.9), 72.82 (118.7) -->
+        <polyline points="150,152.5 350,138.0 550,137.9 750,118.7" fill="none" stroke="#0d9488" stroke-width="3"/>
+        <g fill="#0d9488" font-size="11" font-weight="700" text-anchor="middle">
+          <circle cx="150" cy="152.5" r="5"/><text x="150" y="167">64.4% (100% cov)</text>
+          <circle cx="350" cy="138.0" r="5"/><text x="350" y="153">68.0% (92.8% cov)</text>
+          <circle cx="550" cy="137.9" r="5"/><text x="550" y="153">68.0% (85.3% cov)</text>
+          <circle cx="750" cy="118.7" r="5"/><text x="750" y="135">72.8% (77.3% cov)</text>
+        </g>
+        <g font-size="11.5" fill="#334155" text-anchor="middle">
+          <text x="150" y="196">margin &ge; 0.00</text>
+          <text x="350" y="196">margin &ge; 0.15</text>
+          <text x="550" y="196">margin &ge; 0.30</text>
+          <text x="750" y="196">margin &ge; 0.45</text>
+        </g>
+        <rect x="85" y="12" width="12" height="10" rx="2" fill="#2563eb"/>
+        <text x="102" y="21" font-size="11" fill="#334155">Same-Condition (SC)</text>
+        <rect x="240" y="12" width="12" height="10" rx="2" fill="#0d9488"/>
+        <text x="257" y="21" font-size="11" fill="#334155">Condition-Gap (CG)</text>
+      </svg>
     </div>
 
     <div class="callout amber">
