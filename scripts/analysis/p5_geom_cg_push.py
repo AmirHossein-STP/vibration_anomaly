@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import sys
 import warnings
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -28,7 +29,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts" / "analysis"))
 
 from p4_baselines import reference_condition
-from p5_bank_parity import prepare_meta
+from p5_bank_parity import PARITY_MAP, prepare_meta
 from p5_geom_snr import GEOM_SETS
 from p5_geom_snr_mc import MC_CACHE, SC_CACHE
 from p5_geom_snr_v2 import compact_16_features
@@ -83,59 +84,38 @@ def center_bands(z_mb: np.ndarray) -> np.ndarray:
 def build_bank(raw_cache: dict, ch_mode: str, band_center: bool) -> pd.DataFrame:
     rows = []
     for ds, (df, X) in raw_cache.items():
+        wp_ds = PARITY_MAP.get(ds, ds)
+        grp = df["group"].iloc[0]
         for u, d in df.groupby("unit"):
             h, f = d[d.label == 0], d[(d.label >= 1) & (d.label <= 4)]
             if h.empty or f.empty:
                 continue
-            grp = d["group"].iloc[0]
-
-            # SC regime
-            for cond, fc in f.groupby("condition"):
-                hc = h[h.condition == cond]
-                if hc.empty:
-                    continue
-                ih = _cap(hc.index.to_numpy(), 80, 0)
-                ifc = _cap(fc.index.to_numpy(), 80, 0)
-                xh = X[ih]
-                mu = np.mean(xh, axis=0)
-                sd = np.maximum(np.std(xh, axis=0), 1e-4)
-                z_mb = agg_channels((X[ifc] - mu[None]) / sd[None], ch_mode)
-                z_h = agg_channels((xh - mu[None]) / sd[None], ch_mode)
-                if band_center:
-                    z_mb = center_bands(z_mb)
-                    z_h = center_bands(z_h)
-                feats, _, _ = compact_16_features(z_mb)
-                feats_h, _, _ = compact_16_features(z_h)
-                rows.append({
-                    "dataset": ds, "group": grp, "unit": u, "regime": "SC",
-                    "feats": feats, "feats_h": feats_h, "p_phys": phys_probs(z_mb),
-                    "labels": fc.loc[ifc, "label"].to_numpy(int),
-                    "rec_ids": fc.loc[ifc, "recording"].astype(str).to_numpy(),
-                })
-
-            # CG regime (lowest-speed healthy reference)
-            ref_cond = reference_condition(h)
-            hc = h[h.condition == ref_cond]
-            fc = f[f.condition != ref_cond]
-            if not hc.empty and not fc.empty:
-                ih = _cap(hc.index.to_numpy(), 80, 0)
-                ifc = _cap(fc.index.to_numpy(), 120, 0)
-                xh = X[ih]
-                mu = np.mean(xh, axis=0)
-                sd = np.maximum(np.std(xh, axis=0), 1e-4)
-                z_mb = agg_channels((X[ifc] - mu[None]) / sd[None], ch_mode)
-                z_h = agg_channels((xh - mu[None]) / sd[None], ch_mode)
-                if band_center:
-                    z_mb = center_bands(z_mb)
-                    z_h = center_bands(z_h)
-                feats, _, _ = compact_16_features(z_mb)
-                feats_h, _, _ = compact_16_features(z_h)
-                rows.append({
-                    "dataset": ds, "group": grp, "unit": u, "regime": "CG",
-                    "feats": feats, "feats_h": feats_h, "p_phys": phys_probs(z_mb),
-                    "labels": fc.loc[ifc, "label"].to_numpy(int),
-                    "rec_ids": fc.loc[ifc, "recording"].astype(str).to_numpy(),
-                })
+            R = reference_condition(wp_ds, h)
+            refR = _cap(h[h.condition.isin(R) & (h.half == 1)].index.to_numpy(), 80, 0)
+            for regime in ("SC", "CG"):
+                for cond in sorted(set(d.condition)):
+                    if regime == "CG" and cond in R and len(set(h.condition)) > 1:
+                        continue
+                    ih = _cap(h[(h.condition == cond) & (h.half == 1)].index.to_numpy(), 80, 0) if regime == "SC" else refR
+                    ifc = _cap(f[f.condition == cond].index.to_numpy(), 80, 0)
+                    if len(ih) < 9 or len(ifc) == 0:
+                        continue
+                    xh = X[ih]
+                    mu = np.mean(xh, axis=0)
+                    sd = np.maximum(np.std(xh, axis=0), 1e-4)
+                    z_mb = agg_channels((X[ifc] - mu[None]) / sd[None], ch_mode)
+                    z_h = agg_channels((xh - mu[None]) / sd[None], ch_mode)
+                    if band_center:
+                        z_mb = center_bands(z_mb)
+                        z_h = center_bands(z_h)
+                    feats, _, _ = compact_16_features(z_mb)
+                    feats_h, _, _ = compact_16_features(z_h)
+                    rows.append({
+                        "dataset": ds, "group": grp, "unit": u, "regime": regime,
+                        "feats": feats, "feats_h": feats_h, "p_phys": phys_probs(z_mb),
+                        "labels": f.loc[ifc, "label"].to_numpy(int),
+                        "rec_ids": f.loc[ifc, "recording"].astype(str).to_numpy(),
+                    })
     return pd.DataFrame(rows)
 
 
@@ -235,6 +215,13 @@ def eval_logo(bank: pd.DataFrame, tag: str, gate_analysis: bool = False) -> tupl
     return pd.DataFrame(rows), gate_rows
 
 
+def _run_cfg(args: tuple) -> tuple[pd.DataFrame, list[dict]]:
+    torch.set_num_threads(2)
+    raw_cache, tag, ch_mode, bctr = args
+    bank = build_bank(raw_cache, ch_mode, bctr)
+    return eval_logo(bank, tag, gate_analysis=True)
+
+
 def main() -> None:
     all_sets = list(dict.fromkeys(list(GEOM_SETS) + ["saarland_hr_full"]))
     raw_cache = {}
@@ -255,18 +242,16 @@ def main() -> None:
 
     configs = [
         ("median_raw", "median", False),
-        ("top2_raw", "top2", False),
-        ("mean_raw", "mean", False),
         ("median_bctr", "median", True),
+        ("top2_raw", "top2", False),
         ("top2_bctr", "top2", True),
     ]
     all_dfs = []
     all_gates = []
-    for tag, ch_mode, bctr in configs:
-        bank = build_bank(raw_cache, ch_mode, bctr)
-        df_res, g_res = eval_logo(bank, tag, gate_analysis=(tag in ("median_raw", "top2_bctr", "median_bctr")))
-        all_dfs.append(df_res)
-        all_gates.extend(g_res)
+    with ProcessPoolExecutor(max_workers=4) as ex:
+        for df_res, g_res in ex.map(_run_cfg, [(raw_cache, t, m, b) for t, m, b in configs]):
+            all_dfs.append(df_res)
+            all_gates.extend(g_res)
 
     res = pd.concat(all_dfs, ignore_index=True)
     out_dir = ROOT / "outputs" / "p5" / "wp32_geom_snr"
