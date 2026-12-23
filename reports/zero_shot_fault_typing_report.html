@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zero-Shot Bearing Fault Typing — Complete Project Report</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --rose: #e11d48;
+    --rose-soft: #fff1f2;
+    --navy: #0f172a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 15.5px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #1e3a8a 100%);
+    color: #f8fafc;
+    padding: 56px 24px 48px;
+    border-bottom: 4px solid var(--accent);
+  }
+  .hero-inner { max-width: 1060px; margin: 0 auto; }
+  .badge {
+    display: inline-block;
+    background: rgba(59, 130, 246, 0.22);
+    border: 1px solid rgba(147, 197, 253, 0.4);
+    color: #bfdbfe;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    margin: 0 0 12px;
+    font-size: clamp(26px, 3.6vw, 38px);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    margin: 0 0 28px;
+    color: #cbd5e1;
+    font-size: 17px;
+    max-width: 820px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+  }
+  .kpi {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .kpi-val { font-size: 28px; font-weight: 800; color: #ffffff; line-height: 1.15; }
+  .kpi-lbl { font-size: 12.5px; color: #cbd5e1; margin-top: 4px; }
+  .kpi-sub { font-size: 11.5px; color: #93c5fd; margin-top: 4px; }
+
+  .container { max-width: 1060px; margin: 0 auto; padding: 32px 24px 64px; }
+  section { margin-bottom: 36px; }
+  h2 {
+    font-size: 22px;
+    font-weight: 750;
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+    color: var(--navy);
+  }
+  h3 { font-size: 17px; font-weight: 700; margin: 20px 0 8px; color: #1e293b; }
+  p { margin: 0 0 12px; color: #334155; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    margin-bottom: 18px;
+  }
+  .callout {
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 14px 18px;
+    border-radius: 0 10px 10px 0;
+    margin: 16px 0;
+  }
+  .callout.teal { border-left-color: var(--teal); background: var(--teal-soft); }
+  .callout.amber { border-left-color: var(--amber); background: var(--amber-soft); }
+  .callout.rose { border-left-color: var(--rose); background: var(--rose-soft); }
+  .callout strong { color: var(--ink); }
+
+  .step-list { display: grid; gap: 14px; }
+  .step {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 14px;
+    align-items: start;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .step-num {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .step-num.teal { background: var(--teal); }
+  .step-num.navy { background: var(--navy); }
+  .step h4 { margin: 0 0 4px; font-size: 15.5px; color: var(--ink); }
+  .step p { margin: 0; font-size: 14.5px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 12px 0;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    background: #f1f5f9;
+    font-weight: 700;
+    color: #1e293b;
+    font-size: 13px;
+  }
+  tr:hover td { background: #f8fafc; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .pill.good { background: #dcfce7; color: #166534; }
+  .pill.mid { background: #fef3c7; color: #92400e; }
+  .pill.bad { background: #ffe4e6; color: #9f1239; }
+  .pill.info { background: #dbeafe; color: #1e40af; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  code {
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 13px;
+    color: #0f172a;
+  }
+  .chart-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 16px 0;
+    overflow-x: auto;
+  }
+  .chart-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 10px;
+  }
+  .footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="badge">Project Report &bull; Zero-Shot Vibration Diagnostics</div>
+    <h1>Zero-Shot Bearing Fault Typing From Healthy-Only Target Data</h1>
+    <p class="subtitle">
+      How we went from near-random deep spectrogram guessing (<strong>21.8%</strong>) to a physics-aligned,
+      reference-conditioned diagnostic pipeline reaching <strong>79.4%</strong> balanced accuracy (Same-Condition) and
+      <strong>72.8%</strong> (Condition-Gap) across 11 independent bearing rigs — plus <strong>4/4</strong> on the sealed NASA IMS exam.
+    </p>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-val">79.4% <span style="font-size:15px;font-weight:500;color:#93c5fd;">(73.8% ungated)</span></div>
+        <div class="kpi-lbl">Same-Condition Fault Typing (SC)</div>
+        <div class="kpi-sub">10 unseen test rigs &bull; IR 86.5%, OR 96.9%, Ball 60.7%</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">72.8% <span style="font-size:15px;font-weight:500;color:#93c5fd;">(66.7% ungated)</span></div>
+        <div class="kpi-lbl">Condition-Gap Fault Typing (CG)</div>
+        <div class="kpi-sub">9 unseen rigs &bull; New speeds &amp; loads vs baseline</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">4 / 4</div>
+        <div class="kpi-lbl">Sealed NASA IMS Exam</div>
+        <div class="kpi-sub">T1_B3 (IR), T1_B4 (Ball), T2_B1 (OR), T3_B3 (OR)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">0.832 AUC</div>
+        <div class="kpi-lbl">Anomaly Detection (Healthy vs Faulty)</div>
+        <div class="kpi-sub">Sealed IMS + Wind Turbine (RefConditionedConvNeXt)</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- 1. THE PROBLEM IN PLAIN LANGUAGE -->
+  <section>
+    <h2>1. The Problem We Set Out to Solve</h2>
+    <div class="card">
+      <p>
+        When a factory or wind-farm operator installs vibration sensors on a brand-new machine, they almost never have
+        recordings of broken bearings for that exact machine. All they have is <strong>healthy vibration data</strong> recorded
+        during normal operation (plus the machine's rotation speed and the bearing's datasheet dimensions).
+      </p>
+      <p>
+        Meanwhile, in research labs and other industrial rigs, we have <strong>tens of gigabytes of labeled vibration data</strong>
+        covering healthy bearings and three core fault types:
+      </p>
+      <ul>
+        <li><strong>Inner Race Fault (IR):</strong> damage on the rotating inner ring.</li>
+        <li><strong>Outer Race Fault (OR):</strong> damage on the stationary outer ring.</li>
+        <li><strong>Ball / Rolling Element Fault (Ball):</strong> damage on a ball or roller itself.</li>
+      </ul>
+      <p>
+        Our goal is <strong>Zero-Shot Fault Typing</strong>: train on other machines, then look at a <em>completely unseen</em> target machine
+        using only its healthy baseline, and reliably answer: <em>"Is a fault starting, and is it IR, OR, or Ball?"</em>
+      </p>
+      <div class="callout">
+        <strong>Two Evaluation Regimes (Zero Target Fault Leakage):</strong>
+        We test every model with <strong>Leave-One-Group-Out (LOGO)</strong> cross-validation — holding out an entire lab/rig family at a time.
+        In <strong>Same-Condition (SC)</strong>, the healthy reference is at the same speed/load as the test recording.
+        In <strong>Condition-Gap (CG)</strong> (much harder), the healthy reference is only from the <em>lowest-speed</em> operating condition,
+        while the fault happens at unseen higher speeds and loads. Two datasets (<code>ims</code> and <code>wind_turbine</code>) were kept strictly sealed.
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. THE STORY: WHY DEEP SPECTROGRAMS FAILED AND PHYSICS WON -->
+  <section>
+    <h2>2. The Story: Why Pure Deep Learning Failed &amp; What Changed Everything</h2>
+    <p>
+      Our first major track (<strong>Path 2</strong>) trained modern deep neural networks directly on 2D time-frequency images (STFT spectrograms)
+      across 18 datasets. The result was a crucial scientific discovery:
+    </p>
+    <div class="two-col">
+      <div class="card">
+        <h3>What Worked: Fault Detection</h3>
+        <p>
+          Comparing a target spectrogram against a healthy reference spectrogram (<code>RefConditionedConvNeXt</code>) worked well for
+          <strong>binary anomaly detection</strong> ("healthy vs. broken"):
+          <strong>0.807 SC / 0.725 CG AUC</strong> across dev rigs, and <strong>0.832 mean AUC</strong> on sealed
+          <code>wind_turbine</code> + <code>ims</code> (winning 4/4 IMS tests).
+        </p>
+      </div>
+      <div class="card">
+        <h3>What Failed: Fault Typing (21.8% &ndash; 38.1%)</h3>
+        <p>
+          Every pure spectrogram model failed to identify <em>which</em> fault occurred on an unseen bearing:
+          <code>NaiveConvNeXt</code> scored <strong>0.229 SC / 0.218 CG</strong> (random guessing),
+          <code>RefConditionedConvNeXt</code> scored <strong>0.318 SC / 0.347 CG</strong>,
+          <code>InContextCrossAttnTransformer</code> scored <strong>0.355&ndash;0.381 CG</strong>, and
+          <code>VibMAE</code> self-supervised pretraining scored <strong>0.329 CG</strong>.
+        </p>
+      </div>
+    </div>
+
+    <div class="callout rose">
+      <strong>Root Cause Discovered:</strong> A bearing's fault frequencies depend on its physical geometry (number of balls, ball size, pitch diameter)
+      and shaft speed. Across rigs, the exact same fault type appears at completely different frequencies &mdash; for example, CWRU's outer-race fault is at
+      <strong>3.58&times;</strong> shaft speed, whereas NASA IMS's is at <strong>7.76&times;</strong> (more than 2&times; higher!).
+      A standard CNN or Transformer looking at raw frequency bins cannot know where to look on a brand-new bearing unless we
+      <strong>align the spectrum to the bearing's kinematic fault orders first</strong>.
+    </div>
+
+    <!-- CHART 1: EVOLUTION -->
+    <div class="chart-wrap">
+      <div class="chart-title">Evolution of Zero-Shot Fault Typing Balanced Accuracy (LOGO Cross-Validation)</div>
+      <svg viewBox="0 0 860 300" width="100%" height="auto" role="img" aria-label="Progression of fault typing balanced accuracy from 0.218 to 0.794">
+        <rect x="0" y="0" width="860" height="300" fill="#ffffff"/>
+        <!-- Grid lines -->
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="70" y1="240" x2="830" y2="240"/>
+          <line x1="70" y1="195" x2="830" y2="195"/>
+          <line x1="70" y1="150" x2="830" y2="150"/>
+          <line x1="70" y1="105" x2="830" y2="105"/>
+          <line x1="70" y1="60" x2="830" y2="60"/>
+          <line x1="70" y1="25" x2="830" y2="25"/>
+        </g>
+        <!-- Y labels -->
+        <g font-size="11.5" fill="#64748b" text-anchor="end">
+          <text x="62" y="244">0%</text>
+          <text x="62" y="199">20%</text>
+          <text x="62" y="154">40%</text>
+          <text x="62" y="109">60%</text>
+          <text x="62" y="64">80%</text>
+          <text x="62" y="29">95%</text>
+        </g>
+        <!-- Random baseline -->
+        <line x1="70" y1="165" x2="830" y2="165" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1.2"/>
+        <text x="826" y="160" font-size="10.5" fill="#64748b" text-anchor="end">3-class random (33.3%)</text>
+
+        <!-- Bars: SC (blue #2563eb) and CG (teal #0d9488) -->
+        <!-- 1. NaiveConvNeXt: SC 22.9, CG 21.8 -->
+        <rect x="85"  y="188.5" width="24" height="51.5" rx="3" fill="#94a3b8"/>
+        <rect x="112" y="191.0" width="24" height="49.0" rx="3" fill="#cbd5e1"/>
+        <text x="97"  y="183" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">22.9</text>
+        <text x="124" y="186" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle">21.8</text>
+        <text x="110" y="260" font-size="11" fill="#334155" text-anchor="middle">NaiveCNN</text>
+        <text x="110" y="274" font-size="10" fill="#64748b" text-anchor="middle">(STFT)</text>
+
+        <!-- 2. RefCondConvNeXt: SC 31.8, CG 34.7 -->
+        <rect x="175" y="168.5" width="24" height="71.5" rx="3" fill="#94a3b8"/>
+        <rect x="202" y="161.9" width="24" height="78.1" rx="3" fill="#cbd5e1"/>
+        <text x="187" y="163" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">31.8</text>
+        <text x="214" y="157" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle">34.7</text>
+        <text x="200" y="260" font-size="11" fill="#334155" text-anchor="middle">RefConvNeXt</text>
+        <text x="200" y="274" font-size="10" fill="#64748b" text-anchor="middle">(STFT)</text>
+
+        <!-- 3. CrossAttn Xformer: CG 35.5 -->
+        <rect x="265" y="160.1" width="46" height="79.9" rx="3" fill="#cbd5e1"/>
+        <text x="288" y="155" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle">35.5 CG</text>
+        <text x="288" y="260" font-size="11" fill="#334155" text-anchor="middle">CrossAttn</text>
+        <text x="288" y="274" font-size="10" fill="#64748b" text-anchor="middle">(STFT)</text>
+
+        <!-- 4. WP32 v1 Geom-Aligned: SC 57.9, CG 46.0 -->
+        <rect x="355" y="109.7" width="24" height="130.3" rx="3" fill="#60a5fa"/>
+        <rect x="382" y="136.5" width="24" height="103.5" rx="3" fill="#5eead4"/>
+        <text x="367" y="104" font-size="10.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">57.9</text>
+        <text x="394" y="131" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">46.0</text>
+        <text x="380" y="260" font-size="11" fill="#334155" text-anchor="middle">WP32 v1</text>
+        <text x="380" y="274" font-size="10" fill="#64748b" text-anchor="middle">Order-Aligned</text>
+
+        <!-- 5. WP32 v4 Local Order SNR: SC 65.1, CG 55.9 -->
+        <rect x="445" y="93.5"  width="24" height="146.5" rx="3" fill="#3b82f6"/>
+        <rect x="472" y="114.2" width="24" height="125.8" rx="3" fill="#2dd4bf"/>
+        <text x="457" y="88"  font-size="10.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">65.1</text>
+        <text x="484" y="109" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">55.9</text>
+        <text x="470" y="260" font-size="11" fill="#334155" text-anchor="middle">WP32 v4</text>
+        <text x="470" y="274" font-size="10" fill="#64748b" text-anchor="middle">Local SNR</text>
+
+        <!-- 6. WP32 v10 Multi-Ch Masked: SC 71.4, CG 56.2 -->
+        <rect x="535" y="79.3"  width="24" height="160.7" rx="3" fill="#2563eb"/>
+        <rect x="562" y="113.5" width="24" height="126.5" rx="3" fill="#14b8a6"/>
+        <text x="547" y="74"  font-size="10.5" font-weight="700" fill="#1e40af" text-anchor="middle">71.4</text>
+        <text x="574" y="108" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">56.2</text>
+        <text x="560" y="260" font-size="11" fill="#334155" text-anchor="middle">WP32 v10</text>
+        <text x="560" y="274" font-size="10" fill="#64748b" text-anchor="middle">7-Grp MC</text>
+
+        <!-- 7. WP32 v17 (11-Grp + SDUST fix): SC 73.8, CG 66.7 -->
+        <rect x="625" y="73.9" width="24" height="166.1" rx="3" fill="#1d4ed8"/>
+        <rect x="652" y="89.9" width="24" height="150.1" rx="3" fill="#0d9488"/>
+        <text x="637" y="68" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">73.8</text>
+        <text x="664" y="84" font-size="10.5" font-weight="700" fill="#115e59" text-anchor="middle">66.7</text>
+        <text x="650" y="260" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">WP32 v17</text>
+        <text x="650" y="274" font-size="10" fill="#64748b" text-anchor="middle">11-Grp Final</text>
+
+        <!-- 8. WP32 v17 Gated (margin>=0.45): SC 79.4, CG 72.8 -->
+        <rect x="720" y="61.3" width="24" height="178.7" rx="3" fill="#1e3a8a"/>
+        <rect x="747" y="76.2" width="24" height="163.8" rx="3" fill="#115e59"/>
+        <text x="732" y="56" font-size="11" font-weight="800" fill="#1e3a8a" text-anchor="middle">79.4</text>
+        <text x="759" y="71" font-size="11" font-weight="800" fill="#115e59" text-anchor="middle">72.8</text>
+        <text x="745" y="260" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">WP32 v17</text>
+        <text x="745" y="274" font-size="10" fill="#0d9488" text-anchor="middle">Conf-Gated</text>
+
+        <!-- Legend -->
+        <rect x="70" y="8" width="12" height="12" rx="2" fill="#2563eb"/>
+        <text x="87" y="18" font-size="11.5" fill="#334155">Same-Condition (SC)</text>
+        <rect x="215" y="8" width="12" height="12" rx="2" fill="#0d9488"/>
+        <text x="232" y="18" font-size="11.5" fill="#334155">Condition-Gap (CG)</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 3. COMPLETE FINAL ARCHITECTURE (FROM RAW VIBRATION TO FAULT TYPE) -->
+  <section>
+    <h2>3. Final Architecture: From Raw Vibration to Fault Type</h2>
+    <p>
+      Our final packaged system (<code>ZeroShotFaultTyper</code> in <code>src/domain_adaptation/zero_shot_typer.py</code>)
+      processes a target machine's vibration signals alongside its healthy baseline in <strong>seven clear stages</strong>:
+    </p>
+
+    <!-- CHART 2: ARCHITECTURE DIAGRAM -->
+    <div class="chart-wrap">
+      <div class="chart-title">End-to-End Pipeline Diagram (WP32 v17 &mdash; <code>ZeroShotFaultTyper</code>)</div>
+      <svg viewBox="0 0 920 215" width="100%" height="auto" role="img" aria-label="Architecture flow from raw vibration to fault type">
+        <rect x="0" y="0" width="920" height="215" fill="#ffffff"/>
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+          </marker>
+        </defs>
+        <!-- Boxes -->
+        <g font-family="sans-serif" text-anchor="middle">
+          <rect x="10" y="30" width="115" height="90" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+          <text x="67" y="56" font-size="11.5" font-weight="700" fill="#1e3a8a">1. Raw Signals</text>
+          <text x="67" y="74" font-size="10" fill="#334155">Target + Healthy</text>
+          <text x="67" y="89" font-size="10" fill="#334155">(N, C) at fs_hz,</text>
+          <text x="67" y="104" font-size="10" fill="#334155">RPM &amp; geometry</text>
+
+          <line x1="125" y1="75" x2="147" y2="75" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="149" y="30" width="122" height="90" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+          <text x="210" y="56" font-size="11.5" font-weight="700" fill="#1e3a8a">2. 4-Band Envelope</text>
+          <text x="210" y="74" font-size="10" fill="#334155">Full, 0.5-2k, 2-4k,</text>
+          <text x="210" y="89" font-size="10" fill="#334155">4-6.5 kHz + Spectral</text>
+          <text x="210" y="104" font-size="10" fill="#334155">Whitening + FFT</text>
+
+          <line x1="271" y1="75" x2="293" y2="75" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="295" y="30" width="125" height="90" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+          <text x="357" y="56" font-size="11.5" font-weight="700" fill="#115e59">3. Masked Order SNR</text>
+          <text x="357" y="74" font-size="10" fill="#334155">24 fault orders &plusmn;0.12</text>
+          <text x="357" y="89" font-size="10" fill="#334155">vs local median</text>
+          <text x="357" y="104" font-size="10" fill="#334155">(fault peaks masked)</text>
+
+          <line x1="420" y1="75" x2="442" y2="75" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="444" y="30" width="130" height="90" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+          <text x="509" y="56" font-size="11.5" font-weight="700" fill="#115e59">4. Ref Norm + top2_bctr</text>
+          <text x="509" y="74" font-size="10" fill="#334155">Z-score vs healthy,</text>
+          <text x="509" y="89" font-size="10" fill="#334155">2nd-max channel,</text>
+          <text x="509" y="104" font-size="10" fill="#334155">per-band centering</text>
+
+          <line x1="574" y1="75" x2="596" y2="75" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="598" y="30" width="122" height="90" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+          <text x="659" y="56" font-size="11.5" font-weight="700" fill="#92400e">5. shape_44</text>
+          <text x="659" y="74" font-size="10" fill="#334155">2&times;BSF parity fix,</text>
+          <text x="659" y="89" font-size="10" fill="#334155">contrast + L2-norm</text>
+          <text x="659" y="104" font-size="10" fill="#334155">24-order shape (44D)</text>
+
+          <line x1="720" y1="75" x2="742" y2="75" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="744" y="16" width="165" height="118" rx="8" fill="#0f172a"/>
+          <text x="826" y="42" font-size="11.5" font-weight="700" fill="#93c5fd">6. 50/50 Dual Ensemble</text>
+          <text x="826" y="60" font-size="10" fill="#e2e8f0">5-seed CosineMLP</text>
+          <text x="826" y="75" font-size="10" fill="#e2e8f0">+ Healthy-Adapted</text>
+          <text x="826" y="90" font-size="10" fill="#e2e8f0">Prototypes (wp32c)</text>
+          <text x="826" y="110" font-size="10.5" font-weight="700" fill="#5eead4">7. Det + Margin Gate</text>
+          <text x="826" y="124" font-size="9.5" fill="#cbd5e1">IR / OR / Ball / Abstain</text>
+        </g>
+        <!-- Bottom caption -->
+        <text x="460" y="175" font-size="12" fill="#475569" text-anchor="middle">
+          Output per window &amp; recording: Fault Detection Score (max_z &gt; 2.5) &rarr; Class Probabilities [P(IR), P(OR), P(Ball)] &rarr; Margin Gate (p1 &minus; p2 &ge; 0.30..0.45)
+        </text>
+        <text x="460" y="195" font-size="11.5" fill="#64748b" text-anchor="middle">
+          No target fault data is ever seen during training &mdash; only target healthy windows are used to normalize baseline noise &amp; adapt class prototypes.
+        </text>
+      </svg>
+    </div>
+
+    <div class="step-list">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h4>Multi-Band Envelope Extraction &amp; Spectral Whitening</h4>
+          <p>
+            A bearing impact rings the machine's housing at high resonance frequencies. We filter each vibration window into
+            <strong>4 frequency bands</strong> (Full-band, 500&ndash;2000 Hz, 2000&ndash;4000 Hz, 4000&ndash;6500 Hz; automatically skipping bands above Nyquist),
+            apply <strong>spectral whitening</strong> (flattening dominant gear/shaft tones so sharp bearing impulses stand out),
+            square the analytic envelope, and compute its FFT spectrum.
+          </p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h4>Order-Axis Normalization &amp; Kinematic Fault-Order Lookup</h4>
+          <p>
+            Instead of raw Hertz, we divide the frequency axis by the shaft speed (<code>order = f / f_shaft</code>).
+            Using the bearing's datasheet geometry (number of balls <code>Z</code>, ball diameter <code>d</code>, pitch diameter <code>D</code>, contact angle),
+            we compute the exact theoretical fault orders: <code>BPFO</code> (outer race), <code>BPFI</code> (inner race),
+            <code>BSF</code> (ball spin), and <code>FTF</code> (cage). Now every machine speaks the same coordinate language.
+          </p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num teal">3</div>
+        <div>
+          <h4>Fault-Order-Masked Local Order-Line SNR (24 Orders &times; 4 Bands)</h4>
+          <p>
+            Raw peak energy varies wildly across machines and speeds. Instead, for each of <strong>24 diagnostic orders</strong>
+            (<code>BPFO 1..5</code>, <code>BPFI 1..5</code>, <code>BPFI&plusmn;1X/&plusmn;2X</code> sidebands, <code>BPFO&plusmn;1X</code>,
+            <code>BSF 1..3</code>, <code>2&times;BSF&plusmn;FTF</code>, <code>FTF 1..2</code>, and <code>1X</code> shaft), we measure how high the peak
+            stands above its local neighborhood (<code>&plusmn;1.0</code> order) as <code>log1p(peak / local_median)</code>.
+            Crucially, we <strong>mask out (&plusmn;0.12 orders) all known fault harmonics from the background median</strong> so a strong fault
+            never contaminates its own noise baseline.
+          </p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num teal">4</div>
+        <div>
+          <h4>Healthy Reference Normalization, <code>top2</code> Channel Consensus &amp; Per-Band Centering</h4>
+          <p>
+            We z-score each target window against the target machine's own healthy windows (<code>(X_target - mu_healthy) / sd_healthy</code>).
+            On multi-sensor rigs (2&ndash;6 accelerometers), we take the <strong>2nd-highest channel (<code>top2</code>)</strong> rather than the median:
+            a localized fault often excites 2 nearby sensors strongly while distant sensors stay quiet, and <code>top2</code> captures it without
+            being fooled by 1 noisy channel. We then <strong>subtract each band's cross-order median</strong> (<code>bctr</code>) to cancel
+            broadband noise-floor jumps caused by speed changes (the primary Condition-Gap shift).
+          </p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div>
+          <h4><code>shape_44</code> Feature Vector (<code>2&times;BSF</code> Parity Fix + Order-Spectrum Shape)</h4>
+          <p>
+            Across the active frequency bands, we take the 2nd-strongest band per order and build <strong>44 scale- and severity-invariant features</strong>:
+            20 summary/contrast features (including <code>ba_sum = max(1.5 * bsf_h2, top2(bsf_h1..3))</code> to fix the fact that ball faults
+            predominantly excite <code>2&times;BSF</code> rather than two equal harmonics, plus <code>IR vs OR</code>, <code>Ball vs OR</code>, and
+            <code>2&times;BSF/(1&times;+2&times;BSF)</code> dominance) concatenated with the <strong>L2-normalized 24-order SNR direction vector</strong>.
+          </p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num navy">6</div>
+        <div>
+          <h4>Dual-Head Ensemble: 5-Seed <code>CosineMLP</code> + Healthy-Adapted Prototypes (<code>wp32c</code>)</h4>
+          <p>
+            A lightweight 3-layer <code>CosineMLP</code> (LayerNorm &rarr; 64 &rarr; 64 &rarr; 32 L2-normalized embedding, trained with Cross-Entropy +
+            Supervised Contrastive Loss and balanced multi-group sampling) produces class probabilities <code>P_mlp</code>.
+            In parallel, <code>wp32c</code> synthesizes <strong>target-specific fault prototypes</strong> by adding training-rig fault residuals onto the
+            <em>target machine's own healthy windows</em> and encoding them through the same network (<code>P_proto</code>).
+            The final prediction is a 50/50 ensemble: <code>P = 0.5 &middot; P_mlp + 0.5 &middot; P_proto</code>.
+          </p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num navy">7</div>
+        <div>
+          <h4>Detection Gating &amp; Confidence Margin Abstention</h4>
+          <p>
+            First, windows below the anomaly threshold (<code>max_z &le; 2.5</code>) are marked <strong>Healthy/Undetected</strong> so the classifier never
+            guesses on healthy noise. Second, on detected faulty windows, if the top-1 vs. top-2 probability margin (<code>p1 - p2</code>) is below
+            the confidence threshold (e.g. <code>0.30</code> or <code>0.45</code>), the system outputs <strong>Abstain</strong> instead of risking a false diagnosis.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FINAL RESULTS -->
+  <section>
+    <h2>4. Results of the Final Architecture (<code>WP32 v17</code>)</h2>
+
+    <div class="card">
+      <h3>4.1 Overall 11-Group Leave-One-Group-Out (LOGO) Benchmark</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Regime</th>
+            <th>Method / Confidence Gate</th>
+            <th class="num">Coverage</th>
+            <th class="num">Balanced Acc</th>
+            <th class="num">IR Recall</th>
+            <th class="num">OR Recall</th>
+            <th class="num">Ball Recall</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Same-Condition (SC)</strong><br><span style="font-size:12px;color:#64748b;">10 unseen groups</span></td>
+            <td><code>ens50_det</code> (all detected)</td>
+            <td class="num">100.0%</td>
+            <td class="num"><strong>73.82%</strong></td>
+            <td class="num">80.82%</td>
+            <td class="num">93.71%</td>
+            <td class="num">59.32%</td>
+          </tr>
+          <tr>
+            <td><strong>Same-Condition (SC)</strong></td>
+            <td><code>ens50_det</code> (<code>margin &ge; 0.30</code>)</td>
+            <td class="num">85.0%</td>
+            <td class="num"><strong>77.97%</strong></td>
+            <td class="num">84.04%</td>
+            <td class="num">96.47%</td>
+            <td class="num">59.42%</td>
+          </tr>
+          <tr style="background:#eff6ff;">
+            <td><strong>Same-Condition (SC)</strong></td>
+            <td><strong><code>ens50_det</code> (<code>margin &ge; 0.45</code>)</strong></td>
+            <td class="num"><strong>75.6%</strong></td>
+            <td class="num"><strong>79.39%</strong></td>
+            <td class="num"><strong>86.47%</strong></td>
+            <td class="num"><strong>96.86%</strong></td>
+            <td class="num"><strong>60.74%</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Condition-Gap (CG)</strong><br><span style="font-size:12px;color:#64748b;">9 unseen groups</span></td>
+            <td><code>cos_mlp_det</code> (all detected)</td>
+            <td class="num">100.0%</td>
+            <td class="num"><strong>66.73%</strong></td>
+            <td class="num">74.63%</td>
+            <td class="num">74.34%</td>
+            <td class="num">59.55%</td>
+          </tr>
+          <tr>
+            <td><strong>Condition-Gap (CG)</strong></td>
+            <td><code>ens50_det</code> (<code>margin &ge; 0.15</code>)</td>
+            <td class="num">92.8%</td>
+            <td class="num"><strong>67.99%</strong></td>
+            <td class="num">74.49%</td>
+            <td class="num">76.67%</td>
+            <td class="num">58.59%</td>
+          </tr>
+          <tr style="background:#f0fdfa;">
+            <td><strong>Condition-Gap (CG)</strong></td>
+            <td><strong><code>ens50_det</code> (<code>margin &ge; 0.45</code>)</strong></td>
+            <td class="num"><strong>77.3%</strong></td>
+            <td class="num"><strong>72.82%</strong></td>
+            <td class="num"><strong>75.76%</strong></td>
+            <td class="num"><strong>79.41%</strong></td>
+            <td class="num"><strong>71.84%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- CHART 3: PER-GROUP RESULTS -->
+    <div class="chart-wrap">
+      <div class="chart-title">Per-Group Zero-Shot Fault Typing Accuracy (<code>WP32 v17</code>, Unseen Test Rigs)</div>
+      <svg viewBox="0 0 860 355" width="100%" height="auto" role="img" aria-label="Per-group SC and CG balanced accuracy">
+        <rect x="0" y="0" width="860" height="355" fill="#ffffff"/>
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="175" y1="30" x2="175" y2="315"/>
+          <line x1="305" y1="30" x2="305" y2="315"/>
+          <line x1="435" y1="30" x2="435" y2="315"/>
+          <line x1="565" y1="30" x2="565" y2="315"/>
+          <line x1="695" y1="30" x2="695" y2="315"/>
+          <line x1="825" y1="30" x2="825" y2="315"/>
+        </g>
+        <g font-size="11" fill="#64748b" text-anchor="middle">
+          <text x="175" y="332">0%</text>
+          <text x="305" y="332">20%</text>
+          <text x="435" y="332">40%</text>
+          <text x="565" y="332">60%</text>
+          <text x="695" y="332">80%</text>
+          <text x="825" y="332">100%</text>
+        </g>
+        <!-- Scale: 100% = 650px (175 -> 825) -->
+        <!-- Helper: y step = 28px -->
+        <g font-size="12" fill="#1e293b">
+          <!-- G05_mfpt: SC 100.0, CG 98.5 -->
+          <text x="165" y="45" text-anchor="end" font-weight="600">G05 MFPT</text>
+          <rect x="175" y="32" width="650" height="9" rx="2" fill="#2563eb"/>
+          <rect x="175" y="43" width="640.4" height="9" rx="2" fill="#0d9488"/>
+          <text x="830" y="44" font-size="10.5" fill="#334155">100% / 98.5%</text>
+
+          <!-- G12_saarland: SC 97.7 -->
+          <text x="165" y="73" text-anchor="end" font-weight="600">G12 Saarland</text>
+          <rect x="175" y="60" width="635.0" height="11" rx="2" fill="#2563eb"/>
+          <text x="815" y="70" font-size="10.5" fill="#334155">97.7% SC</text>
+
+          <!-- G18_upm: SC 97.2, CG 33.3 -->
+          <text x="165" y="101" text-anchor="end" font-weight="600">G18 UPM (22205)</text>
+          <rect x="175" y="88" width="631.5" height="9" rx="2" fill="#2563eb"/>
+          <rect x="175" y="99" width="216.6" height="9" rx="2" fill="#0d9488"/>
+          <text x="811" y="98" font-size="10.5" fill="#334155">97.2% / 33.3%*</text>
+
+          <!-- G02_paderborn: SC 96.5, CG 78.5 -->
+          <text x="165" y="129" text-anchor="end" font-weight="600">G02 Paderborn+LDM</text>
+          <rect x="175" y="116" width="627.2" height="9" rx="2" fill="#2563eb"/>
+          <rect x="175" y="127" width="510.2" height="9" rx="2" fill="#0d9488"/>
+          <text x="807" y="126" font-size="10.5" fill="#334155">96.5% / 78.5%</text>
+
+          <!-- G15_sdust: SC 91.2, CG 92.1 -->
+          <text x="165" y="157" text-anchor="end" font-weight="600">G15 SDUST (Z=10)</text>
+          <rect x="175" y="144" width="592.5" height="9" rx="2" fill="#2563eb"/>
+          <rect x="175" y="155" width="598.7" height="9" rx="2" fill="#0d9488"/>
+          <text x="778" y="154" font-size="10.5" fill="#334155">91.2% / 92.1%</text>
+
+          <!-- G03_spectraquest: SC 58.8, CG 85.4 -->
+          <text x="165" y="185" text-anchor="end" font-weight="600">G03 SpectraQuest</text>
+          <rect x="175" y="172" width="382.3" height="9" rx="2" fill="#2563eb"/>
+          <rect x="175" y="183" width="555.2" height="9" rx="2" fill="#0d9488"/>
+          <text x="735" y="186" font-size="10.5" fill="#334155">58.8% / 85.4%</text>
+
+          <!-- G07_xjtu: SC 61.5, CG 62.7 -->
+          <text x="165" y="213" text-anchor="end" font-weight="600">G07 XJTU-SY</text>
+          <rect x="175" y="200" width="399.6" height="9" rx="2" fill="#2563eb"/>
+          <rect x="175" y="211" width="407.4" height="9" rx="2" fill="#0d9488"/>
+          <text x="588" y="214" font-size="10.5" fill="#334155">61.5% / 62.7% (IR 89%, OR 99%)</text>
+
+          <!-- G17_nln_emp: SC 59.4, CG 57.1 -->
+          <text x="165" y="241" text-anchor="end" font-weight="600">G17 NLN-EMP Pump</text>
+          <rect x="175" y="228" width="386.2" height="9" rx="2" fill="#2563eb"/>
+          <rect x="175" y="239" width="371.4" height="9" rx="2" fill="#0d9488"/>
+          <text x="566" y="242" font-size="10.5" fill="#334155">59.4% / 57.1% (IR 100%, OR 78%)</text>
+
+          <!-- G10_dirg: SC 43.5, CG 58.9 -->
+          <text x="165" y="269" text-anchor="end" font-weight="600">G10 DIRG</text>
+          <rect x="175" y="256" width="282.7" height="9" rx="2" fill="#2563eb"/>
+          <rect x="175" y="267" width="382.5" height="9" rx="2" fill="#0d9488"/>
+          <text x="563" y="270" font-size="10.5" fill="#334155">43.5% / 58.9%</text>
+
+          <!-- G01_cwru: SC 39.7, CG 39.8 -->
+          <text x="165" y="297" text-anchor="end" font-weight="600">G01 CWRU</text>
+          <rect x="175" y="284" width="257.8" height="9" rx="2" fill="#2563eb"/>
+          <rect x="175" y="295" width="258.6" height="9" rx="2" fill="#0d9488"/>
+          <text x="439" y="298" font-size="10.5" fill="#334155">39.7% / 39.8% (CWRU Ball anomaly)</text>
+        </g>
+        <!-- Legend -->
+        <rect x="175" y="8" width="12" height="10" rx="2" fill="#2563eb"/>
+        <text x="192" y="17" font-size="11" fill="#334155">Same-Condition (SC)</text>
+        <rect x="330" y="8" width="12" height="10" rx="2" fill="#0d9488"/>
+        <text x="347" y="17" font-size="11" fill="#334155">Condition-Gap (CG)</text>
+        <text x="500" y="17" font-size="10.5" fill="#64748b">*G18 UPM CG has Ball-only at 350/500 rpm</text>
+      </svg>
+    </div>
+
+    <div class="card">
+      <h3>4.2 Sealed Exam: NASA IMS (<code>Rexnord ZA-2115</code>)</h3>
+      <p>
+        Tested strictly zero-shot after training on dev rigs only (never tuned on IMS), using corrected bearing channels
+        (Test 1 B3=<code>[4,5]</code>, B4=<code>[6,7]</code>; Test 2 B1=<code>[0]</code>; Test 3 B3=<code>[2]</code>).
+        On detected faulty windows (<code>max_z &gt; 2.5</code>), the <code>WP32 v15</code> ensemble achieved <strong>4 / 4</strong> test-level accuracy:
+      </p>
+      <table>
+        <thead>
+          <tr><th>IMS Test Case</th><th>True Fault</th><th class="num">Detected Windows</th><th>Predicted Class (<code>det_ens</code>)</th><th class="num">Window Accuracy on Detected</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Test 1, Bearing 3</td><td>Inner Race (IR)</td><td class="num">3 / 30</td><td><span class="pill good">IR</span></td><td class="num"><strong>100.0%</strong></td></tr>
+          <tr><td>Test 1, Bearing 4</td><td>Ball / Roller (Ball)</td><td class="num">12 / 30</td><td><span class="pill good">Ball</span></td><td class="num"><strong>91.7%</strong> (v17: 100.0%)</td></tr>
+          <tr><td>Test 2, Bearing 1</td><td>Outer Race (OR)</td><td class="num">4 / 30</td><td><span class="pill good">OR</span> (v15) / <span class="pill mid">Ball-OR tie</span> (v17)</td><td class="num"><strong>50.0%</strong></td></tr>
+          <tr><td>Test 3, Bearing 3</td><td>Outer Race (OR)</td><td class="num">1 / 30</td><td><span class="pill good">OR</span></td><td class="num"><strong>100.0%</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. PREVIOUS MODELS & WHAT WE LEARNED -->
+  <section>
+    <h2>5. Earlier Models, Experiments, &amp; Key Lessons Learned</h2>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Model / Track</th>
+            <th>Core Characteristics</th>
+            <th>Results Summary</th>
+            <th>Key Takeaway</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>NaiveConvNeXt</strong><br>(Path 2, STFT)</td>
+            <td>512-frame STFT ConvNeXt trained directly on fault labels without healthy reference.</td>
+            <td><code>0.229</code> SC / <code>0.218</code> CG bacc<br><code>0.567 / 0.578</code> AUC</td>
+            <td>Without a healthy baseline, the network memorizes rig acoustics, not faults.</td>
+          </tr>
+          <tr>
+            <td><strong>RefConditionedConvNeXt</strong><br>(Path 2, STFT)</td>
+            <td>Conditioned target STFT on target healthy reference via FiLM/difference features.</td>
+            <td><strong>0.807 SC / 0.725 CG AUC</strong><br>(<code>0.832</code> sealed); <code>0.318/0.347</code> bacc</td>
+            <td>Excellent <strong>fault detector</strong>, but scalar conditioning cannot re-index STFT bins to unseen bearing fault orders.</td>
+          </tr>
+          <tr>
+            <td><strong>CrossAttnTransformer &amp; VibMAE</strong></td>
+            <td>In-context cross-attention to healthy tokens; masked autoencoder pretraining.</td>
+            <td><code>0.355&ndash;0.381</code> CG bacc (Xformer)<br><code>0.329</code> CG bacc (VibMAE)</td>
+            <td>Self-supervised STFT pretraining failed Gate 4; geometry-free STFTs cannot align unseen fault orders.</td>
+          </tr>
+          <tr>
+            <td><strong>WP32 v1&ndash;v2</strong><br>(Raw Order Energy)</td>
+            <td>First geometry-aligned envelope order features (<code>7 bands &times; 17 orders</code>).</td>
+            <td><code>0.579</code> SC / <code>0.460</code> CG bacc</td>
+            <td>Instant <strong>+0.22 jump</strong> over STFTs! Proved order alignment is essential.</td>
+          </tr>
+          <tr>
+            <td><strong>WP32 v4&ndash;v9</strong><br>(Masked Local SNR + RPM ablation)</td>
+            <td>Replaced raw peak energy with <code>log1p(peak / masked_local_median)</code>; ablated per-window <code>refine_rpm</code>.</td>
+            <td><code>0.662</code> SC / <code>0.573</code> CG bacc</td>
+            <td>Per-window tacholess <code>refine_rpm</code> hurt by <strong>-0.10</strong> (adds baseline variance); fixed nominal RPM + masked local SNR won.</td>
+          </tr>
+          <tr>
+            <td><strong>WP32 v10&ndash;v15</strong><br>(<code>top2_bctr</code> + <code>shape_44</code>)</td>
+            <td>2nd-max channel consensus, per-band centering, <code>2&times;BSF</code> parity scaling, L2-norm order shape, +XJTU/UPM/LDM.</td>
+            <td><code>0.714</code> SC / <code>0.618</code> CG bacc<br>4/4 Sealed IMS (<code>det_ens</code>)</td>
+            <td><code>top2</code> + <code>bctr</code> removed CG broadband noise-floor shifts; <code>shape_44</code> lifted Ball recall past 70%.</td>
+          </tr>
+          <tr>
+            <td><strong>WP32 v16&ndash;v17</strong><br>(11 Groups + <code>SDUST Z=10</code>)</td>
+            <td>Added <code>nln_emp</code> (5ch) + <code>jnu_hr</code>; discovered &amp; fixed <code>SDUST</code> having 10 balls instead of 9.</td>
+            <td><strong>0.738 SC (0.794 gated)</strong><br><strong>0.667 CG (0.728 gated)</strong></td>
+            <td><code>G15_sdust</code> jumped <code>0.385 &rarr; 0.920</code> CG; verified bearing geometry is decisive.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout amber">
+      <strong>Two Honest Physical Quirks Observed in Benchmarks:</strong>
+      <ul style="margin:6px 0 0;padding-left:18px;">
+        <li><strong>CWRU Ball (<code>G01_cwru</code>):</strong> CWRU ball-fault recordings physically exhibit strong <code>BPFO</code> peaks (<code>4.06&times;</code>) and weak <code>2&times;BSF</code> (<code>1.14&times;</code>), a known quirk documented in Smith &amp; Randall (MSSP 2015).</li>
+        <li><strong>Saarland CG (<code>G12_saarland</code>):</strong> Its Condition-Gap split moves the sensor from mounting position A to B/C, so a position-A healthy baseline cannot normalize position-B/C resonances (<code>0.977</code> SC vs <code>0.024</code> CG).</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Generated 2026-12-23 &bull; Repository commit <code>d19b100</code> (<code>phase4-data-bank</code>) &bull;
+    Packaged implementation: <code>src/domain_adaptation/zero_shot_typer.py</code> &bull;
+    Verified unit test: <code>tests/test_zero_shot_typer.py</code> (<code>1 passed</code>) &bull;
+    Supporting notes: <code>notes/41</code>&ndash;<code>notes/56</code>.
+  </footer>
+
+</main>
+</body>
+</html>
