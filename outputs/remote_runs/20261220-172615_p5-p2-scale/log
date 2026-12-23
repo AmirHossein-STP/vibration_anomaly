@@ -1,0 +1,114 @@
+[scale_g3] Loaded 121580 windows onto cuda (2.99 GB), seeds=[0], epochs=25
+    ep  1/25: loss=3.239 train_acc=0.339
+    ep 12/25: loss=1.466 train_acc=0.889
+    ep 25/25: loss=1.289 train_acc=0.961
+  [s0 G01_cwru        ] SC bacc=0.000 auc=0.062 | CG bacc=0.000 auc=0.063 (27s)
+    ep  1/25: loss=3.239 train_acc=0.339
+    ep 12/25: loss=1.466 train_acc=0.889
+    ep 25/25: loss=1.289 train_acc=0.961
+  [s0 G02_paderborn   ] SC bacc=0.000 auc=0.348 | CG bacc=0.000 auc=0.304 (27s)
+    ep  1/25: loss=3.239 train_acc=0.339
+    ep 12/25: loss=1.466 train_acc=0.889
+    ep 25/25: loss=1.289 train_acc=0.961
+  [s0 G03_spectraquest] SC bacc=0.322 auc=0.666 | CG bacc=0.294 auc=0.699 (28s)
+    ep  1/25: loss=3.239 train_acc=0.339
+    ep 12/25: loss=1.466 train_acc=0.889
+    ep 25/25: loss=1.289 train_acc=0.961
+  [s0 G05_mfpt        ] SC bacc=0.294 auc=0.925 | CG bacc=0.535 auc=0.977 (26s)
+    ep  1/25: loss=3.239 train_acc=0.339
+    ep 12/25: loss=1.466 train_acc=0.889
+    ep 25/25: loss=1.289 train_acc=0.961
+  [s0 G10_dirg        ] SC bacc=0.079 auc=0.649 | CG bacc=0.064 auc=0.601 (26s)
+    ep  1/25: loss=3.239 train_acc=0.339
+    ep 12/25: loss=1.466 train_acc=0.889
+    ep 25/25: loss=1.289 train_acc=0.961
+  [s0 G12_saarland    ] SC bacc=0.000 auc=0.564 | CG bacc=0.008 auc=0.597 (27s)
+    ep  1/25: loss=3.117 train_acc=0.381
+    ep 12/25: loss=1.607 train_acc=0.839
+    ep 25/25: loss=1.446 train_acc=0.918
+  [s0 G15_sdust       ] SC bacc=0.333 auc=0.606 | CG bacc=0.329 auc=0.593 (26s)
+    ep  1/25: loss=3.020 train_acc=0.385
+    ep 12/25: loss=1.774 train_acc=0.741
+    ep 25/25: loss=1.567 train_acc=0.848
+  [s0 G16_jnu         ] SC bacc=0.133 auc=0.839 | CG bacc=0.147 auc=0.331 (27s)
+    ep  1/25: loss=3.234 train_acc=0.359
+    ep 12/25: loss=1.600 train_acc=0.852
+    ep 25/25: loss=1.463 train_acc=0.933
+  [s0 G17_nln_emp     ] SC bacc=0.165 auc=0.622 | CG bacc=0.151 auc=0.605 (27s)
+    ep  1/25: loss=3.234 train_acc=0.359
+    ep 12/25: loss=1.600 train_acc=0.852
+    ep 25/25: loss=1.463 train_acc=0.933
+  [s0 G18_upm         ] SC bacc=0.333 auc=0.936 | CG bacc=0.333 auc=0.946 (27s)
+    ep  1/25: loss=3.234 train_acc=0.359
+    ep 12/25: loss=1.600 train_acc=0.852
+    ep 25/25: loss=1.463 train_acc=0.933
+  [s0 G20_arkansas    ] SC bacc=0.250 auc=nan | CG bacc=0.250 auc=nan (28s)
+    ep  1/25: loss=3.234 train_acc=0.359
+    ep 12/25: loss=1.600 train_acc=0.852
+    ep 25/25: loss=1.463 train_acc=0.933
+  [s0 G21_seu         ] SC bacc=0.333 auc=0.504 | CG bacc=0.333 auc=0.456 (27s)
+
+=== [scale_g3] LOGO Summary ===
+                           fault_bacc  all_bacc     auc  worst_fa  rec_IR  rec_OR  rec_Ball  rec_Cage
+arch               regime                                                                            
+transformer        CG          0.2037    0.2678  0.5611    0.0937  0.4656  0.0444    0.1367    0.0652
+                   SC          0.1870    0.2974  0.6113    0.0916  0.4344  0.0366    0.1502    0.1139
+transformer_nogeom CG          0.2070    0.2986  0.5566    0.0991  0.4281  0.0821    0.1467    0.0627
+                   SC          0.1879    0.3222  0.5936    0.0906  0.4056  0.0529    0.1505    0.1122
+[scale_g6] Loaded 121580 windows onto cuda (2.99 GB), seeds=[0], epochs=25
+    ep  1/25: loss=3.363 train_acc=0.366
+    ep 12/25: loss=2.132 train_acc=0.647
+    ep 25/25: loss=1.945 train_acc=0.768
+  [s0 G01_cwru        ] SC bacc=0.500 auc=1.000 | CG bacc=0.500 auc=1.000 (27s)
+    ep  1/25: loss=3.387 train_acc=0.379
+    ep 12/25: loss=2.019 train_acc=0.730
+    ep 25/25: loss=1.732 train_acc=0.859
+  [s0 G02_paderborn   ] SC bacc=0.466 auc=0.489 | CG bacc=0.442 auc=0.525 (27s)
+    ep  1/25: loss=3.387 train_acc=0.379
+    ep 12/25: loss=2.019 train_acc=0.730
+    ep 25/25: loss=1.732 train_acc=0.859
+  [s0 G03_spectraquest] SC bacc=0.460 auc=0.571 | CG bacc=0.438 auc=0.540 (28s)
+    ep  1/25: loss=3.413 train_acc=0.385
+    ep 12/25: loss=2.131 train_acc=0.688
+    ep 25/25: loss=1.797 train_acc=0.843
+  [s0 G05_mfpt        ] SC bacc=0.569 auc=1.000 | CG bacc=0.668 auc=1.000 (28s)
+    ep  1/25: loss=3.374 train_acc=0.382
+    ep 12/25: loss=1.816 train_acc=0.818
+    ep 25/25: loss=1.592 train_acc=0.913
+  [s0 G10_dirg        ] SC bacc=0.429 auc=0.637 | CG bacc=0.500 auc=0.596 (28s)
+    ep  1/25: loss=3.417 train_acc=0.382
+    ep 12/25: loss=1.891 train_acc=0.793
+    ep 25/25: loss=1.581 train_acc=0.925
+  [s0 G12_saarland    ] SC bacc=0.106 auc=0.683 | CG bacc=0.260 auc=0.520 (28s)
+    ep  1/25: loss=3.362 train_acc=0.393
+    ep 12/25: loss=1.997 train_acc=0.736
+    ep 25/25: loss=1.721 train_acc=0.869
+  [s0 G15_sdust       ] SC bacc=0.133 auc=0.488 | CG bacc=0.170 auc=0.367 (26s)
+    ep  1/25: loss=3.362 train_acc=0.393
+    ep 12/25: loss=1.997 train_acc=0.736
+    ep 25/25: loss=1.721 train_acc=0.869
+  [s0 G16_jnu         ] SC bacc=0.326 auc=0.996 | CG bacc=0.333 auc=1.000 (27s)
+    ep  1/25: loss=3.517 train_acc=0.403
+    ep 12/25: loss=1.866 train_acc=0.813
+    ep 25/25: loss=1.636 train_acc=0.913
+  [s0 G17_nln_emp     ] SC bacc=0.281 auc=0.665 | CG bacc=0.241 auc=0.682 (28s)
+    ep  1/25: loss=3.517 train_acc=0.403
+    ep 12/25: loss=1.866 train_acc=0.813
+    ep 25/25: loss=1.636 train_acc=0.913
+  [s0 G18_upm         ] SC bacc=0.259 auc=0.893 | CG bacc=0.332 auc=0.863 (28s)
+    ep  1/25: loss=3.517 train_acc=0.403
+    ep 12/25: loss=1.866 train_acc=0.813
+    ep 25/25: loss=1.636 train_acc=0.913
+  [s0 G20_arkansas    ] SC bacc=0.250 auc=nan | CG bacc=0.353 auc=nan (29s)
+    ep  1/25: loss=3.517 train_acc=0.403
+    ep 12/25: loss=1.866 train_acc=0.813
+    ep 25/25: loss=1.636 train_acc=0.913
+  [s0 G21_seu         ] SC bacc=0.333 auc=0.305 | CG bacc=0.333 auc=0.051 (29s)
+
+=== [scale_g6] LOGO Summary ===
+                           fault_bacc  all_bacc     auc  worst_fa  rec_IR  rec_OR  rec_Ball  rec_Cage
+arch               regime                                                                            
+transformer        CG          0.3809    0.3441  0.6495    0.1028  0.5571  0.2745    0.3086    0.0602
+                   SC          0.3427    0.3569  0.7024    0.0939  0.4639  0.3259    0.2479    0.1056
+transformer_nogeom CG          0.3606    0.3450  0.6425    0.1070  0.5106  0.2741    0.3004    0.1679
+                   SC          0.3236    0.3560  0.6976    0.0928  0.4138  0.3201    0.2522    0.2211

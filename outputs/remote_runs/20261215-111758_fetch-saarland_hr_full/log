@@ -1,0 +1,10 @@
+== saarland_hr_full (zenodo-15376389-native-full, role=dev, stage=ssd)
+  4 files, 38.84 GB; 4 to download (38.84 GB)
+  [1/4] ok readdata.py (0.0 MB/s overall)
+  [2/4] ok info.csv (0.1 MB/s overall)
+  [3/4] ok Metadata.zip (0.8 MB/s overall)
+  [4/4] ok Data.zip (2.3 MB/s overall)
+  condensing: /home/homa/work/venv/bin/python /home/homa/work/vibration_anomaly_detection/remote/datasets/condense_saarland.py --raw-dir /home/homa/work/scratch/saarland_hr_full/zenodo-15376389-native-full/raw --out /mnt/vault/datasets/saarland_hr_full/zenodo-15376389-native-full/condensed.partial --work /home/homa/work/scratch/saarland_hr_full/work --src /home/homa/work/vibration_anomaly_detection/src --jobs 7 --fs-out native --all-channels --keep-s 0
+saarland: info rows 1151, csv members 1860, taken 1151, not in zip 0, folder/name mismatch 0
+saarland: 1151 records, 19.183 h at 12 kHz -> /mnt/vault/datasets/saarland_hr_full/zenodo-15376389-native-full/condensed.partial
+saarland_hr_full: complete -> /mnt/vault/datasets/saarland_hr_full/zenodo-15376389-native-full

@@ -1,0 +1,55 @@
+Built nln_emp cache: (2228, 5, 4, 48), labels={0: 960, 2: 588, 1: 500, 3: 180}
+Built jnu_hr cache: (120, 4, 48), labels={1: 30, 0: 30, 2: 30, 3: 30}
+
+=== WP32 v16: 11-Group LOGO (shape_44, top2_bctr) ===
+                    fault_bacc  rec_IR  rec_OR  rec_Ball
+regime method                                           
+CG     cos_mlp_det      0.6281  0.6760  0.5959    0.6715
+       ens50_det        0.6276  0.6752  0.5993    0.6675
+       ens50_rec        0.5515  0.5853  0.5098    0.6429
+       wp32c_det        0.6307  0.6780  0.6120    0.6595
+SC     cos_mlp_det      0.7047  0.7560  0.8041    0.6314
+       ens50_det        0.6967  0.7576  0.8101    0.5851
+       ens50_rec        0.6675  0.6670  0.6797    0.7129
+       wp32c_det        0.6939  0.7726  0.8278    0.5374
+
+=== Per-Group Breakdown (ens50_det) ===
+method                   cos_mlp_det  ens50_det  wp32c_det
+regime group                                              
+CG     G01_cwru               0.5398     0.5354     0.5442
+       G02_paderborn          0.7910     0.7880     0.7874
+       G03_spectraquest       0.6318     0.6368     0.6468
+       G05_mfpt               0.9559     0.9559     0.9559
+       G07_xjtu               0.6088     0.6118     0.6147
+       G10_dirg               0.5076     0.5105     0.5263
+       G15_sdust              0.3930     0.3854     0.3760
+       G17_nln_emp            0.8917     0.8917     0.8917
+       G18_upm                0.3333     0.3333     0.3333
+SC     G01_cwru               0.5282     0.5282     0.5268
+       G02_paderborn          0.9340     0.9402     0.9502
+       G03_spectraquest       0.6234     0.5609     0.5541
+       G05_mfpt               1.0000     1.0000     1.0000
+       G07_xjtu               0.5671     0.5701     0.5790
+       G10_dirg               0.4480     0.4124     0.4010
+       G12_saarland           0.9679     0.9681     0.9677
+       G15_sdust              0.4226     0.4247     0.4200
+       G17_nln_emp            0.5842     0.5908     0.5974
+       G18_upm                0.9716     0.9716     0.9433
+
+=== Confidence Gating (ens50_det, 11 groups) ===
+                   cov_of_det  fault_bacc  rec_IR  rec_OR  rec_Ball
+regime margin_thr                                                  
+CG     0.00            1.0000      0.6276  0.6752  0.5993    0.6675
+       0.15            0.9215      0.6358  0.6719  0.6215    0.6744
+       0.30            0.8466      0.6444  0.6722  0.6368    0.6833
+       0.45            0.7546      0.6855  0.6697  0.6477    0.8059
+SC     0.00            1.0000      0.6967  0.7576  0.8101    0.5851
+       0.15            0.9148      0.7032  0.7605  0.8115    0.5972
+       0.30            0.8280      0.7246  0.7614  0.8065    0.6055
+       0.45            0.6908      0.7593  0.7617  0.8170    0.7168
+
+=== Sealed IMS (Rexnord ZA-2115) with WP32 v15 (shape_44 + top2_bctr + 9-group) ===
+  T1_B3 (true=IR  , n_det=3/30): cos_mlp=Ball (0.433) | wp32c=IR   (0.533) | ens50=Ball (0.500) | det_ens=IR   (1.000)
+  T1_B4 (true=Ball, n_det=12/30): cos_mlp=Ball (0.967) | wp32c=Ball (0.900) | ens50=Ball (0.933) | det_ens=Ball (0.917)
+  T2_B1 (true=OR  , n_det=4/30): cos_mlp=Ball (0.167) | wp32c=Ball (0.167) | ens50=Ball (0.167) | det_ens=OR   (0.500)
+  T3_B3 (true=OR  , n_det=1/30): cos_mlp=Ball (0.167) | wp32c=IR   (0.167) | ens50=Ball (0.167) | det_ens=OR   (1.000)

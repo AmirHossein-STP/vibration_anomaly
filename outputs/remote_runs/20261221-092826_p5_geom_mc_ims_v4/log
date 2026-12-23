@@ -1,0 +1,6 @@
+
+=== Sealed IMS (Rexnord ZA-2115) with WP32 v10 (7-group MC) ===
+  T1_B3 (true=IR  , n_det=4/30): cos_mlp3=IR   (0.700) | wp32c=IR   (0.700) | hybrid=IR   (0.800)
+  T1_B4 (true=Ball, n_det=19/30): cos_mlp3=Ball (1.000) | wp32c=Ball (0.967) | hybrid=Ball (0.933)
+  T2_B1 (true=OR  , n_det=5/30): cos_mlp3=Ball (0.133) | wp32c=IR   (0.100) | hybrid=IR   (0.300)
+  T3_B3 (true=OR  , n_det=1/30): cos_mlp3=IR   (0.033) | wp32c=IR   (0.033) | hybrid=IR   (0.067)

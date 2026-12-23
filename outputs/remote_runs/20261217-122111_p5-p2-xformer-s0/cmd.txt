@@ -1,0 +1,1 @@
+/home/homa/work/venv/bin/python -u scripts/analysis/p5_path2_train.py --arch transformer --seeds 0 --epochs 12 --batch-size 64 --K 4 --save-ckpt --tag transformer_s0 

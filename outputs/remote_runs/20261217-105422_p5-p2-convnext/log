@@ -1,0 +1,6 @@
+[convnext] Loaded 122593 windows onto cuda (2.01 GB), seeds=[0, 1, 2, 3, 4], epochs=15
+  [s0 G01_cwru        ] SC bacc=0.500 auc=0.998 | CG bacc=0.500 auc=0.994 (155s)
+  [s0 G02_paderborn   ] SC bacc=0.046 auc=0.762 | CG bacc=0.127 auc=0.749 (152s)
+  [s0 G03_spectraquest] SC bacc=0.240 auc=0.958 | CG bacc=0.303 auc=0.688 (152s)
+  [s0 G05_mfpt        ] SC bacc=0.333 auc=1.000 | CG bacc=0.515 auc=1.000 (152s)
+  [s0 G10_dirg        ] SC bacc=0.047 auc=0.997 | CG bacc=0.448 auc=0.569 (152s)

@@ -1,0 +1,34 @@
+=== p5bank-v1 Inventory ===
+         dataset            group  units  conds  n_healthy  n_faulty  fs_max  n_bands  geom    mc  size_mb
+            cwru         G01_cwru      1      4        276      1140   12000        4  True False      3.0
+       paderborn    G02_paderborn     29      4       3361     12873   12000        4  True False     34.8
+   paderborn_ldm    G02_paderborn     17      1          0         0   12000        4  True False    406.3
+          sqv_hr G03_spectraquest      1      1        435      2316   25600        5  True False      7.3
+     mafaulda_hr G03_spectraquest      1    192        441      2655   50000        7  True  True     11.5
+            mfpt         G05_mfpt      1      9         33       103   51200        7  True False      0.5
+         xjtu_sy         G07_xjtu     15      3          0         0   25600        5  True False     24.5
+    dirg_hr_full         G10_dirg      1     17        323      1938   51200        7  True  True      8.7
+            unsw         G11_unsw      2      2          0      3657   51200        7 False False     12.2
+saarland_hr_full     G12_saarland      3     64      68425     68544   20000        4 False  True    263.9
+   sdust_hr_full        G15_sdust      1     25       2025     18225   25600        5  True  True     54.8
+          jnu_hr          G16_jnu      1      3        177       171   50000        7 False False      1.2
+         nln_emp      G17_nln_emp      2      4      19044     34109   20000        4 False  True    102.1
+        upm_a_hr          G18_upm      1      3        531      2124   40000        6 False False      7.6
+        upm_b_hr          G18_upm      1      3        801      3204   40000        6 False False     11.5
+        upm_c_hr          G18_upm      1      1        345      1380   40000        6 False False      5.0
+        arkansas     G20_arkansas      1      3         75      8698    6400        2 False  True      8.5
+             seu          G21_seu      1      2        816      3264    5120        2 False  True      3.9
+
+Cross-dataset duplicates: 0 (no duplicates.csv)
+
+=== Gate 0 Parity (bank_v1 vs WP31 multi 51200 SC AUC) ===
+Traceback (most recent call last):
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_bank_parity.py", line 182, in <module>
+    main()
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_bank_parity.py", line 174, in main
+    auc = eval_sc_multi(ds, meta, xb)
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_bank_parity.py", line 111, in eval_sc_multi
+    res = score_fold(X_flat[ref.index], groups, X_flat[neg.index], X_flat[pos.index])
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_bank_parity.py", line 54, in score_fold
+    base = fit_baseline(ref_X)
+TypeError: fit_baseline() missing 1 required positional argument: 'groups'

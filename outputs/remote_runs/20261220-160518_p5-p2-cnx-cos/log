@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_path2_cache.py", line 258, in <module>
+    main()
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_path2_cache.py", line 254, in main
+    build_dataset(ds, a.jobs)
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_path2_cache.py", line 243, in build_dataset
+    df.to_parquet(mp, index=False)
+  File "/home/homa/work/venv/lib/python3.10/site-packages/pandas/util/_decorators.py", line 333, in wrapper
+    return func(*args, **kwargs)
+  File "/home/homa/work/venv/lib/python3.10/site-packages/pandas/core/frame.py", line 3124, in to_parquet
+    return to_parquet(
+  File "/home/homa/work/venv/lib/python3.10/site-packages/pandas/io/parquet.py", line 478, in to_parquet
+    impl = get_engine(engine)
+  File "/home/homa/work/venv/lib/python3.10/site-packages/pandas/io/parquet.py", line 68, in get_engine
+    raise ImportError(
+ImportError: Unable to find a usable engine; tried using: 'pyarrow', 'fastparquet'.
+A suitable version of pyarrow or fastparquet is required for parquet support.
+Trying to import the above resulted in these errors:
+ - Missing optional dependency 'pyarrow'. pyarrow is required for parquet support. Use pip or conda to install pyarrow.
+ - Missing optional dependency 'fastparquet'. fastparquet is required for parquet support. Use pip or conda to install fastparquet.

@@ -1,0 +1,5 @@
+arch,regime,fault_bacc,all_bacc,auc,worst_fa,rec_IR,rec_OR,rec_Ball,rec_Cage
+transformer,CG,0.2037,0.2678,0.5611,0.0937,0.4656,0.0444,0.1367,0.0652
+transformer,SC,0.187,0.2974,0.6113,0.0916,0.4344,0.0366,0.1502,0.1139
+transformer_nogeom,CG,0.207,0.2986,0.5566,0.0991,0.4281,0.0821,0.1467,0.0627
+transformer_nogeom,SC,0.1879,0.3222,0.5936,0.0906,0.4056,0.0529,0.1505,0.1122

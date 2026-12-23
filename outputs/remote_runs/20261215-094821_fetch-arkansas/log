@@ -1,0 +1,9 @@
+== arkansas (figshare-22693120-native, role=dev, stage=ssd)
+  3 files, 14.83 GB; 3 to download (14.83 GB)
+  [1/3] ok Fault data split 25.zip (23.5 MB/s overall)
+  [2/3] ok Fault data split 75.zip (45.7 MB/s overall)
+  [3/3] ok Fault data split 50.zip (56.9 MB/s overall)
+  condensing: /home/homa/work/venv/bin/python /home/homa/work/vibration_anomaly_detection/remote/datasets/condense_arkansas.py --raw-dir /home/homa/work/scratch/arkansas/figshare-22693120-native/raw --out /mnt/vault/datasets/arkansas/figshare-22693120-native/condensed.partial --work /home/homa/work/scratch/arkansas/work --src /home/homa/work/vibration_anomaly_detection/src --jobs 7 --fs-out native
+arkansas: 2925 csv records found
+arkansas: 2925 records, 8.124 h at 12 kHz -> /mnt/vault/datasets/arkansas/figshare-22693120-native/condensed.partial
+arkansas: complete -> /mnt/vault/datasets/arkansas/figshare-22693120-native

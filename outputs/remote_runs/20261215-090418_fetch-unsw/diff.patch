@@ -1,0 +1,60 @@
+diff --git a/remote/datasets/registry.yaml b/remote/datasets/registry.yaml
+index 56412e0..7ed44d5 100644
+--- a/remote/datasets/registry.yaml
++++ b/remote/datasets/registry.yaml
+@@ -606,3 +606,47 @@ datasets:
+     condense_args:
+     - --fs-out
+     - native
++
++  # --- Phase 5 WP34/WP35 additions (2026-12-15) ---
++
++  unsw:
++    version: hf-alidi-parquet
++    role: dev
++    stage: vault
++    expected_gb: 0.56
++    license: "CC BY 4.0"
++    citation: "UNSW Bearing Run-to-Failure Dataset (Mendeley h4df4mgrfb v3; HF mirror alidi/bearing-run2failure-unsw)"
++    notes: "4 run-to-failure tests, 51.2 kHz + 2 encoders, natural OR spall growth from seeded defect. Parquet format."
++    sources:
++      - kind: hf_tree
++        repo: alidi/bearing-run2failure-unsw
++        include: '^(data/.*\.parquet|README\.md)$'
++
++  wind_turbine:
++    version: mathworks-github-main
++    role: sealed
++    exam: WP35
++    stage: vault
++    expected_gb: 0.23
++    license: "CC BY-NC-SA 4.0"
++    citation: "MathWorks Wind Turbine High-Speed Bearing Prognosis Data, GitHub mathworks/WindTurbineHighSpeedBearingPrognosis-Data"
++    notes: "2 MW wind turbine, real inner-race fault over 50 days, 97.6 kHz, 6 s/day. WP35 field-realism test (never trained on)."
++    sources:
++      - kind: github_tree
++        repo: mathworks/WindTurbineHighSpeedBearingPrognosis-Data
++        ref: main
++        include: '\.(mat|md)$'
++
++  seu:
++    version: github-master-bearing
++    role: dev
++    stage: vault
++    expected_gb: 0.81
++    license: "None stated (public research dataset, SEU)"
++    citation: "Shao et al., Southeast University Gearbox/Bearing Dataset, GitHub cathysiyu/Mechanical-datasets"
++    notes: "gearbox/bearingset/ only (10 CSVs + readme). Dedupe CWRU copies before training (notes/32)."
++    sources:
++      - kind: github_tree
++        repo: cathysiyu/Mechanical-datasets
++        ref: master
++        include: '^gearbox/bearingset/.*'
+untracked: outputs/p4/cache2/sdust_geofree2_db478af8f1f7.csv.tmp.gz
+untracked: reports/R04_cross_domain_bearing_fault_diagnosis_literature_review.pdf
+untracked: reports/R04_cross_domain_bearing_fault_diagnosis_literature_review.tex
+untracked: reports/hardware_purchase_report.html
+untracked: reports/hardware_purchase_report.md
+untracked: test_tbl.aux
+untracked: test_tbl.log
+untracked: test_tbl.tex

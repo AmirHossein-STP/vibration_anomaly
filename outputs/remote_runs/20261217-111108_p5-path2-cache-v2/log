@@ -1,0 +1,15 @@
+[cwru] 1536 windows, shape=(1536, 1, 24, 512), 37.7 MB in 0.8s
+[paderborn] 22666 windows, shape=(22666, 1, 24, 512), 557.0 MB in 12.2s
+[sqv_hr] 1173 windows, shape=(1173, 1, 24, 512), 28.8 MB in 0.7s
+[mafaulda_hr] 6532 windows, shape=(6532, 1, 24, 512), 160.5 MB in 2.3s
+[mfpt] 214 windows, shape=(214, 1, 24, 512), 5.3 MB in 1.2s
+[dirg_hr_full] 2856 windows, shape=(2856, 1, 24, 512), 70.2 MB in 1.1s
+[saarland_hr_full] 23016 windows, shape=(23016, 1, 24, 512), 565.6 MB in 28.9s
+[sdust_hr_full] 6000 windows, shape=(6000, 1, 24, 512), 147.5 MB in 2.5s
+[jnu_hr] 207 windows, shape=(207, 1, 24, 512), 5.1 MB in 0.5s
+[nln_emp] 52055 windows, shape=(52055, 1, 24, 512), 1279.3 MB in 26.2s
+[upm_a_hr] 825 windows, shape=(825, 1, 24, 512), 20.3 MB in 1.1s
+[upm_b_hr] 975 windows, shape=(975, 1, 24, 512), 24.0 MB in 1.5s
+[upm_c_hr] 360 windows, shape=(360, 1, 24, 512), 8.8 MB in 0.6s
+[arkansas] 2925 windows, shape=(2925, 1, 24, 512), 71.9 MB in 12.0s
+[seu] 240 windows, shape=(240, 1, 24, 512), 5.9 MB in 3.3s

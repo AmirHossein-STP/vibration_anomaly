@@ -1,0 +1,57 @@
+[VibMAE] Using existing checkpoint outputs/p5/path2/vibmae/vibmae_pretrained.pt
+    ep  1/30: loss=3.434 train_acc=0.357
+    ep 15/30: loss=2.214 train_acc=0.716
+    ep 30/30: loss=2.012 train_acc=0.833
+  [s0 G01_cwru        ] SC bacc=0.413 auc=1.000 | CG bacc=0.448 auc=1.000 (36s)
+    ep  1/30: loss=3.467 train_acc=0.355
+    ep 15/30: loss=2.125 train_acc=0.755
+    ep 30/30: loss=1.897 train_acc=0.868
+  [s0 G02_paderborn   ] SC bacc=0.332 auc=0.519 | CG bacc=0.303 auc=0.549 (33s)
+    ep  1/30: loss=3.372 train_acc=0.376
+    ep 15/30: loss=2.248 train_acc=0.692
+    ep 30/30: loss=1.947 train_acc=0.844
+  [s0 G03_spectraquest] SC bacc=0.342 auc=0.451 | CG bacc=0.322 auc=0.547 (33s)
+    ep  1/30: loss=3.456 train_acc=0.316
+    ep 15/30: loss=2.337 train_acc=0.668
+    ep 30/30: loss=1.964 train_acc=0.822
+  [s0 G05_mfpt        ] SC bacc=0.431 auc=0.996 | CG bacc=0.577 auc=0.999 (35s)
+    ep  1/30: loss=3.370 train_acc=0.364
+    ep 15/30: loss=2.224 train_acc=0.718
+    ep 30/30: loss=1.898 train_acc=0.848
+  [s0 G10_dirg        ] SC bacc=0.464 auc=0.580 | CG bacc=0.487 auc=0.586 (32s)
+    ep  1/30: loss=3.360 train_acc=0.377
+    ep 15/30: loss=2.242 train_acc=0.710
+    ep 30/30: loss=1.955 train_acc=0.841
+  [s0 G12_saarland    ] SC bacc=0.069 auc=0.745 | CG bacc=0.309 auc=0.709 (32s)
+    ep  1/30: loss=3.419 train_acc=0.363
+    ep 15/30: loss=2.248 train_acc=0.705
+    ep 30/30: loss=1.976 train_acc=0.826
+  [s0 G15_sdust       ] SC bacc=0.316 auc=0.784 | CG bacc=0.265 auc=0.759 (32s)
+    ep  1/30: loss=3.424 train_acc=0.342
+    ep 15/30: loss=2.383 train_acc=0.667
+    ep 30/30: loss=2.024 train_acc=0.807
+  [s0 G16_jnu         ] SC bacc=0.156 auc=0.666 | CG bacc=0.255 auc=0.417 (34s)
+    ep  1/30: loss=3.390 train_acc=0.362
+    ep 15/30: loss=2.285 train_acc=0.704
+    ep 30/30: loss=2.008 train_acc=0.846
+  [s0 G17_nln_emp     ] SC bacc=0.393 auc=0.676 | CG bacc=0.314 auc=0.693 (33s)
+    ep  1/30: loss=3.400 train_acc=0.372
+    ep 15/30: loss=2.289 train_acc=0.684
+    ep 30/30: loss=2.036 train_acc=0.811
+  [s0 G18_upm         ] SC bacc=0.286 auc=0.946 | CG bacc=0.404 auc=0.885 (32s)
+    ep  1/30: loss=3.321 train_acc=0.378
+    ep 15/30: loss=2.098 train_acc=0.761
+    ep 30/30: loss=1.893 train_acc=0.865
+  [s0 G20_arkansas    ] SC bacc=0.250 auc=nan | CG bacc=0.250 auc=nan (32s)
+    ep  1/30: loss=3.310 train_acc=0.384
+    ep 15/30: loss=2.076 train_acc=0.767
+    ep 30/30: loss=1.881 train_acc=0.872
+  [s0 G21_seu         ] SC bacc=0.014 auc=0.551 | CG bacc=0.014 auc=0.575 (34s)
+
+=== [VibMAE Fine-Tuned] LOGO Summary ===
+                      fault_bacc  all_bacc     auc  worst_fa  rec_IR  rec_OR  rec_Ball  rec_Cage
+arch          regime                                                                            
+vibmae        CG          0.3289    0.3359  0.7019    0.1094  0.3853  0.1806    0.4030    0.1389
+              SC          0.2889    0.3409  0.7196    0.1214  0.3121  0.2244    0.3682    0.1372
+vibmae_nogeom CG          0.3325    0.3315  0.6877    0.1094  0.3964  0.1974    0.3857    0.1490
+              SC          0.2987    0.3442  0.7127    0.1214  0.3227  0.2384    0.3426    0.1438

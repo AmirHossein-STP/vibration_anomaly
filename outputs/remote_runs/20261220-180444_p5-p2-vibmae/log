@@ -1,0 +1,16 @@
+[VibMAE] Pretraining on 168316 windows for 20 epochs (468 steps/ep)...
+  [MAE ep  1/20] mse=0.1416 (15s)
+  [MAE ep  5/20] mse=0.0926 (60s)
+  [MAE ep 10/20] mse=0.0922 (116s)
+  [MAE ep 20/20] mse=0.0918 (227s)
+[VibMAE] Saved outputs/p5/path2/vibmae/vibmae_pretrained.pt in 226.8s
+Traceback (most recent call last):
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_path2_mae.py", line 197, in <module>
+    main()
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_path2_mae.py", line 172, in main
+    rows = finetune_logo(store, X_dev, mae_state, grp, seed, a.ft_epochs, a.episodes, a.batch_size, a.lr, a.K, device)
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_path2_mae.py", line 99, in finetune_logo
+    load_mae_into_transformer(mae_state, model)
+  File "/home/homa/work/vibration_anomaly_detection/src/domain_adaptation/models/p5_vibmae.py", line 110, in load_mae_into_transformer
+    own[f"blocks.{i}.{dst_k}"].copy_(mae_state[f"blocks.{i}.{k}"])
+KeyError: 'blocks.0.mlp.3.weight'

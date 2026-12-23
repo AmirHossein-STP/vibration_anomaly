@@ -1,0 +1,15 @@
+[transformer_s0] Loaded 121580 windows onto cuda (2.99 GB), seeds=[0], epochs=12
+Traceback (most recent call last):
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_path2_train.py", line 316, in <module>
+    main()
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_path2_train.py", line 285, in main
+    rows = train_one_fold(
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_path2_train.py", line 222, in train_one_fold
+    out = model(q, s, m, gm, grl_lambda=grl_lam)
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/homa/work/vibration_anomaly_detection/src/domain_adaptation/models/p5_models.py", line 233, in forward
+    s_tok = self._encode_patches(s_x.view(B * K, C, H, W)).view(B, K * 64, -1)
+RuntimeError: view size is not compatible with input tensor's size and stride (at least one dimension spans across two contiguous subspaces). Use .reshape(...) instead.

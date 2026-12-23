@@ -1,0 +1,1 @@
+/home/homa/work/venv/bin/python -u scripts/analysis/p5_bank_parity.py 

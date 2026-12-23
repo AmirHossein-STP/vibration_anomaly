@@ -1,0 +1,1 @@
+env OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/homa/work/venv/bin/python -u scripts/analysis/p5_geom_snr.py 

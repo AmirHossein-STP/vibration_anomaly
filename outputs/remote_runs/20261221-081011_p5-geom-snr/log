@@ -1,0 +1,25 @@
+[cwru] 1416 windows in 2.8s
+[paderborn] 16234 windows in 28.0s
+[sqv_hr] 2751 windows in 12.8s
+[mafaulda_hr] 3096 windows in 21.0s
+[mfpt] 136 windows in 3.3s
+[dirg_hr_full] 2261 windows in 15.7s
+[sdust_hr_full] 20250 windows in 61.5s
+
+=== WP32 v3 Order-SNR + Sideband Contrast (6 LOGO Groups) ===
+                    fault_bacc  rec_IR  rec_OR  rec_Ball
+regime method                                           
+CG     snr_cos_ens      0.3724  0.4602  0.2273    0.4338
+       snr_physics      0.4742     NaN     NaN       NaN
+SC     snr_cos_ens      0.5488  0.4553  0.6281    0.5592
+       snr_physics      0.5121     NaN     NaN       NaN
+
+=== Per-Group CG fault_bacc ===
+method            snr_cos_ens  snr_physics
+group                                     
+G01_cwru               0.4585       0.5002
+G02_paderborn          0.0946       0.5079
+G03_spectraquest       0.3562       0.5166
+G05_mfpt               0.7279       1.0000
+G10_dirg               0.3734       0.1820
+G15_sdust              0.2239       0.1388

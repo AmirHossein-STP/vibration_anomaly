@@ -1,0 +1,18 @@
+[convnext_v2_s0] Loaded 121580 windows onto cuda (2.99 GB), seeds=[0], epochs=12
+/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_path2_train.py:231: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  [s0 G01_cwru        ] SC bacc=0.500 auc=0.943 | CG bacc=0.500 auc=0.868 (116s)
+/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_path2_train.py:231: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  [s0 G02_paderborn   ] SC bacc=0.500 auc=0.446 | CG bacc=0.500 auc=0.423 (117s)
+/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_path2_train.py:231: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  [s0 G03_spectraquest] SC bacc=0.250 auc=0.844 | CG bacc=0.250 auc=0.769 (117s)
+/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_path2_train.py:231: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  [s0 G05_mfpt        ] SC bacc=0.000 auc=0.915 | CG bacc=0.500 auc=0.966 (117s)
+/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_path2_train.py:231: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  [s0 G10_dirg        ] SC bacc=0.500 auc=0.470 | CG bacc=0.500 auc=0.515 (117s)
+/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_path2_train.py:231: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()

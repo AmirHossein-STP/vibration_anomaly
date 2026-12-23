@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_geom_mc_ims.py", line 25, in <module>
+    from p5_geom_snr_mc import MC_CACHE, SC_CACHE, load_mc_bank, load_sc_bank_for_mc
+ImportError: cannot import name 'load_mc_bank' from 'p5_geom_snr_mc' (/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_geom_snr_mc.py)

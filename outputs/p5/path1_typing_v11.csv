@@ -1,0 +1,15 @@
+dataset,group,regime,fault_bacc,rec_IR,rec_OR,rec_Ball,rec_Cage
+cwru,G01_cwru,SC,0.0978,0.0329,,0.1627,
+cwru,G01_cwru,CG,0.0987,0.0395,,0.1579,
+paderborn,G02_paderborn,SC,0.4785,0.2166,0.7404,,
+paderborn,G02_paderborn,CG,0.4724,0.3477,0.5971,,
+sqv_hr,G03_spectraquest,SC,0.4087,0.0008,0.8166,,
+sqv_hr,G03_spectraquest,CG,0.4331,0.0000,0.8661,,
+mafaulda_hr,G03_spectraquest,SC,0.3319,,0.5159,0.2963,0.1837
+mafaulda_hr,G03_spectraquest,CG,0.3851,,0.8249,0.1874,0.1431
+mfpt,G05_mfpt,SC,1.0000,,1.0000,,
+mfpt,G05_mfpt,CG,0.5000,0.0000,1.0000,,
+dirg_hr_full,G10_dirg,SC,0.1631,0.2074,,0.1187,
+dirg_hr_full,G10_dirg,CG,0.1025,0.0779,,0.1272,
+sdust_hr_full,G15_sdust,SC,0.1787,0.4135,0.0574,0.0652,
+sdust_hr_full,G15_sdust,CG,0.1110,0.3208,0.0089,0.0033,

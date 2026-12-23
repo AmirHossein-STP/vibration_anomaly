@@ -1,0 +1,23 @@
+Built xjtu_sy cache: (758, 2, 4, 48), labels={0: 376, 2: 203, 1: 120, 4: 59}
+Traceback (most recent call last):
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_geom_8grp_xjtu.py", line 159, in <module>
+    main()
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_geom_8grp_xjtu.py", line 133, in main
+    bank = build_bank(raw_cache, ch_mode, bctr)
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_geom_cg_push.py", line 93, in build_bank
+    R = reference_condition(wp_ds, h)
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p4_baselines.py", line 87, in reference_condition
+    c = h.groupby("condition").agg(speed=("speed", "first"), load=("load_n", "first"),
+  File "/home/homa/work/venv/lib/python3.10/site-packages/pandas/core/groupby/generic.py", line 1432, in aggregate
+    result = op.agg()
+  File "/home/homa/work/venv/lib/python3.10/site-packages/pandas/core/apply.py", line 190, in agg
+    return self.agg_dict_like()
+  File "/home/homa/work/venv/lib/python3.10/site-packages/pandas/core/apply.py", line 423, in agg_dict_like
+    return self.agg_or_apply_dict_like(op_name="agg")
+  File "/home/homa/work/venv/lib/python3.10/site-packages/pandas/core/apply.py", line 1603, in agg_or_apply_dict_like
+    result_index, result_data = self.compute_dict_like(
+  File "/home/homa/work/venv/lib/python3.10/site-packages/pandas/core/apply.py", line 462, in compute_dict_like
+    func = self.normalize_dictlike_arg(op_name, selected_obj, func)
+  File "/home/homa/work/venv/lib/python3.10/site-packages/pandas/core/apply.py", line 663, in normalize_dictlike_arg
+    raise KeyError(f"Column(s) {list(cols)} do not exist")
+KeyError: "Column(s) ['load_n', 'position', 'speed'] do not exist"

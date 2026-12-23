@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hardware Purchase Report — Vibration Anomaly Detection</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #263449;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 32px 24px 72px;
+    }
+    header.hero {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 60%, #172554 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+    .hero p.subtitle {
+      margin: 0;
+      color: var(--muted);
+      max-width: 720px;
+    }
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+    .badge.green { background: rgba(52, 211, 153, 0.12); color: var(--green); border-color: rgba(52, 211, 153, 0.3); }
+    .badge.amber { background: rgba(251, 191, 36, 0.12); color: var(--amber); border-color: rgba(251, 191, 36, 0.3); }
+    .btn-print {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-print:hover { opacity: 0.9; }
+
+    h2 {
+      font-size: 1.35rem;
+      margin: 36px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      color: #fff;
+    }
+    h3 {
+      font-size: 1.1rem;
+      margin: 0 0 8px;
+      color: #fff;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .kpi-card .label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .kpi-card .value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .kpi-card .sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .kpi-card.highlight { border-color: rgba(52, 211, 153, 0.5); }
+    .kpi-card.highlight .value { color: var(--green); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .price-pill {
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .price-pill.best {
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--green);
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(15, 23, 42, 0.45);
+    }
+    tr:last-child td { border-bottom: none; }
+    .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 220px 1fr 140px;
+      align-items: center;
+      gap: 14px;
+      margin: 10px 0;
+      font-size: 0.88rem;
+    }
+    .bar-track {
+      height: 14px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+    .bar-fill.green { background: linear-gradient(90deg, #10b981, #34d399); }
+    .bar-fill.amber { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+    .bar-fill.rose { background: linear-gradient(90deg, #e11d48, #fb7185); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .box {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+    }
+    .box h4 {
+      margin: 0 0 8px;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .box.pros h4 { color: var(--green); }
+    .box.cons h4 { color: var(--amber); }
+    ul { margin: 6px 0 0; padding-left: 18px; }
+    li { margin-bottom: 4px; }
+
+    .callout {
+      border-left: 4px solid var(--amber);
+      background: rgba(251, 191, 36, 0.08);
+      padding: 14px 18px;
+      border-radius: 0 10px 10px 0;
+      margin: 16px 0;
+      font-size: 0.92rem;
+    }
+    .callout.info {
+      border-left-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      background: #0f172a;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.85em;
+      color: #f8fafc;
+    }
+
+    .checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .checklist input { margin-top: 4px; transform: scale(1.15); }
+
+    @media print {
+      body { background: #fff; color: #0f172a; }
+      .container { padding: 0; max-width: 100%; }
+      header.hero, .card, .kpi-card, .box {
+        background: #fff !important;
+        color: #0f172a !important;
+        border-color: #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      .btn-print { display: none; }
+      h1, h2, h3, .kpi-card .value { color: #0f172a !important; }
+      th { background: #f1f5f9 !important; color: #334155 !important; }
+      td, th { border-color: #cbd5e1 !important; }
+      .muted, .kpi-card .sub, .hero p.subtitle { color: #475569 !important; }
+      code { background: #f1f5f9; color: #0f172a; }
+      a { color: #0369a1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <h1>Local Compute Hardware Purchase Report</h1>
+        <p class="subtitle">
+          Comprehensive hardware sizing, cross-store market research, and complete configured build options
+          to replace the rented GPU server for <strong>vibration_anomaly_detection</strong>.
+        </p>
+        <div class="meta-badges">
+          <span class="badge">Date: 2026-11-25</span>
+          <span class="badge green">Target Budget: ~500M Toman (Flexible)</span>
+          <span class="badge amber">Sources: stockland.ir, torob.com, lioncomputer.com, iranhpserver.com</span>
+        </div>
+      </div>
+      <button class="btn-print" onclick="window.print()">Print / Save as PDF</button>
+    </header>
+
+    <!-- KPI Summary -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="label">Current Rented Baseline</div>
+        <div class="value">RTX 3090 (24 GB)</div>
+        <div class="sub">8 CPU cores · 29 GiB RAM · 132 GB storage · Ubuntu 22.04</div>
+      </div>
+      <div class="kpi-card highlight">
+        <div class="label">Best Overall Pick</div>
+        <div class="value">479.1M Toman</div>
+        <div class="sub">HP Z840 (28C/56T) + RTX 3080 10GB + 32GB ECC + 1TB SSD</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">24 GB VRAM Parity Pick</div>
+        <div class="value">~503M–547M Toman</div>
+        <div class="sub">Dell Precision T5820 + RTX 3090 24GB + 32GB ECC + 1TB SSD</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">Best Value / Budget Saver</div>
+        <div class="value">278.1M Toman</div>
+        <div class="sub">HP Z440 (14C/28T) + RTX 3060 12GB + 32GB ECC + 1TB SSD</div>
+      </div>
+    </div>
+
+    <!-- Section 1: Project Workload & Flexible Requirements -->
+    <h2>1. Project Workload Profile &amp; Flexible Requirement Tiers</h2>
+    <p>
+      Based on <code>remote/README.md</code>, <code>MASTER_PLAN.md</code>, <code>remote/requirements-server.in</code>,
+      and <code>remote/requirements-p3b.txt</code>, the project has two distinct compute profiles:
+    </p>
+    <ul>
+      <li><strong>Physics &amp; Signal Processing (<code>v1.1.1</code> CPW+SES, FFT, CUSUM, <code>serving_core</code>):</strong> CPU- and RAM-bound. Benefits strongly from high core/thread counts (8–28+ cores) and &ge; 32 GB RAM when running multi-dataset sweeps across 18+ bearing datasets.</li>
+      <li><strong>Deep Learning &amp; Foundation Models (PyTorch multi-seed training, <code>M1</code>/<code>M2</code>, <code>MOMENT-1</code>):</strong> GPU-bound (NVIDIA CUDA 12.x). <code>MOMENT-1</code> and large batches benefit from 16–24 GB VRAM, while standard models run comfortably on 10–12 GB VRAM.</li>
+    </ul>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Minimum (Physics + Light ML)</th>
+            <th>Recommended (Balanced R&amp;D)</th>
+            <th>Full Server Parity (Heavy DL / MOMENT-1)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>GPU (NVIDIA CUDA)</strong></td>
+            <td>Optional / 6–8 GB VRAM</td>
+            <td><strong>10–12 GB VRAM</strong> (RTX 3060 12GB / 3080 10GB / 4070S / 5070)</td>
+            <td><strong>24 GB VRAM</strong> (RTX 3090)</td>
+          </tr>
+          <tr>
+            <td><strong>CPU</strong></td>
+            <td>4–6 cores / 8–12 threads</td>
+            <td><strong>8–16+ cores</strong> (Xeon E5 v4 / Core i5-i7 / Ryzen 7)</td>
+            <td><strong>8–28+ cores</strong> (Xeon W / Dual Xeon / Core i7-i9)</td>
+          </tr>
+          <tr>
+            <td><strong>System RAM</strong></td>
+            <td>16 GB</td>
+            <td><strong>32 GB</strong> (matches 29 GiB rented box)</td>
+            <td><strong>32–64 GB</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Storage</strong></td>
+            <td>256 GB SSD</td>
+            <td><strong>512 GB – 1 TB SSD</strong></td>
+            <td><strong>1 TB NVMe/SATA SSD</strong> (+ optional HDD)</td>
+          </tr>
+          <tr>
+            <td><strong>PSU</strong></td>
+            <td>500–650 W</td>
+            <td><strong>750–850 W</strong> (80+ Gold / Workstation)</td>
+            <td><strong>850–1125 W</strong> (80+ Gold / Workstation)</td>
+          </tr>
+          <tr>
+            <td><strong>OS / Stack</strong></td>
+            <td>Ubuntu 22.04 / 24.04 LTS</td>
+            <td>Ubuntu 22.04 / 24.04 + CUDA 12.x</td>
+            <td>Ubuntu 22.04 / 24.04 + CUDA 12.8</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Section 2: Visual Comparison -->
+    <h2>2. Visual Price &amp; Capability Comparison</h2>
+    <div class="card">
+      <h3>Total Configured Price vs. 500M Toman Reference</h3>
+      <div class="bar-row">
+        <div><strong>4. HP Z440 + RTX 3060 12GB</strong></div>
+        <div class="bar-track"><div class="bar-fill green" style="width: 46%;"></div></div>
+        <div class="num">278.1M Toman</div>
+      </div>
+      <div class="bar-row">
+        <div><strong>5. ASUS Prime + RTX 3060 12GB</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width: 72%;"></div></div>
+        <div class="num">~431.4M Toman</div>
+      </div>
+      <div class="bar-row">
+        <div><strong>2. HP Z840 + RTX 3080 10GB</strong></div>
+        <div class="bar-track"><div class="bar-fill green" style="width: 80%;"></div></div>
+        <div class="num">479.1M Toman</div>
+      </div>
+      <div class="bar-row">
+        <div><strong>1. Dell T5820 + RTX 3090 24GB</strong></div>
+        <div class="bar-track"><div class="bar-fill amber" style="width: 88%;"></div></div>
+        <div class="num">~503M–547M Toman</div>
+      </div>
+      <div class="bar-row">
+        <div><strong>3. i7-14700 + 4070S/5070 (Custom/OMEN)</strong></div>
+        <div class="bar-track"><div class="bar-fill rose" style="width: 96%;"></div></div>
+        <div class="num">~480M–672M Toman</div>
+      </div>
+      <p style="font-size: 0.82rem; color: var(--muted); margin-top: 10px;">
+        Note: Bar scale is normalized to 600M+ Toman so options above 500M remain visually comparable.
+        All totals above include <strong>32 GB RAM</strong> and <strong>1 TB SSD</strong>.
+      </p>
+    </div>
+
+    <!-- Section 3: Cross-Store Market Intelligence -->
+    <h2>3. Cross-Store Market Intelligence (Iran, Nov 2026)</h2>
+    <div class="callout info">
+      <strong>Pricing Methodology:</strong> Stock workstations on <code>stockland.ir</code> are modular—their headline price reflects a base configuration (typically 16 GB RAM, 256–500 GB SSD, and no discrete compute GPU). All totals in Section 4 include the <strong>actual component upgrade prices</strong> extracted from live configurators and cross-checked on <code>torob.com</code>.
+    </div>
+    <div class="callout">
+      <strong>Warning on Stale Reseller Listings:</strong> Some workstation reseller pages indexed on search engines (e.g., older cached pages on <code>iranhpserver.com</code> showing 24M–51M for T5820 or 39M–109M for Z840, and <code>stokala.com</code> out-of-stock pages) reflect outdated pricing. Use <code>stockland.ir</code> and live <code>torob.com</code> seller listings as your 2026 baseline, and always request a same-day pro-forma invoice (پیش‌فاکتور) before purchasing.
+    </div>
+
+    <!-- Section 4: Detailed Configured Options -->
+    <h2>4. Complete Configured Options (Itemized Specs &amp; Final Prices)</h2>
+
+    <!-- Option 1 -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3>Option 1 — Dell Precision T5820 + RTX 3090 24 GB (Full Server Parity)</h3>
+          <div style="color: var(--muted); font-size: 0.88rem;">Exact 24 GB VRAM parity with the rented RTX 3090 box for <code>MOMENT-1</code> and heavy PyTorch runs</div>
+        </div>
+        <span class="price-pill">~503M – 547M Toman</span>
+      </div>
+      <table>
+        <thead><tr><th>Component</th><th>Full Specification</th><th>Source</th><th class="num">Price (Toman)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Base Workstation</strong></td><td>Dell Precision T5820 Tower (Xeon W-2104 4C/4T, 16 GB DDR4 ECC, 256 GB SSD, Quadro K620 2GB, <strong>950W PSU</strong>)</td><td><a href="https://stockland.ir/products/dell-precision-t5820-xeon-w-2104" target="_blank">stockland.ir</a></td><td class="num">120,800,000</td></tr>
+          <tr><td><strong>RAM Upgrade</strong></td><td>+16 GB DDR4 ECC &rarr; <strong>32 GB total</strong></td><td>stockland.ir</td><td class="num">~26,700,000</td></tr>
+          <tr><td><strong>Storage Upgrade</strong></td><td>256 GB SSD &rarr; <strong>1 TB SSD</strong> (net upgrade)</td><td>stockland.ir</td><td class="num">~35,600,000</td></tr>
+          <tr><td><strong>Compute GPU</strong></td><td><strong>NVIDIA GeForce RTX 3090 24 GB</strong> (standalone)</td><td><a href="https://torob.com" target="_blank">torob.com</a> / <a href="https://stockland.ir/products/rtx-3090" target="_blank">stockland.ir</a></td><td class="num">320,000,000 – 364,500,000</td></tr>
+          <tr><td><strong>Final Configured Total</strong></td><td><strong>Xeon W + 32 GB ECC + 1 TB SSD + RTX 3090 24 GB + 950W PSU</strong></td><td>Combined</td><td class="num"><strong>~503.1M – 547.6M</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="two-col">
+        <div class="box pros">
+          <h4>Strengths</h4>
+          <ul>
+            <li>Full <strong>24 GB VRAM</strong>—identical to the rented server.</li>
+            <li>950W Dell workstation PSU and ECC memory.</li>
+            <li>Keeping initial 16 GB / 256 GB drops entry cost to <strong>~440.8M–485.3M</strong>.</li>
+          </ul>
+        </div>
+        <div class="box cons">
+          <h4>Caveats to Verify</h4>
+          <ul>
+            <li>Base Xeon W-2104 is 4 cores; ask seller to swap to a 6–8 core Xeon W-2135/W-2145 if available.</li>
+            <li>Confirm physical GPU length clearance and 8-pin PCIe power connectors in the T5820 chassis.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Option 2 -->
+    <div class="card" style="border-color: rgba(52, 211, 153, 0.45);">
+      <div class="card-header">
+        <div>
+          <h3>Option 2 — HP Z840 + RTX 3080 10 GB (Best Overall Single-Unit Workstation)</h3>
+          <div style="color: var(--muted); font-size: 0.88rem;">Assembled &amp; tested as one unit; massive 28-core CPU throughput + fast CUDA GPU under 500M</div>
+        </div>
+        <span class="price-pill best">479,100,000 Toman</span>
+      </div>
+      <table>
+        <thead><tr><th>Component</th><th>Full Specification</th><th>Source</th><th class="num">Price (Toman)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Base Workstation</strong></td><td>HP Z840 Dual-Socket Tower (<strong>2&times; Xeon E5-2680 v4 = 28C / 56T</strong>, 16 GB DDR4 ECC, 500 GB SATA SSD, basic GPU, <strong>1125W PSU</strong>)</td><td><a href="https://stockland.ir/products/hp-z840-configurable" target="_blank">stockland.ir</a></td><td class="num">234,400,000</td></tr>
+          <tr><td><strong>RAM Upgrade</strong></td><td>+16 GB DDR4 2400 ECC &rarr; <strong>32 GB total</strong></td><td>stockland.ir</td><td class="num">+26,700,000</td></tr>
+          <tr><td><strong>Storage Upgrade</strong></td><td>500 GB SATA SSD &rarr; <strong>1 TB SSD</strong> (net: 56.4M &minus; 20.8M)</td><td>stockland.ir</td><td class="num">+35,600,000</td></tr>
+          <tr><td><strong>GPU Upgrade</strong></td><td><strong>NVIDIA GeForce RTX 3080 10 GB</strong> (net: 193.4M &minus; 11M base)</td><td>stockland.ir</td><td class="num">+182,400,000</td></tr>
+          <tr><td><strong>Final Configured Total</strong></td><td><strong>28C/56T + 32 GB ECC + 1 TB SSD + RTX 3080 10 GB + 1125W PSU</strong></td><td>stockland.ir</td><td class="num"><strong>479,100,000</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size: 0.86rem; color: var(--muted); margin: 8px 0 0;">
+        <em>Optional CPU upgrade:</em> 2&times; Xeon E5-2697 v4 (<strong>36C / 72T</strong>) adds +20,800,000 Toman &rarr; <strong>499,900,000 Toman</strong>.
+      </p>
+      <div class="two-col">
+        <div class="box pros">
+          <h4>Strengths</h4>
+          <ul>
+            <li><strong>28 cores / 56 threads</strong> crushes parallel <code>v1.1.1</code> physics &amp; feature sweeps across 18+ datasets.</li>
+            <li>1125W workstation PSU; zero compatibility risk (configured &amp; tested together).</li>
+            <li>Fits cleanly under the 500M budget with 32 GB ECC + 1 TB SSD included.</li>
+          </ul>
+        </div>
+        <div class="box cons">
+          <h4>Trade-offs</h4>
+          <ul>
+            <li>10 GB VRAM (vs. 24 GB on 3090) requires smaller batch sizes or <code>fp16</code> for <code>MOMENT-1</code>.</li>
+            <li>Older DDR4 / PCIe 3.0 platform (still plenty fast for single-GPU DL).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Option 3 -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3>Option 3 — Modern DDR5 Platform: Core i7-14700 + RTX 4070 Super / 5070 12 GB</h3>
+          <div style="color: var(--muted); font-size: 0.88rem;">Latest-gen single-core speed, DDR5, and modern Ada/Blackwell Tensor cores</div>
+        </div>
+        <span class="price-pill">~480M – 672M Toman</span>
+      </div>
+      <table>
+        <thead><tr><th>Component</th><th>Full Specification</th><th>Source</th><th class="num">Price (Toman)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Platform A (Pre-built)</strong></td><td>HP OMEN 45L GT22 (i7-14700 20C/28T, 32 GB DDR5, 1 TB NVMe) + <strong>RTX 5070 12 GB</strong></td><td><a href="https://stockland.ir/products/case-hp-omen-45l-gt22-intel" target="_blank">stockland.ir</a></td><td class="num">~616M – 672M</td></tr>
+          <tr><td><strong>Platform B (Custom B760)</strong></td><td>B760 DDR5 MB + Core i7-14700 + 32 GB DDR5 + 1 TB NVMe + 850W Gold PSU + <strong>RTX 4070 Super 12 GB</strong></td><td><a href="https://lioncomputer.com" target="_blank">lioncomputer.com</a> / torob.com</td><td class="num">~480M – 540M</td></tr>
+        </tbody>
+      </table>
+      <div class="two-col">
+        <div class="box pros">
+          <h4>Strengths</h4>
+          <ul>
+            <li>Fastest single-core &amp; memory bandwidth (DDR5, PCIe 4.0/5.0).</li>
+            <li>12 GB VRAM with newer Tensor cores and lower power draw (~220–250W).</li>
+          </ul>
+        </div>
+        <div class="box cons">
+          <h4>Trade-offs</h4>
+          <ul>
+            <li>HP OMEN 45L exceeds 500M significantly once RAM + GPU are added.</li>
+            <li>Custom B760 build requires sourcing &amp; assembling parts via EasyPC / Torob sellers.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Option 4 -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3>Option 4 — HP Z440 + RTX 3060 12 GB (Best Value / Budget Saver)</h3>
+          <div style="color: var(--muted); font-size: 0.88rem;">Handles 95% of project workloads while saving ~220M Toman</div>
+        </div>
+        <span class="price-pill best">278,100,000 Toman</span>
+      </div>
+      <table>
+        <thead><tr><th>Component</th><th>Full Specification</th><th>Source</th><th class="num">Price (Toman)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Base Workstation</strong></td><td>HP Z440 Tower (<strong>Xeon E5-2680 v4 14C / 28T</strong>, 16 GB DDR4 ECC, 500 GB SSD, basic GPU, <strong>700W PSU</strong>)</td><td><a href="https://stockland.ir/products/hp-z440-configurable" target="_blank">stockland.ir</a></td><td class="num">84,300,000</td></tr>
+          <tr><td><strong>RAM Upgrade</strong></td><td>+16 GB DDR4 2400 ECC &rarr; <strong>32 GB total</strong></td><td>stockland.ir</td><td class="num">+32,700,000</td></tr>
+          <tr><td><strong>Storage Upgrade</strong></td><td>500 GB SATA SSD &rarr; <strong>1 TB SSD</strong> (net: 56.4M &minus; 20.8M)</td><td>stockland.ir</td><td class="num">+35,600,000</td></tr>
+          <tr><td><strong>GPU Upgrade</strong></td><td><strong>NVIDIA GeForce RTX 3060 12 GB</strong> (net: 136.5M &minus; 11M base)</td><td>stockland.ir</td><td class="num">+125,500,000</td></tr>
+          <tr><td><strong>Final Configured Total</strong></td><td><strong>14C/28T + 32 GB ECC + 1 TB SSD + RTX 3060 12 GB + 700W PSU</strong></td><td>stockland.ir</td><td class="num"><strong>278,100,000</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="two-col">
+        <div class="box pros">
+          <h4>Strengths</h4>
+          <ul>
+            <li><strong>12 GB VRAM</strong> (even more VRAM than RTX 3080 10 GB) at nearly half the 500M budget.</li>
+            <li>14 cores / 28 threads + 32 GB ECC + 1 TB SSD included.</li>
+          </ul>
+        </div>
+        <div class="box cons">
+          <h4>Trade-offs</h4>
+          <ul>
+            <li>~2–2.5&times; slower raw GPU compute than RTX 3080/3090.</li>
+            <li>700W PSU prevents upgrading to a 350W RTX 3090 later.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Option 5 -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3>Option 5 — ASUS Prime Eco (i5-14400) + RTX 3060 12 GB (Compact Modern Desktop)</h3>
+          <div style="color: var(--muted); font-size: 0.88rem;">Newer DDR5 office/home tower under 450M Toman</div>
+        </div>
+        <span class="price-pill">~431,400,000 Toman</span>
+      </div>
+      <table>
+        <thead><tr><th>Component</th><th>Full Specification</th><th>Source</th><th class="num">Price (Toman)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Base Desktop</strong></td><td>ASUS Prime Eco (ASUS H610 DDR5, i5-12400, 16 GB DDR5, <strong>750W PSU</strong>)</td><td><a href="https://stockland.ir/products/asus-prime-eco-i5-12400" target="_blank">stockland.ir</a></td><td class="num">199,800,000</td></tr>
+          <tr><td><strong>CPU Upgrade</strong></td><td><strong>Intel Core i5-14400 (10C / 16T)</strong> (net: 54.3M &minus; 51.1M)</td><td>stockland.ir</td><td class="num">+3,200,000</td></tr>
+          <tr><td><strong>RAM &amp; Storage</strong></td><td>+16 GB DDR5 (&rarr; 32 GB) + <strong>1 TB NVMe SSD</strong> (56.4M)</td><td>stockland.ir / Market</td><td class="num">~96,400,000</td></tr>
+          <tr><td><strong>GPU Upgrade</strong></td><td><strong>NVIDIA GeForce RTX 3060 12 GB</strong></td><td>stockland.ir</td><td class="num">+132,000,000</td></tr>
+          <tr><td><strong>Final Configured Total</strong></td><td><strong>i5-14400 + 32 GB DDR5 + 1 TB NVMe + RTX 3060 12 GB + 750W PSU</strong></td><td>Combined</td><td class="num"><strong>~431,400,000</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Section 5: Verification & Setup Checklist -->
+    <h2>5. Pre-Purchase Verification &amp; Setup Checklist</h2>
+    <div class="card checklist">
+      <label><input type="checkbox" /> <span><strong>Used/Stock GPU Stress Test:</strong> Require a 15–30 minute FurMark / <code>nvidia-smi</code> thermal &amp; VRAM check (especially on RTX 3090/3080) plus a written 7–30 day test warranty.</span></label>
+      <label><input type="checkbox" /> <span><strong>PSU &amp; Physical Fit (if buying Option 1):</strong> Confirm Dell T5820's 950W PSU has the required 8-pin PCIe connectors and physical clearance for the HP RTX 3090.</span></label>
+      <label><input type="checkbox" /> <span><strong>OS &amp; CUDA Parity:</strong> Install <strong>Ubuntu 22.04 LTS or 24.04 LTS</strong> with NVIDIA Driver 570+ and CUDA 12.x, then set up the Python environment using <code>remote/requirements-server.in</code> (and a separate venv for <code>remote/requirements-p3b.txt</code> if running <code>MOMENT-1</code>).</span></label>
+      <label><input type="checkbox" /> <span><strong>Data &amp; UPS Protection:</strong> Consider a 1500VA+ UPS / surge protector for long multi-seed training runs.</span></label>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_geom_mc_ims.py", line 210, in <module>
+    main()
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_geom_mc_ims.py", line 93, in main
+    X_all, y_all, g_all = load_7grp_sc()
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_geom_mc_ims.py", line 63, in load_7grp_sc
+    idx_h = cap(hc.index.to_numpy(), 80, 0)
+TypeError: cap() takes 1 positional argument but 3 were given

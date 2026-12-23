@@ -1,0 +1,74 @@
+
+=== SC | G15_sdust | det=1841/2000 ===
+CM (rows=true IR,OR,Ball; cols=pred IR,OR,Ball):
+ [[ 18 466  58]
+ [514 231   5]
+ [ 22   1 526]]
+  true=IR   (n=542): ir_sum=7.69 or_sum=6.48 ba_sum=2.28 | ir_max=4.94 or_max=6.54 ba_max=1.66 | ir_sb=0.20 or_sb=0.33 ba_sb=-0.04
+  true=OR   (n=750): ir_sum=9.80 or_sum=3.95 ba_sum=0.87 | ir_max=9.42 or_max=3.72 ba_max=0.61 | ir_sb=0.53 or_sb=0.41 ba_sb=1.78
+  true=Ball (n=549): ir_sum=2.11 or_sum=1.91 ba_sum=2.24 | ir_max=1.78 or_max=1.53 ba_max=1.52 | ir_sb=1.23 or_sb=1.74 ba_sb=0.84
+
+=== SC | G10_dirg | det=739/1360 ===
+CM (rows=true IR,OR,Ball; cols=pred IR,OR,Ball):
+ [[ 21  63 238]
+ [  0   0   0]
+ [ 57  39 321]]
+  true=IR   (n=322): ir_sum=2.61 or_sum=10.00 ba_sum=2.95 | ir_max=2.12 or_max=6.73 ba_max=2.03 | ir_sb=2.75 or_sb=4.55 ba_sb=5.76
+  true=Ball (n=417): ir_sum=2.66 or_sum=6.22 ba_sum=4.03 | ir_max=2.03 or_max=4.59 ba_max=2.60 | ir_sb=3.31 or_sb=3.12 ba_sb=4.37
+
+=== SC | G01_cwru | det=215/320 ===
+CM (rows=true IR,OR,Ball; cols=pred IR,OR,Ball):
+ [[ 53   0   4]
+ [  0   0   0]
+ [  4 135  19]]
+  true=IR   (n= 57): ir_sum=10.33 or_sum=5.38 ba_sum=2.54 | ir_max=5.72 or_max=5.36 ba_max=2.44 | ir_sb=2.52 or_sb=-0.27 ba_sb=0.11
+  true=Ball (n=158): ir_sum=3.23 or_sum=8.10 ba_sum=3.43 | ir_max=3.09 or_max=4.65 ba_max=3.14 | ir_sb=-0.00 or_sb=2.22 ba_sb=1.16
+
+=== SC | G02_paderborn | det=265/560 ===
+CM (rows=true IR,OR,Ball; cols=pred IR,OR,Ball):
+ [[112   6   9]
+ [  4  85   2]
+ [  0   0  47]]
+
+=== SC | G18_upm | det=124/240 ===
+CM (rows=true IR,OR,Ball; cols=pred IR,OR,Ball):
+ [[15  0  0]
+ [ 0 15  0]
+ [ 4  9 81]]
+
+=== CG | G15_sdust | det=1778/1920 ===
+CM (rows=true IR,OR,Ball; cols=pred IR,OR,Ball):
+ [[159 360   7]
+ [720   0   0]
+ [ 32   1 499]]
+  true=IR   (n=526): ir_sum=6.84 or_sum=6.15 ba_sum=1.87 | ir_max=4.66 or_max=6.24 ba_max=1.27 | ir_sb=0.59 or_sb=0.40 ba_sb=0.00
+  true=OR   (n=720): ir_sum=9.65 or_sum=0.81 ba_sum=1.06 | ir_max=8.98 or_max=1.78 ba_max=0.70 | ir_sb=1.01 or_sb=0.43 ba_sb=2.00
+  true=Ball (n=532): ir_sum=2.39 or_sum=1.48 ba_sum=2.34 | ir_max=2.13 or_max=1.37 ba_max=1.56 | ir_sb=1.89 or_sb=1.67 ba_sb=1.70
+
+=== CG | G10_dirg | det=695/1280 ===
+CM (rows=true IR,OR,Ball; cols=pred IR,OR,Ball):
+ [[169  43 104]
+ [  0   0   0]
+ [126  22 231]]
+  true=IR   (n=316): ir_sum=2.28 or_sum=7.37 ba_sum=2.00 | ir_max=1.83 or_max=5.22 ba_max=1.39 | ir_sb=3.65 or_sb=5.09 ba_sb=4.65
+  true=Ball (n=379): ir_sum=2.39 or_sum=5.33 ba_sum=2.75 | ir_max=1.66 or_max=3.96 ba_max=1.85 | ir_sb=3.62 or_sb=4.30 ba_sb=3.92
+
+=== CG | G01_cwru | det=153/240 ===
+CM (rows=true IR,OR,Ball; cols=pred IR,OR,Ball):
+ [[ 39   0   1]
+ [  0   0   0]
+ [  2 100  11]]
+  true=IR   (n= 40): ir_sum=10.65 or_sum=5.50 ba_sum=2.08 | ir_max=5.88 or_max=5.48 ba_max=1.99 | ir_sb=2.40 or_sb=-0.24 ba_sb=-0.18
+  true=Ball (n=113): ir_sum=3.31 or_sum=7.83 ba_sum=2.64 | ir_max=3.19 or_max=4.57 ba_max=2.40 | ir_sb=-0.13 or_sb=2.30 ba_sb=1.43
+
+=== CG | G02_paderborn | det=236/480 ===
+CM (rows=true IR,OR,Ball; cols=pred IR,OR,Ball):
+ [[68  1 40]
+ [ 0 57 23]
+ [ 0  0 47]]
+
+=== CG | G18_upm | det=160/160 ===
+CM (rows=true IR,OR,Ball; cols=pred IR,OR,Ball):
+ [[  0   0  15]
+ [  0   0  15]
+ [  0   0 130]]

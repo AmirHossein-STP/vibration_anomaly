@@ -1,0 +1,44 @@
+[dirg_hr_full MC] 2261 windows, shape=(6, 7, 48) in 101.8s
+[sdust_hr_full MC] 20250 windows, shape=(6, 7, 48) in 387.9s
+[mafaulda_hr MC] 3096 windows, shape=(2, 7, 48) in 44.3s
+[saarland_hr_full MC] 23020 windows, shape=(3, 7, 48) in 148.4s
+Loaded 986 condition-blocks across 7 LOGO groups: ['G01_cwru', 'G02_paderborn', 'G03_spectraquest', 'G05_mfpt', 'G10_dirg', 'G12_saarland', 'G15_sdust']
+
+=== WP32 v10 Multi-Channel Consensus + 7 LOGO Groups ===
+                        fault_bacc  rec_IR  rec_OR  rec_Ball
+regime method                                               
+CG     cos_mlp3_mc_det      0.4737  0.5104  0.5572    0.5464
+       cos_mlp3_mc_rec      0.4796  0.4936  0.5556    0.6186
+       cos_mlp3_mc_win      0.4710  0.4856  0.5130    0.6086
+       hybrid_mc_det        0.4775  0.5619  0.6624    0.3767
+       hybrid_mc_rec        0.4930  0.5211  0.6264    0.5507
+       hybrid_mc_win        0.4857  0.5390  0.6129    0.4888
+       phys_mc_det          0.4561  0.5695  0.6808    0.2593
+       phys_mc_rec          0.4870  0.5909  0.6443    0.3672
+       phys_mc_win          0.4758  0.5769  0.6425    0.3528
+       wp32c_mc_det         0.4826  0.4897  0.6635    0.4746
+       wp32c_mc_rec         0.4920  0.4792  0.6414    0.5595
+       wp32c_mc_win         0.4760  0.4568  0.6109    0.5437
+SC     cos_mlp3_mc_det      0.7140  0.7136  0.6879    0.6767
+       cos_mlp3_mc_rec      0.6853  0.6774  0.5584    0.7610
+       cos_mlp3_mc_win      0.6622  0.6651  0.5675    0.7099
+       hybrid_mc_det        0.6629  0.7349  0.7244    0.3682
+       hybrid_mc_rec        0.6416  0.6698  0.6101    0.5554
+       hybrid_mc_win        0.6275  0.6772  0.6153    0.4913
+       phys_mc_det          0.6313  0.7304  0.7327    0.2298
+       phys_mc_rec          0.5973  0.6608  0.6410    0.3534
+       phys_mc_win          0.5907  0.6664  0.6496    0.3132
+       wp32c_mc_det         0.6947  0.7078  0.7046    0.5798
+       wp32c_mc_rec         0.6675  0.6822  0.5732    0.6696
+       wp32c_mc_win         0.6477  0.6614  0.5911    0.6329
+
+=== Per-Group CG (det) ===
+method            cos_mlp3_mc_det  hybrid_mc_det  phys_mc_det  wp32c_mc_det
+group                                                                      
+G01_cwru                   0.5449         0.5733       0.5710        0.5403
+G02_paderborn              0.3653         0.5372       0.5620        0.6226
+G03_spectraquest           0.4773         0.5488       0.5705        0.4194
+G05_mfpt                   0.9637         1.0000       1.0000        0.9143
+G10_dirg                   0.5150         0.3748       0.2676        0.4729
+G12_saarland               0.0240         0.0006       0.0002        0.0116
+G15_sdust                  0.4255         0.3077       0.2211        0.3970

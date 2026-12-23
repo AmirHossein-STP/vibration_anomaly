@@ -1,0 +1,1 @@
+/home/homa/work/venv/bin/python -u scripts/analysis/p5_path2_train.py --arch transformer --seeds 0 --epochs 30 --episodes 2048 --batch-size 64 --lr 5e-4 --K 4 --save-ckpt --tag transformer_30ep_s0 

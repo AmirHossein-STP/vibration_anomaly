@@ -1,0 +1,1 @@
+python scripts/analysis/p5_geom_diag_weak3.py 

@@ -1,0 +1,43 @@
+[naive] Loaded 122593 windows, device=cuda, seeds=[0, 1, 2], epochs=15
+  [s0 G01_cwru        ] SC bacc=0.194 auc=0.548 | CG bacc=0.199 auc=0.545 (39s)
+  [s0 G02_paderborn   ] SC bacc=0.401 auc=0.649 | CG bacc=0.380 auc=0.652 (39s)
+  [s0 G03_spectraquest] SC bacc=0.223 auc=0.391 | CG bacc=0.238 auc=0.342 (39s)
+  [s0 G05_mfpt        ] SC bacc=0.567 auc=1.000 | CG bacc=0.521 auc=0.997 (37s)
+  [s0 G10_dirg        ] SC bacc=0.468 auc=0.492 | CG bacc=0.466 auc=0.496 (38s)
+  [s0 G12_saarland    ] SC bacc=0.042 auc=0.595 | CG bacc=0.043 auc=0.593 (38s)
+  [s0 G15_sdust       ] SC bacc=0.286 auc=0.210 | CG bacc=0.283 auc=0.197 (40s)
+  [s0 G16_jnu         ] SC bacc=0.187 auc=0.755 | CG bacc=0.281 auc=0.801 (40s)
+  [s0 G17_nln_emp     ] SC bacc=0.222 auc=0.570 | CG bacc=0.237 auc=0.594 (39s)
+  [s0 G18_upm         ] SC bacc=0.374 auc=0.647 | CG bacc=0.403 auc=0.647 (40s)
+  [s0 G20_arkansas    ] SC bacc=0.165 auc=0.224 | CG bacc=0.060 auc=0.262 (40s)
+  [s0 G21_seu         ] SC bacc=0.167 auc=0.271 | CG bacc=0.333 auc=0.273 (39s)
+  [s1 G01_cwru        ] SC bacc=0.362 auc=0.576 | CG bacc=0.357 auc=0.554 (40s)
+  [s1 G02_paderborn   ] SC bacc=0.021 auc=0.722 | CG bacc=0.012 auc=0.764 (37s)
+  [s1 G03_spectraquest] SC bacc=0.174 auc=0.603 | CG bacc=0.188 auc=0.585 (36s)
+  [s1 G05_mfpt        ] SC bacc=0.667 auc=0.656 | CG bacc=0.297 auc=0.839 (39s)
+  [s1 G10_dirg        ] SC bacc=0.388 auc=0.497 | CG bacc=0.380 auc=0.516 (37s)
+  [s1 G12_saarland    ] SC bacc=0.037 auc=0.542 | CG bacc=0.038 auc=0.543 (38s)
+  [s1 G15_sdust       ] SC bacc=0.244 auc=0.544 | CG bacc=0.234 auc=0.552 (39s)
+  [s1 G16_jnu         ] SC bacc=0.006 auc=0.688 | CG bacc=0.009 auc=0.707 (40s)
+  [s1 G17_nln_emp     ] SC bacc=0.207 auc=0.537 | CG bacc=0.165 auc=0.504 (40s)
+  [s1 G18_upm         ] SC bacc=0.379 auc=0.801 | CG bacc=0.403 auc=0.838 (39s)
+  [s1 G20_arkansas    ] SC bacc=0.000 auc=0.341 | CG bacc=0.038 auc=0.341 (38s)
+  [s1 G21_seu         ] SC bacc=0.000 auc=0.735 | CG bacc=0.000 auc=0.897 (38s)
+  [s2 G01_cwru        ] SC bacc=0.153 auc=0.414 | CG bacc=0.158 auc=0.405 (38s)
+  [s2 G02_paderborn   ] SC bacc=0.291 auc=0.602 | CG bacc=0.272 auc=0.626 (39s)
+  [s2 G03_spectraquest] SC bacc=0.216 auc=0.425 | CG bacc=0.248 auc=0.434 (38s)
+  [s2 G05_mfpt        ] SC bacc=0.533 auc=0.894 | CG bacc=0.422 auc=0.932 (39s)
+  [s2 G10_dirg        ] SC bacc=0.369 auc=0.600 | CG bacc=0.363 auc=0.631 (40s)
+  [s2 G12_saarland    ] SC bacc=0.035 auc=0.540 | CG bacc=0.036 auc=0.539 (39s)
+  [s2 G15_sdust       ] SC bacc=0.290 auc=0.368 | CG bacc=0.292 auc=0.360 (40s)
+  [s2 G16_jnu         ] SC bacc=0.064 auc=0.566 | CG bacc=0.000 auc=0.421 (38s)
+  [s2 G17_nln_emp     ] SC bacc=0.157 auc=0.501 | CG bacc=0.129 auc=0.533 (39s)
+  [s2 G18_upm         ] SC bacc=0.329 auc=0.902 | CG bacc=0.333 auc=0.915 (40s)
+  [s2 G20_arkansas    ] SC bacc=0.031 auc=0.278 | CG bacc=0.036 auc=0.415 (39s)
+  [s2 G21_seu         ] SC bacc=0.000 auc=0.736 | CG bacc=0.000 auc=0.557 (39s)
+
+=== [naive] LOGO Summary ===
+              fault_bacc  all_bacc     auc  worst_fa  rec_IR  rec_OR  rec_Ball  rec_Cage
+arch  regime                                                                            
+naive CG          0.2182    0.2841  0.5780    0.0978  0.2871  0.2485    0.1393    0.0035
+      SC          0.2291    0.2885  0.5672    0.1026  0.2719  0.2599    0.1376    0.0031

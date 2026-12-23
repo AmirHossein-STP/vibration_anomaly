@@ -1,0 +1,31 @@
+Built paderborn_ldm cache: (480, 2, 4, 48), labels={0: 240, 1: 120, 3: 120}
+
+=== WP32 v15: 9-Group LOGO + Paderborn LDM (shape_44, top2_bctr) ===
+                    fault_bacc  rec_IR  rec_OR  rec_Ball
+regime method                                           
+CG     cos_mlp_det      0.5936  0.6773  0.5436    0.5957
+       ens50_det        0.6142  0.6823  0.5640    0.6465
+       ens50_rec        0.5336  0.5948  0.4607    0.6132
+       wp32c_det        0.6183  0.6845  0.5882    0.6361
+SC     cos_mlp_det      0.7110  0.7743  0.7467    0.7190
+       ens50_det        0.7141  0.7749  0.7654    0.7086
+       ens50_rec        0.6727  0.6834  0.6292    0.7497
+       wp32c_det        0.7128  0.7819  0.7925    0.6528
+
+=== Confidence Gating (ens50_det, +paderborn_ldm) ===
+                   cov_of_det  fault_bacc  rec_IR  rec_OR  rec_Ball
+regime margin_thr                                                  
+CG     0.00            1.0000      0.6142  0.6823  0.5640    0.6465
+       0.15            0.8854      0.6180  0.6866  0.6067    0.6019
+       0.30            0.7932      0.6179  0.6690  0.6172    0.6129
+       0.45            0.6996      0.6245  0.6477  0.6416    0.6333
+SC     0.00            1.0000      0.7141  0.7749  0.7654    0.7086
+       0.15            0.9000      0.7267  0.7859  0.7819    0.7080
+       0.30            0.8084      0.7571  0.7903  0.7936    0.7222
+       0.45            0.6555      0.7516  0.7711  0.8002    0.7152
+
+=== Sealed IMS (Rexnord ZA-2115) with WP32 v15 (shape_44 + top2_bctr + 9-group) ===
+  T1_B3 (true=IR  , n_det=3/30): cos_mlp=IR   (0.600) | wp32c=IR   (0.667) | ens50=IR   (0.600) | det_ens=IR   (1.000)
+  T1_B4 (true=Ball, n_det=12/30): cos_mlp=Ball (0.967) | wp32c=Ball (0.900) | ens50=Ball (0.933) | det_ens=Ball (0.917)
+  T2_B1 (true=OR  , n_det=4/30): cos_mlp=Ball (0.133) | wp32c=IR   (0.167) | ens50=Ball (0.133) | det_ens=OR   (0.500)
+  T3_B3 (true=OR  , n_det=1/30): cos_mlp=Ball (0.100) | wp32c=IR   (0.133) | ens50=Ball (0.133) | det_ens=OR   (1.000)

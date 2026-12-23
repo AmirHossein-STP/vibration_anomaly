@@ -1,0 +1,385 @@
+diff --git a/remote/datasets/condense_dirg.py b/remote/datasets/condense_dirg.py
+index 63bf133..be89660 100644
+--- a/remote/datasets/condense_dirg.py
++++ b/remote/datasets/condense_dirg.py
+@@ -28,34 +28,51 @@ NAME = re.compile(r"^C(?P<n>\d)A_(?P<f>\d+)_(?P<v>\d+)_(?P<m>\d)\.mat$")
+ SEVERITY = {1: 450, 2: 250, 3: 150, 4: 450, 5: 250, 6: 150}
+ 
+ 
+-def job(item: tuple[str, str], out: Path) -> list[dict]:
+-    zpath, member = item
+-    base = member.rsplit("/", 1)[-1]
+-    m = NAME.match(base)
+-    with zipfile.ZipFile(zpath) as z:
+-        d = sio.loadmat(io.BytesIO(z.read(member)))
+-    arr = d[base[:-4]]
+-    x = arr[:, 1:3]
+-    n, f, v = int(m["n"]), int(m["f"]), int(m["v"])
+-    load_n = round(v / 0.499)
+-    load_nom = min((0, 1000, 1400, 1800), key=lambda L: abs(L - load_n))
+-    label = 0 if n == 0 else (1 if n <= 3 else 3)
+-    row = {"source_file": member, "dataset": "dirg", "lab": "polito", "rig": "dirg", "unit": "dirg/B1",
+-           "bearing_id": f"dirg/B1-{n}A", "bearing_model": "roller Z10 d9.0 D40.5", "condition": f"{f}Hz_{load_nom}N",
+-           "rpm": f * 60, "varying_speed": 0, "load": load_n, "load_unit": "N radial", "label": label,
+-           "fault_raw": f"{n}A", "severity": SEVERITY.get(n, 0), "damage_mode": "artificial", "repeat": int(m["m"]),
+-           "note": "rpm is nominal; actual is lower under load"}
+-    return [write_record(out, base[:-4], x, FS_RAW, row, ["A1_radial_y", "A1_radial_z"])]
++ALL_CHANNELS = ["A1_axial_x", "A1_radial_y", "A1_radial_z", "A2_axial_x", "A2_radial_y", "A2_radial_z"]
++DEFAULT_CHANNELS = ["A1_radial_y", "A1_radial_z"]
++
++
++class Job:
++    """Condense one DIRG .mat member with either 2 default channels or all 6 channels."""
++
++    def __init__(self, all_channels: bool = False) -> None:
++        self.all_channels = all_channels
++
++    def __call__(self, item: tuple[str, str], out: Path) -> list[dict]:
++        zpath, member = item
++        base = member.rsplit("/", 1)[-1]
++        m = NAME.match(base)
++        with zipfile.ZipFile(zpath) as z:
++            d = sio.loadmat(io.BytesIO(z.read(member)))
++        arr = d[base[:-4]]
++        if self.all_channels:
++            x = arr[:, :6]
++            channels = ALL_CHANNELS
++        else:
++            x = arr[:, 1:3]
++            channels = DEFAULT_CHANNELS
++        n, f, v = int(m["n"]), int(m["f"]), int(m["v"])
++        load_n = round(v / 0.499)
++        load_nom = min((0, 1000, 1400, 1800), key=lambda L: abs(L - load_n))
++        label = 0 if n == 0 else (1 if n <= 3 else 3)
++        row = {"source_file": member, "dataset": "dirg", "lab": "polito", "rig": "dirg", "unit": "dirg/B1",
++               "bearing_id": f"dirg/B1-{n}A", "bearing_model": "roller Z10 d9.0 D40.5", "condition": f"{f}Hz_{load_nom}N",
++               "rpm": f * 60, "varying_speed": 0, "load": load_n, "load_unit": "N radial", "label": label,
++               "fault_raw": f"{n}A", "severity": SEVERITY.get(n, 0), "damage_mode": "artificial", "repeat": int(m["m"]),
++               "note": "rpm is nominal; actual is lower under load"}
++        return [write_record(out, base[:-4], x, FS_RAW, row, channels)]
+ 
+ 
+ def main() -> None:
+-    a = common_args(__doc__).parse_args()
++    p = common_args(__doc__)
++    p.add_argument("--all-channels", action="store_true", help="Keep all 6 triaxial channels instead of A1 radial y/z only")
++    a = p.parse_args()
+     items = []
+     for zp in sorted(a.raw_dir.rglob("VariableSpeedAndLoad.zip")):
+         with zipfile.ZipFile(zp) as z:
+             items += [(str(zp), n) for n in z.namelist() if NAME.match(n.rsplit("/", 1)[-1])]
+     Bank(a.out, "dirg", {"lab": "Politecnico di Torino", "geometry": "Z=10, d=9.0 mm, D=40.5 mm, alpha=0 (Table 1)"}).run(
+-        items, job, jobs_arg(a.jobs))
++        items, Job(all_channels=a.all_channels), jobs_arg(a.jobs))
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/remote/datasets/condense_saarland.py b/remote/datasets/condense_saarland.py
+index bb8bdbf..735ad7f 100644
+--- a/remote/datasets/condense_saarland.py
++++ b/remote/datasets/condense_saarland.py
+@@ -25,29 +25,42 @@ from bank import Bank, common_args, jobs_arg, write_record
+ 
+ FS_RAW = 20000
+ KEEP_S = 30
++DEFAULT_COLS = ["Mod1/ai0", "Mod1/ai2"]
++ALL_COLS = ["Mod1/ai0", "Mod1/ai1", "Mod1/ai2"]
+ 
+ 
+-def job(item: tuple[str, dict], out: Path) -> list[dict]:
+-    zpath, r = item
+-    with zipfile.ZipFile(zpath) as z:
+-        df = pd.read_csv(io.BytesIO(z.read(r["member"])), usecols=["Mod1/ai0", "Mod1/ai2"], nrows=FS_RAW * KEEP_S)
+-    x = df.to_numpy(dtype=np.float64)
+-    b, ds = int(r["Bearing"]), int(r["DamageState"])
+-    pos = "ABCD"[int(r["Position"]) - 1]
+-    row = {"source_file": r["member"], "dataset": "saarland", "lab": "zema", "rig": "saarland",
+-           "unit": f"saarland/B{b}", "bearing_id": f"saarland/B{b}", "bearing_model": "NU206-E-XL-TVP2",
+-           "condition": f"S{int(r['SpeedTarget'])}_F{int(r['ForceLevel'])}_P{pos}", "rpm": float(r["SpeedRPM"]),
+-           "varying_speed": 0, "load": int(r["ForceLevel"]), "load_unit": "force level 0-3",
+-           "label": 1 if ds else 0, "fault_raw": r["folder_damage"], "severity": float(r["DamageWidthMM"]),
+-           "damage_mode": "artificial", "position": pos, "repeat": int(r["Run"]),
+-           "note": ";".join(f"{k}={r[k]}" for k in ("SensorMounting", "CouplingMounting", "SecondShaft")
+-                            if str(r[k]) not in ("0", "0.0", "nan"))}
+-    rec = r["Filename"][:-4]
+-    return [write_record(out, rec, x, FS_RAW, row, ["ai0", "ai2"])]
++class Job:
++    """Condense one Saarland CSV member with configurable channels and duration."""
++
++    def __init__(self, all_channels: bool = False, keep_s: int = KEEP_S) -> None:
++        self.cols = ALL_COLS if all_channels else DEFAULT_COLS
++        self.channels = [c.split("/", 1)[-1] for c in self.cols]
++        self.nrows = FS_RAW * keep_s if keep_s > 0 else None
++
++    def __call__(self, item: tuple[str, dict], out: Path) -> list[dict]:
++        zpath, r = item
++        with zipfile.ZipFile(zpath) as z:
++            df = pd.read_csv(io.BytesIO(z.read(r["member"])), usecols=self.cols, nrows=self.nrows)
++        x = df[self.cols].to_numpy(dtype=np.float64)
++        b, ds = int(r["Bearing"]), int(r["DamageState"])
++        pos = "ABCD"[int(r["Position"]) - 1]
++        row = {"source_file": r["member"], "dataset": "saarland", "lab": "zema", "rig": "saarland",
++               "unit": f"saarland/B{b}", "bearing_id": f"saarland/B{b}", "bearing_model": "NU206-E-XL-TVP2",
++               "condition": f"S{int(r['SpeedTarget'])}_F{int(r['ForceLevel'])}_P{pos}", "rpm": float(r["SpeedRPM"]),
++               "varying_speed": 0, "load": int(r["ForceLevel"]), "load_unit": "force level 0-3",
++               "label": 1 if ds else 0, "fault_raw": r["folder_damage"], "severity": float(r["DamageWidthMM"]),
++               "damage_mode": "artificial", "position": pos, "repeat": int(r["Run"]),
++               "note": ";".join(f"{k}={r[k]}" for k in ("SensorMounting", "CouplingMounting", "SecondShaft")
++                                if str(r[k]) not in ("0", "0.0", "nan"))}
++        rec = r["Filename"][:-4]
++        return [write_record(out, rec, x, FS_RAW, row, self.channels)]
+ 
+ 
+ def main() -> None:
+-    a = common_args(__doc__).parse_args()
++    p = common_args(__doc__)
++    p.add_argument("--all-channels", action="store_true", help="Keep all 3 axes (ai0, ai1, ai2) instead of ai0/ai2 only")
++    p.add_argument("--keep-s", type=int, default=KEEP_S, help="Seconds per recording to keep (0 = full recording)")
++    a = p.parse_args()
+     zp = next(a.raw_dir.rglob("Data.zip"))
+     info = pd.read_csv(next(a.raw_dir.rglob("info.csv")))
+     with zipfile.ZipFile(zp) as z:
+@@ -71,7 +84,8 @@ def main() -> None:
+           f"not in zip {missing}, folder/name mismatch {mism}", flush=True)
+     Bank(a.out, "saarland", {"lab": "Saarland University / ZeMA", "geometry": "NU206-E-XL-TVP2 [catalogue]",
+                              "taken": len(items), "info_rows": len(info), "missing": missing,
+-                             "folder_name_mismatch": mism, "kept_seconds": KEEP_S}).run(items, job, jobs_arg(a.jobs))
++                             "folder_name_mismatch": mism, "kept_seconds": a.keep_s if a.keep_s > 0 else "full"}).run(
++        items, Job(all_channels=a.all_channels, keep_s=a.keep_s), jobs_arg(a.jobs))
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/remote/datasets/condense_sdust.py b/remote/datasets/condense_sdust.py
+index cf403c4..d8c9642 100644
+--- a/remote/datasets/condense_sdust.py
++++ b/remote/datasets/condense_sdust.py
+@@ -24,41 +24,50 @@ from bank import Bank, common_args, jobs_arg, write_record
+ NAME = re.compile(r"^(?P<s>NC|IF|OF|RF)(?P<sev>[\d.]*)\s+(?P<speed>\d+(?:[~-]\d+)?)\s+(?P<load>\d+)(?:\s+(?P<rep>\d+))?\.mat$")
+ LABEL = {"NC": 0, "IF": 1, "OF": 2, "RF": 3}
+ KEEP = ["zcjxia:+Z", "zcjxia:+Y"]
++ALL_CHANNELS = ["zcjshang:+Z", "zcjshang:+Y", "zcjshang:+X", "zcjxia:+Z", "zcjxia:+Y", "zcjxia:+X"]
+ 
+ 
+-def job(path: Path, out: Path) -> list[dict]:
+-    m = NAME.match(path.name)
+-    if not m:
+-        print(f"  skip {path.name}", flush=True)
+-        return []
+-    S = sio.loadmat(path, squeeze_me=True, struct_as_record=False)["Signal"]
+-    labels = [str(s) for s in S.function_record.primary_channel.label]
+-    cols = [labels.index(k) for k in KEEP]
+-    x = np.asarray(S.y_values.values)[:, cols]
+-    fs = 1.0 / float(S.x_values.increment)
+-    sp = m["speed"].replace("-", "~")     # OF0.6 writes 1000-2000 for 1000~2000
+-    varying = "~" in sp
+-    lo, hi = (int(v) for v in sp.split("~")) if varying else (int(sp), int(sp))
+-    s = m["s"]
+-    rep = m["rep"]
+-    rec = f"{s}{m['sev']}_{sp.replace('~', '-')}_{m['load']}" + (f"_r{rep}" if rep is not None else "")
+-    row = {"source_file": path.name, "dataset": "sdust", "lab": "sdust", "rig": "sdust", "unit": "sdust/rig",
+-           "bearing_id": f"sdust/{s}{m['sev']}", "bearing_model": "6205", "condition": f"{sp}rpm_{m['load']}N",
+-           "rpm": "" if varying else lo, "rpm_min": lo, "rpm_max": hi, "varying_speed": int(varying),
+-           "load": int(m["load"]), "load_unit": "N", "label": LABEL[s], "fault_raw": s,
+-           "severity": m["sev"] or 0, "damage_mode": "artificial", "repeat": rep or ""}
+-    return [write_record(out, rec, x, fs, row, KEEP)]
++class Job:
++    """Condense one SDUST .mat file with either the 2 default channels or all 6 channels."""
++
++    def __init__(self, all_channels: bool = False) -> None:
++        self.keep = ALL_CHANNELS if all_channels else KEEP
++
++    def __call__(self, path: Path, out: Path) -> list[dict]:
++        m = NAME.match(path.name)
++        if not m:
++            print(f"  skip {path.name}", flush=True)
++            return []
++        S = sio.loadmat(path, squeeze_me=True, struct_as_record=False)["Signal"]
++        labels = [str(s) for s in S.function_record.primary_channel.label]
++        cols = [labels.index(k) for k in self.keep]
++        x = np.asarray(S.y_values.values)[:, cols]
++        fs = 1.0 / float(S.x_values.increment)
++        sp = m["speed"].replace("-", "~")     # OF0.6 writes 1000-2000 for 1000~2000
++        varying = "~" in sp
++        lo, hi = (int(v) for v in sp.split("~")) if varying else (int(sp), int(sp))
++        s = m["s"]
++        rep = m["rep"]
++        rec = f"{s}{m['sev']}_{sp.replace('~', '-')}_{m['load']}" + (f"_r{rep}" if rep is not None else "")
++        row = {"source_file": path.name, "dataset": "sdust", "lab": "sdust", "rig": "sdust", "unit": "sdust/rig",
++               "bearing_id": f"sdust/{s}{m['sev']}", "bearing_model": "6205", "condition": f"{sp}rpm_{m['load']}N",
++               "rpm": "" if varying else lo, "rpm_min": lo, "rpm_max": hi, "varying_speed": int(varying),
++               "load": int(m["load"]), "load_unit": "N", "label": LABEL[s], "fault_raw": s,
++               "severity": m["sev"] or 0, "damage_mode": "artificial", "repeat": rep or ""}
++        return [write_record(out, rec, x, fs, row, self.keep)]
+ 
+ 
+ def main() -> None:
+-    a = common_args(__doc__).parse_args()
++    p = common_args(__doc__)
++    p.add_argument("--all-channels", action="store_true", help="Keep all 6 triaxial channels instead of zcjxia:+Z/+Y only")
++    a = p.parse_args()
+     allmat = sorted(a.raw_dir.rglob("*.mat"))
+     bad = [p.name for p in allmat if not NAME.match(p.name)]
+     if bad:
+         raise SystemExit(f"sdust: {len(bad)} file names not understood (fix NAME, nothing written): {bad[:10]}")
+     files = allmat
+     Bank(a.out, "sdust", {"lab": "SDUST", "geometry": "6205: Z=9, d=7.938 mm (PDF Table 1)"}).run(
+-        files, job, jobs_arg(a.jobs))
++        files, Job(all_channels=a.all_channels), jobs_arg(a.jobs))
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/remote/datasets/registry.yaml b/remote/datasets/registry.yaml
+index 56412e0..214c8d9 100644
+--- a/remote/datasets/registry.yaml
++++ b/remote/datasets/registry.yaml
+@@ -606,3 +606,140 @@ datasets:
+     condense_args:
+     - --fs-out
+     - native
++
++  # --- Phase 5 WP34/WP35 additions (2026-12-15) ---
++
++  unsw:
++    version: hf-alidi-parquet
++    role: dev
++    stage: vault
++    expected_gb: 0.56
++    license: "CC BY 4.0"
++    citation: "UNSW Bearing Run-to-Failure Dataset (Mendeley h4df4mgrfb v3; HF mirror alidi/bearing-run2failure-unsw)"
++    notes: "4 run-to-failure tests, 51.2 kHz + 2 encoders, natural OR spall growth from seeded defect. Parquet format."
++    sources:
++      - kind: hf_tree
++        repo: alidi/bearing-run2failure-unsw
++        include: '^(data/.*\.parquet|README\.md)$'
++
++  wind_turbine:
++    version: mathworks-github-main
++    role: sealed
++    exam: WP35
++    stage: vault
++    expected_gb: 0.23
++    license: "CC BY-NC-SA 4.0"
++    citation: "MathWorks Wind Turbine High-Speed Bearing Prognosis Data, GitHub mathworks/WindTurbineHighSpeedBearingPrognosis-Data"
++    notes: "2 MW wind turbine, real inner-race fault over 50 days, 97.6 kHz, 6 s/day. WP35 field-realism test (never trained on)."
++    sources:
++      - kind: github_tree
++        repo: mathworks/WindTurbineHighSpeedBearingPrognosis-Data
++        ref: main
++        include: '\.(mat|md)$'
++
++  seu:
++    version: github-master-bearing
++    role: dev
++    stage: vault
++    expected_gb: 0.81
++    license: "None stated (public research dataset, SEU)"
++    citation: "Shao et al., Southeast University Gearbox/Bearing Dataset, GitHub cathysiyu/Mechanical-datasets"
++    notes: "gearbox/bearingset/ only (10 CSVs + readme). Dedupe CWRU copies before training (notes/32)."
++    sources:
++      - kind: github_tree
++        repo: cathysiyu/Mechanical-datasets
++        ref: master
++        include: '^gearbox/bearingset/.*'
++
++  dirg_hr_full:
++    version: zenodo-3559553-vsl-native-6ch
++    role: dev
++    stage: ssd
++    expected_gb: 0.7
++    license: CC BY 4.0
++    citation: 'Daga, Fasana, Marchesiello, Garibaldi, The Politecnico di Torino rolling bearing test rig: description and analysis of open access data, MSSP 120 (2019) 252-273; Zenodo 3559553'
++    notes: VariableSpeedAndLoad only; all 6 triaxial channels (A1 + A2) at native 51.2 kHz (p4bank-2).
++    sources:
++    - kind: zenodo
++      record: 3559553
++      include: ^(VariableSpeedAndLoad\.zip|Description and analysis of open access data\.pdf)$
++    condense: condense_dirg
++    condense_args:
++    - --fs-out
++    - native
++    - --all-channels
++
++  sdust_hr_full:
++    version: github-main-bearing-native-6ch
++    role: dev
++    stage: ssd
++    expected_gb: 4.5
++    license: None stated (public; cite the papers listed in the dataset PDF)
++    citation: Wang J. et al., Attention guided multi-wavelet adversarial network for cross domain fault diagnosis, KBS 284 (2024) 111285; GitHub JRWang-SDUST/SDUST-Dataset
++    notes: Bearing folder only (381 .mat, 19.2 GB raw); all 6 triaxial channels (zcjshang + zcjxia) at native 25.6 kHz (p4bank-2).
++    sources:
++    - kind: github_tree
++      repo: JRWang-SDUST/SDUST-Dataset
++      ref: main
++      include: ^(轴承数据集/.*\.mat|.*\.pdf)$
++    condense: condense_sdust
++    condense_args:
++    - --fs-out
++    - native
++    - --all-channels
++
++  saarland_hr_full:
++    version: zenodo-15376389-native-full
++    role: dev
++    stage: ssd
++    expected_gb: 7.8
++    license: CC BY 4.0
++    citation: A Machine Learning Dataset of Artificial Inner Ring Damages on Cylindrical Roller Bearings Measured Under Varying Cross-Influences, Saarland University / ZeMA, Zenodo 15376389 (doi 10.5281/zenodo.11108503)
++    notes: Full 3 axes (ai0, ai1, ai2) and full 60 s recordings at native 20 kHz (p4bank-2).
++    sources:
++    - kind: zenodo
++      record: 15376389
++      include: ^(Data\.zip|info\.csv|readdata\.py|Metadata\.zip)$
++    condense: condense_saarland
++    condense_args:
++    - --fs-out
++    - native
++    - --all-channels
++    - --keep-s
++    - "0"
++
++  arkansas:
++    version: figshare-22693120-native
++    role: dev
++    stage: ssd
++    expected_gb: 2.8
++    license: "CC BY 4.0 / public (Figshare 22693120)"
++    citation: "Jensen, David (2023). Single and Double Fault Scenarios for a Rotary Machine. figshare. https://doi.org/10.6084/m9.figshare.22693120.v1"
++    notes: "39 scenarios (single/double bearing + shaft faults + healthy) x 25 trials x 3 speeds (25/50/75 rpm), 10 s at 6400 Hz, 8 accel channels (g). Condensed to p4bank-2 native."
++    sources:
++    - kind: url
++      files:
++      - {name: "Fault data split 25.zip", url: "https://ndownloader.figshare.com/files/40288855", size: 4726862392}
++      - {name: "Fault data split 50.zip", url: "https://ndownloader.figshare.com/files/40292614", size: 4983597508}
++      - {name: "Fault data split 75.zip", url: "https://ndownloader.figshare.com/files/40292608", size: 5122519200}
++    condense: condense_arkansas
++    condense_args:
++    - --fs-out
++    - native
++
++  nln_emp:
++    version: 4tu-2b61183e-native
++    role: dev
++    stage: ssd
++    expected_gb: 3.0
++    license: "CC0 (4TU.ResearchData 2b61183e-c14f-4131-829b-cc4822c369d0)"
++    citation: "Bruinsma, S., Geertsma, R.D., Loendersloot, R., Tinga, T. (2023). Motor Current and Vibration Monitoring Dataset for various Faults in an E-motor-driven Centrifugal Pump. 4TU.ResearchData."
++    notes: "5 Wilcoxon 786B-10 accelerometers at 20 kHz, 12 s x 15 repeats across 115 fault/healthy conditions on Motor-2 (50/75/100%) and Motor-4 (70%). Condensed to p4bank-2 native."
++    sources:
++    - kind: url
++      files:
++      - {name: "Motor Current and Vibration Monitoring Dataset for various Faults in an E-motor-driven Centrifugal Pump.7z", url: "https://data.4tu.nl/file/2b61183e-c14f-4131-829b-cc4822c369d0/8d84b13f-98f7-4baf-a7ea-60dee1e8876f", size: 20803099256}
++    condense: condense_nln_emp
++    condense_args:
++    - --fs-out
++    - native
+untracked: outputs/p4/cache2/sdust_geofree2_db478af8f1f7.csv.tmp.gz
+untracked: remote/datasets/condense_arkansas.py
+untracked: remote/datasets/condense_nln_emp.py
+untracked: reports/R04_cross_domain_bearing_fault_diagnosis_literature_review.pdf
+untracked: reports/R04_cross_domain_bearing_fault_diagnosis_literature_review.tex
+untracked: reports/hardware_purchase_report.html
+untracked: reports/hardware_purchase_report.md
+untracked: test_tbl.aux
+untracked: test_tbl.log
+untracked: test_tbl.tex

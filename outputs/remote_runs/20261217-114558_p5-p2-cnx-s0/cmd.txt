@@ -1,0 +1,1 @@
+/home/homa/work/venv/bin/python -u scripts/analysis/p5_path2_train.py --arch convnext --seeds 0 --epochs 12 --save-ckpt --tag convnext_v2_s0 

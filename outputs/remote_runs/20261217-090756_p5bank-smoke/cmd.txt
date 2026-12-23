@@ -1,0 +1,1 @@
+/home/homa/work/venv/bin/python scripts/analysis/p5_bank_build.py --datasets jnu_hr seu cwru --jobs 8 

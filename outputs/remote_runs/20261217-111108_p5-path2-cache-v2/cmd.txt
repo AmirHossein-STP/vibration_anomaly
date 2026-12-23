@@ -1,0 +1,1 @@
+env OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/homa/work/venv/bin/python -u scripts/analysis/p5_path2_cache.py --datasets cwru paderborn sqv_hr mafaulda_hr mfpt dirg_hr_full saarland_hr_full sdust_hr_full jnu_hr nln_emp upm_a_hr upm_b_hr upm_c_hr arkansas seu --jobs 8 

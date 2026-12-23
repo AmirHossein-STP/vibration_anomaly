@@ -1,0 +1,52 @@
+[cwru] already built -> outputs/p5/bank_v1/cwru.npz
+[paderborn] 2319 items queued...
+[paderborn] 16234 windows, shape=(16234, 7, 135), 34.8 MB in 21.4s
+[paderborn_ldm] 17 items queued...
+[paderborn_ldm] 189614 windows, shape=(189614, 7, 135), 406.3 MB in 534.9s
+[sqv_hr] 51 items queued...
+[sqv_hr] 2751 windows, shape=(2751, 7, 135), 7.3 MB in 11.3s
+[mafaulda_hr] 344 items queued...
+[mafaulda_hr] 3096 windows, shape=(3096, 7, 135), 11.5 MB in 30.4s
+[mfpt] 20 items queued...
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/concurrent/futures/process.py", line 246, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "/usr/lib/python3.10/concurrent/futures/process.py", line 205, in _process_chunk
+    return [fn(*args) for args in chunk]
+  File "/usr/lib/python3.10/concurrent/futures/process.py", line 205, in <listcomp>
+    return [fn(*args) for args in chunk]
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_bank_build.py", line 358, in _worker
+    out.append(_process_record(ds, rec.signal, rec.fs, "mfpt/rig", rec.condition, rec.recording, rec.label, rec.rpm, None, extra, geom))
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_bank_build.py", line 284, in _process_record
+    rows, xb0, xg0 = _extract_windows_for_signal(sig_mc[:, 0], fs, rpm, phase_revs, geom, base, win_sec=win_sec)
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_bank_build.py", line 221, in _extract_windows_for_signal
+    xg[k] = np.fromiter(read_families(orders, spec, geom).values(), dtype=np.float32, count=17)
+  File "/home/homa/work/vibration_anomaly_detection/src/domain_adaptation/features/physics_v2.py", line 50, in read_families
+    b = bsf(g)
+  File "/home/homa/work/vibration_anomaly_detection/src/domain_adaptation/features/physics_v2.py", line 37, in bsf
+    r = g.ball_diameter / g.pitch_diameter * np.cos(np.radians(g.contact_angle_deg))
+AttributeError: 'FaultOrders' object has no attribute 'ball_diameter'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_bank_build.py", line 458, in <module>
+    main()
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_bank_build.py", line 440, in main
+    all_digests.extend(build_dataset(ds, a.jobs))
+  File "/home/homa/work/vibration_anomaly_detection/scripts/analysis/p5_bank_build.py", line 402, in build_dataset
+    for res_list in ex.map(_worker, items, chunksize=2):
+  File "/usr/lib/python3.10/concurrent/futures/process.py", line 575, in _chain_from_iterable_of_lists
+    for element in iterable:
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 621, in result_iterator
+    yield _result_or_cancel(fs.pop())
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 319, in _result_or_cancel
+    return fut.result(timeout)
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 458, in result
+    return self.__get_result()
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+AttributeError: 'FaultOrders' object has no attribute 'ball_diameter'

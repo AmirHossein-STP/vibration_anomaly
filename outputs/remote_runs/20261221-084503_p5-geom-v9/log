@@ -1,0 +1,51 @@
+[cwru] 1416 windows in 3.2s
+[paderborn] 16234 windows in 32.7s
+[sqv_hr] 2751 windows in 13.7s
+[mafaulda_hr] 3096 windows in 25.0s
+[mfpt] 136 windows in 3.5s
+[dirg_hr_full] 2261 windows in 18.1s
+[sdust_hr_full] 20250 windows in 73.9s
+
+=== WP32 v7 (Speed-Refined + Masked-BG Order-SNR, 6 LOGO Groups) ===
+                        fault_bacc  rec_IR  rec_OR  rec_Ball
+regime method                                               
+CG     cos_mlp3_v7_det      0.4615  0.4691  0.5120    0.4215
+       cos_mlp3_v7_rec      0.4411  0.4798  0.3872    0.4448
+       cos_mlp3_v7_win      0.4418  0.4516  0.4382    0.4503
+       hybrid_v7_det        0.4979  0.6259  0.5924    0.2279
+       hybrid_v7_rec        0.4556  0.5873  0.4404    0.2505
+       hybrid_v7_win        0.4747  0.6084  0.5091    0.2601
+       phys_v7_det          0.5017  0.6587  0.6135    0.1728
+       phys_v7_rec          0.5046  0.6750  0.4821    0.2453
+       phys_v7_win          0.4835  0.6441  0.5362    0.2121
+       wp32c_v7_det         0.4697  0.4718  0.6023    0.3053
+       wp32c_v7_rec         0.4490  0.4774  0.4732    0.3027
+       wp32c_v7_win         0.4444  0.4504  0.5274    0.3240
+SC     cos_mlp3_v7_det      0.5588  0.5088  0.6113    0.4797
+       cos_mlp3_v7_rec      0.5401  0.4793  0.4800    0.5425
+       cos_mlp3_v7_win      0.5243  0.4609  0.5273    0.5133
+       hybrid_v7_det        0.5497  0.5875  0.6516    0.2706
+       hybrid_v7_rec        0.5335  0.5479  0.4870    0.3957
+       hybrid_v7_win        0.5216  0.5465  0.5634    0.3236
+       phys_v7_det          0.5341  0.6019  0.6498    0.2037
+       phys_v7_rec          0.5189  0.6028  0.4974    0.2524
+       phys_v7_win          0.5062  0.5741  0.5643    0.2399
+       wp32c_v7_det         0.5577  0.5220  0.6380    0.4129
+       wp32c_v7_rec         0.5291  0.5177  0.4916    0.4483
+       wp32c_v7_win         0.5232  0.4729  0.5609    0.4444
+
+=== Per-Group CG hybrid_v7 (det vs rec) ===
+method            cos_mlp3_v7_det  hybrid_v7_det  hybrid_v7_rec  phys_v7_det  wp32c_v7_det
+group                                                                                     
+G01_cwru                   0.5016         0.5501         0.5379       0.5454        0.4711
+G02_paderborn              0.3021         0.4098         0.3019       0.4349        0.5072
+G03_spectraquest           0.3288         0.4311         0.3221       0.4516        0.2434
+G05_mfpt                   0.9494         0.9714         1.0000       0.9641        0.9641
+G10_dirg                   0.3344         0.4247         0.3958       0.4403        0.2940
+G15_sdust                  0.3527         0.1999         0.1759       0.1739        0.3383
+
+=== Sealed IMS (Rexnord ZA-2115) with WP32 v7 ===
+  T1_B3 (true=IR  ): hybrid_v7=Ball (win_acc=0.233) probs=[0.268, 0.283, 0.363, 0.086]
+  T1_B4 (true=Ball): hybrid_v7=IR   (win_acc=0.400) probs=[0.343, 0.288, 0.308, 0.062]
+  T2_B1 (true=OR  ): hybrid_v7=OR   (win_acc=0.733) probs=[0.139, 0.703, 0.144, 0.014]
+  T3_B3 (true=OR  ): hybrid_v7=OR   (win_acc=0.333) probs=[0.332, 0.361, 0.275, 0.032]

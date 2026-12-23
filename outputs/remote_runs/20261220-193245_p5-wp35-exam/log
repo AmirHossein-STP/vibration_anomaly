@@ -1,0 +1,29 @@
+[Frozen] Saved outputs/p5/frozen_v2/convnext_s0.pt
+[Frozen] Saved outputs/p5/frozen_v2/convnext_s1.pt
+[Frozen] Saved outputs/p5/frozen_v2/convnext_s2.pt
+[Frozen] Saved outputs/p5/frozen_v2/transformer_s0.pt
+[Frozen] Saved outputs/p5/frozen_v2/transformer_s1.pt
+[Frozen] Saved outputs/p5/frozen_v2/transformer_s2.pt
+[Exam] wind_turbine: 50 daily files
+[Exam] ims T1_B3 (IR) scored
+[Exam] ims T1_B4 (Ball) scored
+[Exam] ims T2_B1 (OR) scored
+[Exam] ims T3_B3 (OR) scored
+
+=== WP35 SEALED FINAL EXAM (ONE-SHOT) ===
+     dataset        unit true_fault            method      auc       fa   recall pred_type
+wind_turbine HSS_bearing         IR  Path1_v1.2_topk5 1.000000 0.263636 1.000000         —
+wind_turbine HSS_bearing         IR    Path2_convnext 0.689792 0.129167 0.320833        IR
+wind_turbine HSS_bearing         IR Path2_transformer 0.600903 0.191667 0.304167      Ball
+         ims       T1_B3         IR  Path1_v1.2_topk5 0.539200 0.880000 0.920000         —
+         ims       T1_B3         IR    Path2_convnext 0.891200 0.880000 1.000000      Cage
+         ims       T1_B3         IR Path2_transformer 0.104889 0.320000 0.026667      Cage
+         ims       T1_B4       Ball  Path1_v1.2_topk5 0.566400 0.960000 1.000000         —
+         ims       T1_B4       Ball    Path2_convnext 0.778844 0.933333 1.000000      Cage
+         ims       T1_B4       Ball Path2_transformer 0.741511 0.920000 0.973333      Cage
+         ims       T2_B1         OR  Path1_v1.2_topk5 1.000000 0.920000 1.000000         —
+         ims       T2_B1         OR    Path2_convnext 0.984000 0.120000 0.946667        IR
+         ims       T2_B1         OR Path2_transformer 0.515733 0.026667 0.400000      Cage
+         ims       T3_B3         OR  Path1_v1.2_topk5 0.696000 1.000000 1.000000         —
+         ims       T3_B3         OR    Path2_convnext 0.817244 0.053333 0.480000      Cage
+         ims       T3_B3         OR Path2_transformer 0.337778 0.226667 0.226667      Cage

@@ -1,0 +1,26 @@
+
+7-Zip [64] 16.02 : Copyright (c) 1999-2016 Igor Pavlov : 2016-05-21
+p7zip Version 16.02 (locale=C.UTF-8,Utf16=on,HugeFiles=on,64 bits,8 CPUs AMD EPYC 7T83 64-Core Processor                 (A00F11),ASM,AES-NI)
+
+Scanning the drive for archives:
+1 file, 20796649281 bytes (20 GiB)
+
+Extracting archive: /home/homa/work/scratch/nln_emp/4tu-2b61183e-native/raw/Dataset.7z
+--
+Path = /home/homa/work/scratch/nln_emp/4tu-2b61183e-native/raw/Dataset.7z
+Type = 7z
+Physical Size = 20796649281
+Headers Size = 18824
+Method = LZMA2:24
+Solid = +
+Blocks = 43
+
+Everything is Ok
+
+Folders: 125
+Files: 636
+Size:       59898503254
+Compressed: 20796649281
+nln_emp: 115 condition folders found
+nln_emp: 2311 records, 7.703 h at 12 kHz -> /mnt/vault/datasets/nln_emp/4tu-2b61183e-native/condensed
+nln_emp MANIFEST.json written, files: 2313

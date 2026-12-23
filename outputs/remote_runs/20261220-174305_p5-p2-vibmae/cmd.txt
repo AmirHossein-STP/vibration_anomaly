@@ -1,0 +1,1 @@
+bash -c OMP_NUM_THREADS=1\ MKL_NUM_THREADS=1\ /home/homa/work/venv/bin/python\ -u\ scripts/analysis/p5_path2_cache.py\ --datasets\ paderborn_ldm\ xjtu_sy\ unsw\ --jobs\ 8\ \&\&\ /home/homa/work/venv/bin/python\ -u\ scripts/analysis/p5_path2_mae.py\ --pretrain-epochs\ 20\ --ft-epochs\ 30\ --seeds\ 0 

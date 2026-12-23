@@ -1,0 +1,1 @@
+python -c import\ sys\;\ sys.path.insert\(0\,\ \'scripts/analysis\'\)\;\ from\ p5_geom_snr_mc\ import\ build_mc_cache\;\ build_mc_cache\(\) 
