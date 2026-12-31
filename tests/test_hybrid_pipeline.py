@@ -66,3 +66,9 @@ def test_hybrid_pipeline_typed_and_fallback() -> None:
     assert res_fb.mode == "geometry_free_fallback"
     assert res_fb.is_faulty.any()
     assert res_fb.summary_label == "Fault (Unknown Geometry)"
+
+    # 3. Decoupled gate: non-bearing anomaly (impulses at non-bearing order 13.7x) -> Fault (Unresolved Type)
+    non_bearing_wins = [_synth_sig(fs, 1.0, 13.7 * f_shaft, amp=3.0, seed=60 + i) for i in range(4)]
+    res_unres = pipe.diagnose(h_wins, non_bearing_wins, fs, rpm, geom=geom)
+    assert res_unres.is_faulty.any()
+    assert res_unres.summary_label == "Fault (Unresolved Type)"

@@ -1,6 +1,6 @@
 dataset,case,true,mode,auc,pred,recall,conf_win_acc,n_conf
 wind_turbine,HSS_bearing,IR,geometry_free_fallback,1.0000,Fault (Unknown Geometry),1.0000,,
-ims,T1_B3,IR,hybrid_typed,0.3504,IR,,0.4286,14.0000
-ims,T1_B4,Ball,hybrid_typed,0.9616,Ball,,1.0000,25.0000
-ims,T2_B1,OR,hybrid_typed,1.0000,IR,,0.0476,21.0000
-ims,T3_B3,OR,hybrid_typed,0.6688,IR,,0.1053,19.0000
+ims,T1_B3,IR,hybrid_typed,0.3648,IR,,1.0000,2.0000
+ims,T1_B4,Ball,hybrid_typed,0.9376,Ball,,1.0000,24.0000
+ims,T2_B1,OR,hybrid_typed,1.0000,OR,,0.5000,2.0000
+ims,T3_B3,OR,hybrid_typed,0.6896,Abstain,,,0.0000

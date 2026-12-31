@@ -43,7 +43,7 @@ def main() -> None:
 
     print(f"Training ZeroShotFaultTyper on {len(X_tr)} windows across {len(np.unique(g_tr))} groups...")
     typer = ZeroShotFaultTyper(in_dim=44, n_seeds=5).fit(X_tr, y_tr, g_tr, epochs=500)
-    pipe = HybridDiagnosisPipeline(typer=typer, det_z_thr=2.5, margin_thr=0.15, gate_mode="union")
+    pipe = HybridDiagnosisPipeline(typer=typer, det_z_thr=2.5, margin_thr=0.15, gate_mode="decoupled")
 
     rows = []
     # 1. Sealed wind_turbine (geometry-free fallback at 97.656 kHz)

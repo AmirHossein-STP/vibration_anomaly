@@ -65,11 +65,17 @@ def extract_path1_bins(
 
 
 class Path1TopK5Detector:
-    """Geometry-free multi-band top-k5 anomaly detector with conformal calibration."""
+    """Geometry-free multi-band top-k5 anomaly detector with cross-fitted conformal calibration."""
 
     def __init__(self, alpha: float = 0.10, topk: int = 5) -> None:
         self.alpha = alpha
         self.topk = topk
+
+    def _topk_scores(self, X: np.ndarray, mu: np.ndarray, sd: np.ndarray) -> np.ndarray:
+        mask = sd > 1e-4
+        z = np.where(mask[None, :], (X - mu[None, :]) / np.where(mask[None, :], sd[None, :], 1.0), -1e9)
+        k = min(self.topk, max(1, int(mask.sum())))
+        return np.mean(np.partition(z, -k, axis=1)[:, -k:], axis=1)
 
     def score_windows(
         self,
@@ -81,18 +87,27 @@ class Path1TopK5Detector:
         """Return (anomaly_scores_target, conformal_threshold) from raw windows."""
         Xr = np.stack([extract_path1_bins(w, fs_hz, rpm) for w in healthy_windows], axis=0)
         Xt = np.stack([extract_path1_bins(w, fs_hz, rpm) for w in target_windows], axis=0)
+
+        n_r = len(Xr)
+        if n_r >= 6:
+            n_folds = min(5, n_r)
+            sr = np.empty(n_r, dtype=np.float64)
+            folds = np.array_split(np.arange(n_r), n_folds)
+            for idx in folds:
+                tr_mask = np.ones(n_r, dtype=bool)
+                tr_mask[idx] = False
+                mu_f = np.mean(Xr[tr_mask], axis=0)
+                sd_f = np.std(Xr[tr_mask], axis=0)
+                sr[idx] = self._topk_scores(Xr[idx], mu_f, sd_f)
+        else:
+            sr = self._topk_scores(Xr, np.mean(Xr, axis=0), np.std(Xr, axis=0))
+
         mu = np.mean(Xr, axis=0)
         sd = np.std(Xr, axis=0)
-        mask = sd > 1e-4
-
-        def _topk(X: np.ndarray) -> np.ndarray:
-            z = np.where(mask[None, :], (X - mu[None, :]) / np.where(mask[None, :], sd[None, :], 1.0), -1e9)
-            k = min(self.topk, max(1, int(mask.sum())))
-            return np.mean(np.partition(z, -k, axis=1)[:, -k:], axis=1)
-
-        sr = _topk(Xr)
-        st = _topk(Xt)
+        st = self._topk_scores(Xt, mu, sd)
         thr = float(conformal_threshold(sr, self.alpha))
+        if not np.isfinite(thr):
+            thr = float(np.max(sr))
         return st, thr
 
 
@@ -110,15 +125,15 @@ class HybridResult:
 
 
 class HybridDiagnosisPipeline:
-    """v2.0 Frozen Hybrid Detection + Zero-Shot Fault Typing Pipeline."""
+    """v2.1 Hybrid Detection + Zero-Shot Fault Typing Pipeline."""
 
     def __init__(
         self,
         typer: ZeroShotFaultTyper | None = None,
         detector: Path1TopK5Detector | None = None,
         det_z_thr: float = 2.5,
-        margin_thr: float = 0.30,
-        gate_mode: str = "union",
+        margin_thr: float = 0.15,
+        gate_mode: str = "decoupled",
     ) -> None:
         self.typer = typer
         self.detector = detector or Path1TopK5Detector(alpha=0.10, topk=5)
@@ -158,27 +173,37 @@ class HybridDiagnosisPipeline:
         rt = np.stack([extract_window_orders(w, fs_hz, rpm, geom) for w in target_windows], axis=0)
         tres = self.typer.predict(rh, rt, det_thr=self.det_z_thr, margin_thr=self.margin_thr)
 
-        if self.gate_mode == "union":
+        if self.gate_mode == "decoupled":
             det_mask = p1_det | tres.det_mask
+            type_eligible = tres.det_mask
+        elif self.gate_mode == "union":
+            det_mask = p1_det | tres.det_mask
+            type_eligible = det_mask
         elif self.gate_mode == "order_only":
             det_mask = tres.det_mask
+            type_eligible = tres.det_mask
         elif self.gate_mode == "p1_only":
             det_mask = p1_det
+            type_eligible = p1_det
         else:
             raise ValueError(f"Unknown gate_mode: {self.gate_mode}")
 
         psort = np.sort(tres.probs, axis=1)
         margin = psort[:, -1] - psort[:, -2]
-        conf_mask = det_mask & (margin >= self.margin_thr)
+        conf_mask = type_eligible & (margin >= self.margin_thr)
         raw_cls = np.argmax(tres.probs, axis=1) + 1
         win_preds = np.where(~det_mask, 0, np.where(conf_mask, raw_cls, -1))
 
         if conf_mask.any():
             sum_probs = tres.probs[conf_mask].mean(axis=0)
             sum_lbl = FAULT_CLASSES[int(np.argmax(sum_probs) + 1)]
+        elif type_eligible.any():
+            sum_probs = tres.probs[type_eligible].mean(axis=0)
+            s_sorted = np.sort(sum_probs)
+            sum_lbl = FAULT_CLASSES[int(np.argmax(sum_probs) + 1)] if (s_sorted[-1] - s_sorted[-2]) >= self.margin_thr else "Abstain"
         elif det_mask.any():
             sum_probs = tres.probs[det_mask].mean(axis=0)
-            sum_lbl = "Abstain"
+            sum_lbl = "Fault (Unresolved Type)"
         else:
             sum_probs = np.zeros(3, dtype=np.float32)
             sum_lbl = "Healthy/Undetected"
