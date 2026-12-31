@@ -34,7 +34,7 @@ def _fault_orders_24(geom: BearingGeometry) -> tuple[np.ndarray, np.ndarray]:
     """Return 24 target order positions and mask centers around fault harmonics."""
     bpfo = geom.bpfo
     bpfi = geom.bpfi
-    bsf = bsf_of(geom)
+    bsf = float(geom.bsf) if hasattr(geom, "bsf") and geom.bsf is not None else bsf_of(geom)
     ftf = geom.ftf
     orders = np.array([
         bpfo, 2 * bpfo, 3 * bpfo, 4 * bpfo, 5 * bpfo,
