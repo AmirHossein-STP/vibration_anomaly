@@ -72,3 +72,14 @@ def test_hybrid_pipeline_typed_and_fallback() -> None:
     res_unres = pipe.diagnose(h_wins, non_bearing_wins, fs, rpm, geom=geom)
     assert res_unres.is_faulty.any()
     assert res_unres.summary_label == "Fault (Unresolved Type)"
+
+    # 4. Save / load round-trip
+    import tempfile
+    from pathlib import Path
+
+    with tempfile.TemporaryDirectory() as td:
+        ckpt = Path(td) / "hybrid_v21.pt"
+        pipe.save(ckpt)
+        pipe2 = HybridDiagnosisPipeline.load(ckpt)
+        res_rt = pipe2.diagnose(h_wins, or_wins, fs, rpm, geom=geom)
+        assert res_rt.summary_label == "OR"

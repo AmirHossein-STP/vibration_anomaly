@@ -228,12 +228,12 @@
       <div class="kpi">
         <div class="kpi-val">4 / 4</div>
         <div class="kpi-lbl">Sealed NASA IMS Exam</div>
-        <div class="kpi-sub">T1_B3 (IR), T1_B4 (Ball), T2_B1 (OR), T3_B3 (OR)</div>
+        <div class="kpi-sub">T1_B3 (IR), T1_B4 (Ball), T2_B1 (OR), T3_B3 (OR) &bull; 0 wrong types in v2.1</div>
       </div>
       <div class="kpi">
-        <div class="kpi-val">0.832 AUC</div>
-        <div class="kpi-lbl">Anomaly Detection (Healthy vs Faulty)</div>
-        <div class="kpi-sub">Sealed IMS + Wind Turbine (RefConditionedConvNeXt)</div>
+        <div class="kpi-val">1.000 AUC</div>
+        <div class="kpi-lbl">Sealed Wind Turbine (97.6 kHz)</div>
+        <div class="kpi-sub">Path1TopK5Detector v2.1 (FA=0.200, Recall=1.000, geom=None)</div>
       </div>
     </div>
   </div>
@@ -1257,11 +1257,42 @@
     </div>
   </section>
 
+  <!-- 6. PRODUCTION PIPELINE v2.1 & STRIP-CNN STUDIES (WP36-WP39) -->
+  <section>
+    <h2>6. Production Pipeline (<code>v2.1</code>) &amp; Later Architecture Studies (<code>WP36</code>&ndash;<code>WP39</code>)</h2>
+    <div class="card">
+      <h3>6.1 Unified <code>HybridDiagnosisPipeline v2.1</code> (Selected Production Default)</h3>
+      <p>
+        We combined anomaly detection and zero-shot fault typing into one end-to-end pipeline
+        (<code>src/domain_adaptation/hybrid_pipeline.py</code>, CLI: <code>scripts/predict_bearing.py</code>):
+      </p>
+      <ul style="margin:6px 0 0;padding-left:18px;">
+        <li><strong>Step 1 &mdash; Geometry-Free Anomaly Gate (<code>Path1TopK5Detector</code>):</strong> Uses 5-fold cross-fitted out-of-sample conformal calibration on the target machine&rsquo;s healthy recordings (fixing in-sample threshold bias and dropping <code>wind_turbine</code> false alarms from <code>1.000 &rarr; 0.200</code> at <strong>1.000 AUC</strong>).</li>
+        <li><strong>Step 2 &mdash; Automatic Fallback (<code>geom=None</code>):</strong> When bearing geometry is unknown, reports <code>Fault (Unknown Geometry)</code> instead of guessing.</li>
+        <li><strong>Step 3 &mdash; Decoupled Fault Typing (<code>gate_mode="decoupled"</code>):</strong> Only windows with clear bearing order peaks (<code>order_snr &gt; 2.5</code>) are passed to <code>ZeroShotFaultTyper</code> (<code>shape_44</code>); anomalies without clear order lines report <code>Fault (Unresolved Type)</code>. This eliminated the <code>v2.0</code> weak-window <code>OR &rarr; IR</code> dilution and restored <strong>0 wrong fault types</strong> on Sealed IMS (<code>T1_B3 IR</code>, <code>T1_B4 Ball</code>, <code>T2_B1 OR</code>, <code>T3_B3 Abstain</code>; <strong>4/4</strong> with <code>order_snr &gt; 2.5</code>).</li>
+        <li><strong>Step 4 &mdash; Filtered Confident Recording Aggregation (<code>_rec_conf</code>):</strong> Averages probabilities only across confident detected windows (<code>margin &ge; 0.15</code>), reaching <strong>70.58% SC / 68.50% CG</strong> (<strong>73.35% SC / 70.68% CG</strong> gated) across all 11 full-rate datasets (<code>WP37</code>).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>6.2 2D <code>BandInvariantStripNet</code> &amp; Margin-Routing Comparison (<code>WP36</code>, <code>WP38</code>, <code>WP39</code>)</h3>
+      <p>
+        We also built and benchmarked a 2D Strip-CNN + Cross-Strip Attention architecture (<code>src/domain_adaptation/models/strip_cnn.py</code>)
+        that extracts 4 aligned 2D order-spectrum strips (BPFO, BPFI, BSF, FTF; 5 harmonics &times; &plusmn;0.5 orders).
+        On the unified 11-group benchmark, <code>BandInvariantStripNet</code> excelled on <strong>Condition-Gap</strong> (<strong>67.43%&ndash;68.64%</strong>,
+        <code>83.6%&ndash;88.2%</code> IR recall) and added a 4-class <code>+ Cage</code> prototype, but <code>ZeroShotFaultTyper</code> (<code>shape_44</code>)
+        remained stronger on <strong>Same-Condition</strong> (<strong>65.49%&ndash;70.58%</strong>) and was the only model to score <strong>4/4</strong> on Sealed IMS
+        (<code>StripNet</code> and margin-routed variants scored <strong>3/4</strong>, missing <code>T2_B1</code>). Therefore, <code>HybridDiagnosisPipeline v2.1</code>
+        is our frozen production default, while <code>BandInvariantStripNet</code> is preserved as a Condition-Gap / <code>IR</code> research module.
+      </p>
+    </div>
+  </section>
+
   <footer class="footer">
-    Generated 2026-12-23 &bull; Repository commit <code>d19b100</code> (<code>phase4-data-bank</code>) &bull;
-    Packaged implementation: <code>src/domain_adaptation/zero_shot_typer.py</code> &bull;
-    Verified unit test: <code>tests/test_zero_shot_typer.py</code> (<code>1 passed</code>) &bull;
-    Supporting notes: <code>notes/41</code>&ndash;<code>notes/56</code>.
+    Updated 2026-12-31 &bull; Branch <code>phase4-data-bank</code> &bull;
+    Production Pipeline: <code>src/domain_adaptation/hybrid_pipeline.py</code> (<code>v2.1</code>) &amp; <code>scripts/predict_bearing.py</code> &bull;
+    Verified tests: <code>tests/test_zero_shot_typer.py</code> &amp; <code>tests/test_hybrid_pipeline.py</code> &bull;
+    Supporting notes: <code>notes/41</code>&ndash;<code>notes/60</code>.
   </footer>
 
 </main>

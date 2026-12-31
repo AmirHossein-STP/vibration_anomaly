@@ -10,8 +10,10 @@ Combines:
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
 
 import numpy as np
+import torch
 
 from domain_adaptation.bearings import BearingGeometry
 from domain_adaptation.features.cot import time_envelope
@@ -218,4 +220,49 @@ class HybridDiagnosisPipeline:
             summary_label=sum_lbl,
             summary_probs=sum_probs,
             mode="hybrid_typed",
+        )
+
+    def save(self, path: str | Path) -> None:
+        """Persist pipeline config and trained ZeroShotFaultTyper to a single checkpoint."""
+        p = Path(path)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "det_z_thr": self.det_z_thr,
+            "margin_thr": self.margin_thr,
+            "gate_mode": self.gate_mode,
+            "detector_alpha": self.detector.alpha,
+            "detector_topk": self.detector.topk,
+            "typer": None if self.typer is None else {
+                "in_dim": self.typer.in_dim,
+                "n_seeds": self.typer.n_seeds,
+                "state_dicts": [m.state_dict() for m in self.typer.models],
+                "class_samples": self.typer.class_samples,
+            },
+        }
+        torch.save(payload, p)
+
+    @classmethod
+    def load(cls, path: str | Path) -> "HybridDiagnosisPipeline":
+        """Load a saved HybridDiagnosisPipeline checkpoint."""
+        from domain_adaptation.zero_shot_typer import CosineMLP
+
+        ckpt = torch.load(path, map_location="cpu", weights_only=False)
+        typer = None
+        if ckpt.get("typer") is not None:
+            td = ckpt["typer"]
+            typer = ZeroShotFaultTyper(in_dim=td["in_dim"], n_seeds=td["n_seeds"])
+            typer.class_samples = td["class_samples"]
+            typer.models = []
+            for sd in td["state_dicts"]:
+                m = CosineMLP(typer.in_dim, n_cls=3)
+                m.load_state_dict(sd)
+                m.eval()
+                typer.models.append(m)
+        detector = Path1TopK5Detector(alpha=ckpt["detector_alpha"], topk=ckpt["detector_topk"])
+        return cls(
+            typer=typer,
+            detector=detector,
+            det_z_thr=ckpt["det_z_thr"],
+            margin_thr=ckpt["margin_thr"],
+            gate_mode=ckpt["gate_mode"],
         )
