@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zero-Shot Bearing Anomaly Detection &amp; Fault Typing (v2.1)</title>
+  <title>Zero-Shot Bearing Fault Diagnosis (v2.1) — Reproducible System Blueprint &amp; Verification</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -16,6 +16,7 @@
       --amber: #d97706;
       --rose: #e11d48;
       --slate: #1e293b;
+      --indigo: #4f46e5;
     }
     * { box-sizing: border-box; }
     body {
@@ -23,14 +24,14 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.55;
     }
     header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
       color: #fff;
       padding: 44px 24px 38px;
     }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
     .badge {
       display: inline-block;
       background: rgba(255,255,255,0.14);
@@ -43,14 +44,14 @@
       margin-bottom: 12px;
     }
     h1 { margin: 0 0 10px; font-size: 31px; line-height: 1.2; }
-    .subtitle { max-width: 860px; color: #dbeafe; font-size: 16px; margin: 0 0 26px; }
+    .subtitle { max-width: 880px; color: #dbeafe; font-size: 15.5px; margin: 0 0 26px; }
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
       gap: 14px;
     }
     .kpi {
-      background: rgba(15, 23, 42, 0.58);
+      background: rgba(15, 23, 42, 0.60);
       border: 1px solid rgba(255,255,255,0.16);
       border-radius: 12px;
       padding: 16px 18px;
@@ -59,7 +60,7 @@
     .kpi-lbl { font-size: 13px; font-weight: 600; color: #bfdbfe; margin-top: 4px; }
     .kpi-sub { font-size: 12px; color: #94a3b8; margin-top: 4px; }
     main { padding: 32px 0 60px; }
-    section { margin-bottom: 34px; }
+    section { margin-bottom: 36px; }
     h2 {
       font-size: 21px;
       margin: 0 0 14px;
@@ -67,73 +68,89 @@
       border-bottom: 2px solid var(--line);
       color: var(--slate);
     }
-    h3 { font-size: 16.5px; margin: 0 0 10px; color: var(--slate); }
+    h3 { font-size: 16px; margin: 0 0 10px; color: var(--slate); }
     .card {
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 22px 24px;
+      padding: 20px 22px;
       margin-bottom: 16px;
       box-shadow: 0 1px 3px rgba(15,23,42,0.04);
     }
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
       gap: 16px;
     }
-    .step-box {
-      border-left: 4px solid var(--blue);
-      padding: 12px 16px;
-      background: #f8fafc;
-      border-radius: 0 10px 10px 0;
-      margin-bottom: 12px;
-    }
-    .step-box.teal { border-left-color: var(--teal); }
-    .step-box.amber { border-left-color: var(--amber); }
-    .callout {
+    .sub-arch {
+      border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 14px 18px;
-      margin: 14px 0 0;
+      padding: 16px 18px;
+      background: #fcfdff;
+    }
+    .sub-arch h3 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .tag.blue { background: #dbeafe; color: #1e40af; }
+    .tag.teal { background: #ccfbf1; color: #0f766e; }
+    .tag.indigo { background: #e0e7ff; color: #3730a3; }
+    .tag.amber { background: #fef3c7; color: #92400e; }
+    .callout {
+      border-radius: 10px;
+      padding: 13px 16px;
+      margin-top: 12px;
       border: 1px solid;
-      font-size: 14px;
+      font-size: 13.5px;
     }
     .callout.teal { background: #f0fdfa; border-color: #99f6e4; color: #134e4a; }
     .callout.amber { background: #fffbeb; border-color: #fde68a; color: #78350f; }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+    .callout.blue { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
     th { background: #f1f5f9; font-weight: 700; color: var(--slate); }
     td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
     code {
       background: #f1f5f9;
-      padding: 2px 6px;
-      border-radius: 5px;
-      font-size: 12.5px;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 12px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
     pre {
       background: #0f172a;
       color: #e2e8f0;
-      padding: 16px 18px;
+      padding: 14px 16px;
       border-radius: 10px;
       overflow-x: auto;
-      font-size: 13px;
+      font-size: 12.5px;
       line-height: 1.5;
     }
     .pill {
       display: inline-block;
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
     }
     .pill.ok { background: #dcfce7; color: #166534; }
     .pill.warn { background: #fef3c7; color: #92400e; }
     .pill.bad { background: #ffe4e6; color: #9f1239; }
+    svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; }
     footer {
       border-top: 1px solid var(--line);
-      padding-top: 20px;
+      padding-top: 18px;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12.5px;
     }
   </style>
 </head>
@@ -141,18 +158,23 @@
 
 <header>
   <div class="container">
-    <div class="badge">Technical Report &bull; HybridDiagnosisPipeline v2.1</div>
+    <div class="badge">Reproducible System Blueprint &bull; HybridDiagnosisPipeline v2.1 (WP40)</div>
     <h1>Zero-Shot Bearing Anomaly Detection &amp; Fault Typing</h1>
     <p class="subtitle">
-      End-to-end bearing diagnostics requiring <strong>only healthy vibration recordings</strong> from the target machine:
-      cross-fitted conformal anomaly detection, physics-aligned order-spectrum typing (<strong>IR</strong>, <strong>OR</strong>, <strong>Ball</strong>),
-      and automatic geometry-free fallback &mdash; validated across 11 public test rigs and 2 sealed real-world exams.
+      Complete architectural specification, sub-module signal-flow maps, and verification across <strong>13 public bearing datasets</strong>
+      (15,831 windows, 11 independent machine groups) plus <strong>2 sealed real-world endurance/field datasets</strong> &mdash;
+      operating from <strong>healthy target recordings only</strong>.
     </p>
     <div class="kpi-grid">
       <div class="kpi">
+        <div class="kpi-val">73.4% / 73.8%</div>
+        <div class="kpi-lbl">13-Dataset Recording Accuracy (SC / CG)</div>
+        <div class="kpi-sub">75.8% SC / 76.8% CG confidence-gated (<code>WP40</code>)</div>
+      </div>
+      <div class="kpi">
         <div class="kpi-val">4 / 4</div>
         <div class="kpi-lbl">Sealed NASA IMS Exam</div>
-        <div class="kpi-sub">IR, Ball, OR, OR (<code>order_snr &gt; 2.5</code>) &bull; 0 misclassifications in v2.1</div>
+        <div class="kpi-sub">IR, Ball, OR, OR (<code>order_snr &gt; 2.5</code>) &bull; 0 wrong types in v2.1</div>
       </div>
       <div class="kpi">
         <div class="kpi-val">0.917 AUC</div>
@@ -160,14 +182,9 @@
         <div class="kpi-sub">Geometry-free fallback &bull; Recall 88.0%, FA 26.7%</div>
       </div>
       <div class="kpi">
-        <div class="kpi-val">73.4% / 73.8%</div>
-        <div class="kpi-lbl">13-Dataset Benchmark (SC / CG)</div>
-        <div class="kpi-sub">75.8% SC / 76.8% CG gated (<code>WP40</code>, 15,831 windows)</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-val">v2.1 Frozen</div>
-        <div class="kpi-lbl">Production CLI &amp; Checkpoint</div>
-        <div class="kpi-sub"><code>scripts/predict_bearing.py</code> &bull; <code>1.4 MB</code> (13 datasets)</div>
+        <div class="kpi-val">1.4 MB</div>
+        <div class="kpi-lbl">Frozen Production Checkpoint</div>
+        <div class="kpi-sub"><code>scripts/predict_bearing.py</code> &bull; 5,509 fault windows</div>
       </div>
     </div>
   </div>
@@ -175,224 +192,536 @@
 
 <main class="container">
 
-  <!-- SECTION 1 -->
+  <!-- SECTION 1: MASTER SYSTEM ARCHITECTURE -->
   <section>
-    <h2>1. Problem Formulation &amp; Evaluation Regimes</h2>
+    <h2>1. Master System Blueprint (End-to-End Pipeline)</h2>
     <div class="card">
-      <p>
-        In industrial deployment, target machines provide <strong>healthy baseline recordings only</strong>, while labeled fault data
-        (Inner Race <code>IR</code>, Outer Race <code>OR</code>, Ball) exists only on external source rigs with different housings,
-        sensors, sampling rates, bearing geometries, and operating speeds. The pipeline must detect anomalies and classify fault types
-        on an unseen target machine with zero target fault training samples.
-      </p>
-      <div class="grid-2" style="margin-top:14px;">
-        <div class="step-box" style="margin-bottom:0;">
-          <strong>Same-Condition (SC):</strong> Target test windows operate at the same speed and load as the target healthy reference
-          (using split-half healthy calibration).
-        </div>
-        <div class="step-box teal" style="margin-bottom:0;">
-          <strong>Condition-Gap (CG):</strong> Target test windows operate under unseen speeds or loads relative to the healthy reference
-          baseline, introducing resonance amplitude and spectral-shape shifts.
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 2 -->
-  <section>
-    <h2>2. System Architecture (<code>HybridDiagnosisPipeline v2.1</code>)</h2>
-    <div class="card">
-      <p>
-        Pure end-to-end spectrogram networks overfit source housing transfer functions (~<code>21.8%</code> cross-rig accuracy) and lose
-        track of speed-dependent bearing fault orders. <code>HybridDiagnosisPipeline v2.1</code> separates
-        <strong>universal physical alignment</strong> from <strong>learned cross-rig fault classification</strong> across four stages:
+      <p style="margin-top:0;">
+        <code>HybridDiagnosisPipeline v2.1</code> takes raw healthy reference windows <code>X_h</code> and target windows <code>X_t</code>
+        with sampling rate <code>fs_hz</code>, shaft speed <code>rpm</code>, and optional bearing geometry <code>geom</code>.
+        Detection and typing are intentionally decoupled: a geometry-free spectral detector guards against missed anomalies, while a
+        physics-aligned zero-shot classifier types bearing faults only when characteristic order harmonics exceed <code>order_snr &gt; 2.5</code>.
       </p>
 
-      <!-- Architecture SVG -->
-      <svg viewBox="0 0 960 250" width="100%" style="display:block;margin:14px 0 10px;">
+      <!-- MASTER ARCHITECTURE SVG -->
+      <svg viewBox="0 0 1040 310" width="100%" style="display:block;">
         <defs>
-          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
           </marker>
+          <marker id="arrow-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+          </marker>
+          <marker id="arrow-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+          </marker>
         </defs>
-        <rect x="10" y="75" width="145" height="90" rx="10" fill="#f1f5f9" stroke="#94a3b8"/>
-        <text x="82" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Raw Vibration</text>
-        <text x="82" y="126" text-anchor="middle" font-size="11.5" fill="#475569">Healthy + Target</text>
-        <text x="82" y="143" text-anchor="middle" font-size="11" fill="#64748b">fs, RPM, optional geom</text>
 
-        <rect x="195" y="20" width="195" height="82" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-        <text x="292" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">1. Anomaly Gate</text>
-        <text x="292" y="64" text-anchor="middle" font-size="11.5" fill="#1e40af">Path1TopK5Detector</text>
-        <text x="292" y="81" text-anchor="middle" font-size="11" fill="#3b82f6">5-fold cross-fit conformal</text>
+        <!-- Input -->
+        <rect x="10" y="95" width="155" height="110" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+        <text x="87" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Raw Input</text>
+        <text x="87" y="142" text-anchor="middle" font-size="11" fill="#334155">Healthy X_h (N_h, T, C)</text>
+        <text x="87" y="159" text-anchor="middle" font-size="11" fill="#334155">Target X_t (N_t, T, C)</text>
+        <text x="87" y="178" text-anchor="middle" font-size="11" fill="#475569">fs_hz, rpm, geom?</text>
 
-        <rect x="195" y="138" width="195" height="88" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
-        <text x="292" y="163" text-anchor="middle" font-size="13" font-weight="700" fill="#134e4a">2. Order Alignment</text>
-        <text x="292" y="182" text-anchor="middle" font-size="11.5" fill="#0f766e">4-Band Masked Log-SNR</text>
-        <text x="292" y="199" text-anchor="middle" font-size="11" fill="#0d9488">shape_44 + 2&times;BSF parity</text>
+        <!-- Box 1: Anomaly Gate -->
+        <rect x="210" y="18" width="230" height="105" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="325" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Box 1: Anomaly Gate</text>
+        <text x="325" y="61" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d4ed8">Path1TopK5Detector</text>
+        <text x="325" y="79" text-anchor="middle" font-size="11" fill="#334155">6-band whitened envelope (up to 48 kHz)</text>
+        <text x="325" y="96" text-anchor="middle" font-size="11" fill="#334155">5-fold cross-fit conformal (&alpha;=0.10)</text>
+        <text x="325" y="112" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2563eb">&rarr; p1_scores, p1_thr, p1_det</text>
 
-        <rect x="435" y="138" width="215" height="88" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
-        <text x="542" y="163" text-anchor="middle" font-size="13" font-weight="700" fill="#134e4a">3. Zero-Shot Typer</text>
-        <text x="542" y="182" text-anchor="middle" font-size="11.5" fill="#0f766e">CosineMLP + Target-Adapted</text>
-        <text x="542" y="199" text-anchor="middle" font-size="11" fill="#0d9488">Healthy Prototypes (5 seeds)</text>
+        <!-- Geometry Check -->
+        <polygon points="295,180 355,148 415,180 355,212" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+        <text x="355" y="177" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">geom</text>
+        <text x="355" y="191" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">known?</text>
 
-        <rect x="435" y="20" width="215" height="82" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-        <text x="542" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">Fallback / Abstain</text>
-        <text x="542" y="64" text-anchor="middle" font-size="11.5" fill="#92400e">geom=None &rarr; Unknown Geom</text>
-        <text x="542" y="81" text-anchor="middle" font-size="11" fill="#b45309">weak orders &rarr; Unresolved</text>
+        <!-- Box 2: Physics Alignment -->
+        <rect x="210" y="226" width="230" height="74" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+        <text x="325" y="248" text-anchor="middle" font-size="13" font-weight="700" fill="#134e4a">Box 2: Order Alignment</text>
+        <text x="325" y="266" text-anchor="middle" font-size="11" fill="#0f766e">4-band masked log-SNR (N, C, 4, 48)</text>
+        <text x="325" y="283" text-anchor="middle" font-size="11" fill="#0f766e">top2 + band-median center &rarr; shape_44</text>
 
-        <rect x="695" y="65" width="250" height="110" rx="10" fill="#0f172a"/>
-        <text x="820" y="95" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">4. Confident Verdict</text>
-        <text x="820" y="116" text-anchor="middle" font-size="11.5" fill="#93c5fd">Filter: order_snr &gt; 2.5</text>
-        <text x="820" y="134" text-anchor="middle" font-size="11.5" fill="#93c5fd">&amp; margin &ge; 0.15 (rec_conf)</text>
-        <text x="820" y="155" text-anchor="middle" font-size="12" font-weight="700" fill="#5eead4">IR / OR / Ball / Healthy / Abstain</text>
+        <!-- Fallback Output -->
+        <rect x="500" y="18" width="215" height="82" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+        <text x="607" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">Geometry-Free Fallback</text>
+        <text x="607" y="61" text-anchor="middle" font-size="11" fill="#92400e">mode = "geometry_free_fallback"</text>
+        <text x="607" y="79" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Fault (Unknown Geometry) / Healthy</text>
 
-        <line x1="155" y1="100" x2="192" y2="68" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
-        <line x1="155" y1="140" x2="192" y2="176" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
-        <line x1="390" y1="61" x2="432" y2="61" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
-        <line x1="390" y1="182" x2="432" y2="182" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
-        <line x1="650" y1="61" x2="692" y2="100" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
-        <line x1="650" y1="182" x2="692" y2="135" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+        <!-- Box 3: ZeroShotFaultTyper -->
+        <rect x="500" y="196" width="235" height="104" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+        <text x="617" y="219" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">Box 3: ZeroShotFaultTyper</text>
+        <text x="617" y="238" text-anchor="middle" font-size="11" fill="#3730a3">5-seed CosineMLP (44&rarr;64&rarr;64&rarr;32)</text>
+        <text x="617" y="255" text-anchor="middle" font-size="11" fill="#3730a3">+ 128 Target-Adapted Prototypes</text>
+        <text x="617" y="272" text-anchor="middle" font-size="11" fill="#4338ca">50/50 prob blend &rarr; P(IR, OR, Ball)</text>
+        <text x="617" y="289" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4f46e5">&rarr; probs (N,3), det_score</text>
+
+        <!-- Box 4: Decoupled Gate & Recording Verdict -->
+        <rect x="785" y="92" width="245" height="135" rx="10" fill="#0f172a"/>
+        <text x="907" y="118" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">Box 4: Decoupled Verdict</text>
+        <text x="907" y="139" text-anchor="middle" font-size="11" fill="#93c5fd">Alarm: p1_det | (order_snr &gt; 2.5)</text>
+        <text x="907" y="157" text-anchor="middle" font-size="11" fill="#93c5fd">Type Gate: order_snr &gt; 2.5</text>
+        <text x="907" y="175" text-anchor="middle" font-size="11" fill="#93c5fd">Rec Agg: margin &ge; 0.15 (_rec_conf)</text>
+        <rect x="803" y="188" width="209" height="26" rx="6" fill="#1e293b"/>
+        <text x="907" y="205" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5eead4">IR / OR / Ball / Unresolved / Abstain</text>
+
+        <!-- Connections -->
+        <line x1="165" y1="125" x2="206" y2="75" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-b)"/>
+        <line x1="165" y1="160" x2="292" y2="178" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+        <line x1="415" y1="178" x2="496" y2="68" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+        <text x="456" y="116" font-size="10.5" font-weight="700" fill="#b45309">No</text>
+        <line x1="355" y1="212" x2="355" y2="223" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrow-t)"/>
+        <text x="364" y="221" font-size="10.5" font-weight="700" fill="#0f766e">Yes</text>
+        <line x1="440" y1="263" x2="496" y2="255" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrow-t)"/>
+        <line x1="440" y1="92" x2="781" y2="132" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-b)"/>
+        <line x1="735" y1="248" x2="781" y2="178" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arrow)"/>
       </svg>
-
-      <div class="step-box">
-        <strong>Stage 1 &mdash; Geometry-Free Anomaly Gate (<code>Path1TopK5Detector</code>):</strong>
-        Each channel is bandpass-filtered across up to 6 envelope bands (<code>Full</code>, <code>0.5&ndash;2</code>, <code>2&ndash;4</code>,
-        <code>4&ndash;6.5</code>, <code>6.5&ndash;16</code>, <code>16&ndash;48 kHz</code>; skipping bands above Nyquist), whitened via
-        <code>time_envelope(..., whiten=True, squared=True)</code>, and mapped to <code>135</code> interpolated shaft-order bins per active band
-        (channel-wise max). Target windows are Z-scored against the healthy baseline and scored by the mean of their <code>top-5</code> highest-Z bins.
-        To eliminate in-sample variance shrinkage, healthy reference scores are computed via <strong>5-fold cross-fitting</strong>
-        (fitting <code>&mu;, &sigma;</code> on 4/5 of healthy windows and scoring the held-out 1/5) with finite conformal thresholding
-        (<code>&alpha; = 0.10</code>, bounded by <code>max(sr)</code> for small reference sets).
-      </div>
-
-      <div class="step-box teal">
-        <strong>Stage 2 &mdash; Physics-Aligned Order Extraction &amp; <code>shape_44</code> Representation:</strong>
-        When bearing geometry is available, exact characteristic orders (<code>BPFO</code>, <code>BPFI</code>, <code>BSF</code>, <code>FTF</code>)
-        are computed from bearing kinematics. Across 4 envelope bands (<code>Full</code>, <code>0.5&ndash;2</code>, <code>2&ndash;4</code>,
-        <code>4&ndash;6.5 kHz</code>), 48 order-masked local log-SNR features are extracted around harmonics and <code>&plusmn;1&times;f_shaft</code> sidebands.
-        Multi-channel signals are aggregated by <code>top2</code> channel consensus, clipped to <code>[-4, 20]</code>, and centered per band
-        by subtracting the band median across all 48 lines (removing global Condition-Gap loudness offsets), with <code>2&times;BSF</code> ball-parity
-        scaling (<code>max(1.5&middot;bsf_h2, top2(bsf_h1..3))</code>).
-      </div>
-
-      <div class="step-box teal">
-        <strong>Stage 3 &mdash; <code>ZeroShotFaultTyper</code> &amp; Target-Adapted Healthy Prototypes:</strong>
-        A 5-seed ensemble of <code>CosineMLP</code> networks (<code>LayerNorm(44) &rarr; Linear(64) &rarr; GELU &rarr; Dropout(0.15) &rarr;
-        Linear(64) &rarr; GELU &rarr; Dropout(0.15) &rarr; Linear(32) &rarr; L2-norm</code>) computes scaled cosine similarity (<code>s = 12.0</code>)
-        against 3 unit-norm class prototypes. Training combines label-smoothed Cross-Entropy (<code>0.05</code>), Supervised Contrastive Loss
-        (<code>0.3&middot;SupCon, &tau;=0.1</code>), group-balanced sampling, and scale/noise augmentation. At inference, <code>128</code> synthetic
-        target-adapted samples per class (<code>x_target_healthy + scale&middot;clamp(x_source_fault, 0)</code>) are embedded and averaged into
-        target-adapted prototypes, whose softmax probabilities are blended <code>50/50</code> with the learned prototypes.
-      </div>
-
-      <div class="step-box amber" style="margin-bottom:0;">
-        <strong>Stage 4 &mdash; Decoupled Gate &amp; Filtered Confident Recording Aggregation (<code>gate_mode="decoupled"</code>):</strong>
-        Anomaly detection (<code>is_faulty = p1_det | order_det</code>) is decoupled from fault typing (<code>type_eligible = order_snr &gt; 2.5</code>).
-        Recording-level class probabilities are averaged only over confident eligible windows (<code>type_eligible &amp; (p_top1 - p_top2 &ge; 0.15)</code>).
-        This yields five well-defined operational states: <code>Healthy/Undetected</code>, <code>Fault (Unknown Geometry)</code>,
-        <code>Fault (Unresolved Type)</code>, <code>Abstain</code>, or <code>IR / OR / Ball</code>.
-      </div>
     </div>
 
-    <div class="card">
-      <h3>2.1 Complete <code>shape_44</code> Feature Specification (44 Dimensions)</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Indices</th>
-            <th>Dim</th>
-            <th>Feature Group</th>
-            <th>Physical Role</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><code>0..3</code></td>
-            <td class="num">4</td>
-            <td>Normalized family shares</td>
-            <td><code>[ir_sum, or_sum, ba_sum, ca_sum] / sum_total</code> (severity-invariant dominance)</td>
-          </tr>
-          <tr>
-            <td><code>4..7</code></td>
-            <td class="num">4</td>
-            <td>Family harmonic sums</td>
-            <td>Top-2 harmonic SNR sums per family with <code>2&times;BSF</code> parity scaling for Ball</td>
-          </tr>
-          <tr>
-            <td><code>8..11</code></td>
-            <td class="num">4</td>
-            <td>Family peak maxima</td>
-            <td>Strongest single harmonic SNR per family (<code>det_score = max</code>)</td>
-          </tr>
-          <tr>
-            <td><code>12..15</code></td>
-            <td class="num">4</td>
-            <td>Pairwise contrasts &amp; ratios</td>
-            <td><code>ba_vs_or</code>, <code>ba_vs_ir</code>, <code>ir_vs_or</code>, and <code>2&times;BSF / (1&times;+2&times;BSF)</code></td>
-          </tr>
-          <tr>
-            <td><code>16..19</code></td>
-            <td class="num">4</td>
-            <td>Sideband &amp; shaft indicators</td>
-            <td><code>BPFI &plusmn; 1&times;</code> sideband asymmetry vs <code>BPFO</code> and <code>1&times;</code> shaft energy</td>
-          </tr>
-          <tr>
-            <td><code>20..43</code></td>
-            <td class="num">24</td>
-            <td>L2-normalized 24-order profile</td>
-            <td><code>s_pos / ||s_pos||_2</code> across all 24 characteristic harmonics &amp; sidebands</td>
-          </tr>
-        </tbody>
-      </table>
+    <!-- EXPANDED SUB-ARCHITECTURES FOR EVERY BOX -->
+    <div class="grid-2">
+      <!-- BOX 1 SUB-ARCHITECTURE -->
+      <div class="sub-arch">
+        <h3><span class="tag blue">Box 1</span> Path1TopK5Detector</h3>
+        <svg viewBox="0 0 480 215" width="100%" style="display:block;margin-bottom:8px;">
+          <defs>
+            <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+            </marker>
+          </defs>
+          <rect x="8" y="14" width="130" height="52" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+          <text x="73" y="35" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">6 Frequency Bands</text>
+          <text x="73" y="51" text-anchor="middle" font-size="9.5" fill="#334155">Full .. 16-48 kHz (&lt;fs/2)</text>
+
+          <rect x="165" y="14" width="140" height="52" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+          <text x="235" y="35" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Whitened Envelope</text>
+          <text x="235" y="51" text-anchor="middle" font-size="9.5" fill="#334155">|Hilbert(whiten(x))|&sup2; &rarr; FFT</text>
+
+          <rect x="332" y="14" width="140" height="52" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+          <text x="402" y="35" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">135 Order Bins/Band</text>
+          <text x="402" y="51" text-anchor="middle" font-size="9.5" fill="#334155">Channel-max &rarr; (N, 135&middot;B)</text>
+
+          <rect x="8" y="96" width="215" height="54" rx="8" fill="#f8fafc" stroke="#475569"/>
+          <text x="115" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">5-Fold Cross-Fit Healthy Calib</text>
+          <text x="115" y="134" text-anchor="middle" font-size="9.5" fill="#475569">Fit (&mu;_f, &sigma;_f) on 4/5 X_h &rarr; score 1/5 X_h</text>
+
+          <rect x="255" y="96" width="217" height="54" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+          <text x="363" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Top-5 Z-Score &amp; Threshold</text>
+          <text x="363" y="134" text-anchor="middle" font-size="9.5" fill="#1e40af">mean(top5(Z)) &gt; conformal(sr, &alpha;=0.10)</text>
+
+          <rect x="95" y="168" width="290" height="36" rx="8" fill="#1e3a8a"/>
+          <text x="240" y="190" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Output: p1_scores, p1_thr, p1_det (bool)</text>
+
+          <line x1="138" y1="40" x2="161" y2="40" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#a1)"/>
+          <line x1="305" y1="40" x2="328" y2="40" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#a1)"/>
+          <line x1="402" y1="66" x2="140" y2="94" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#a1)"/>
+          <line x1="223" y1="123" x2="251" y2="123" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#a1)"/>
+          <line x1="363" y1="150" x2="275" y2="166" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#a1)"/>
+        </svg>
+        <p style="font-size:12.5px;color:var(--muted);margin:0;">
+          Reproduces <code>src/domain_adaptation/hybrid_pipeline.py</code>: bands above <code>0.5&middot;fs_hz</code> are skipped;
+          <code>conformal_threshold</code> falls back to <code>max(sr)</code> if finite-sample quantile returns <code>&infin;</code>.
+        </p>
+      </div>
+
+      <!-- BOX 2 SUB-ARCHITECTURE -->
+      <div class="sub-arch">
+        <h3><span class="tag teal">Box 2</span> Order Alignment &amp; <code>shape_44</code></h3>
+        <svg viewBox="0 0 480 215" width="100%" style="display:block;margin-bottom:8px;">
+          <defs>
+            <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+            </marker>
+          </defs>
+          <rect x="8" y="14" width="142" height="52" rx="8" fill="#f0fdfa" stroke="#0d9488"/>
+          <text x="79" y="35" text-anchor="middle" font-size="11" font-weight="700" fill="#134e4a">4 Envelope Bands</text>
+          <text x="79" y="51" text-anchor="middle" font-size="9.5" fill="#334155">Full, 0.5-2, 2-4, 4-6.5 kHz</text>
+
+          <rect x="172" y="14" width="145" height="52" rx="8" fill="#f0fdfa" stroke="#0d9488"/>
+          <text x="244" y="35" text-anchor="middle" font-size="11" font-weight="700" fill="#134e4a">48 Masked Log-SNR</text>
+          <text x="244" y="51" text-anchor="middle" font-size="9.5" fill="#334155">BPFO, BPFI&plusmn;1x, BSF, FTF</text>
+
+          <rect x="339" y="14" width="133" height="52" rx="8" fill="#f0fdfa" stroke="#0d9488"/>
+          <text x="405" y="35" text-anchor="middle" font-size="11" font-weight="700" fill="#134e4a">Healthy Z-Score</text>
+          <text x="405" y="51" text-anchor="middle" font-size="9.5" fill="#334155">(rt - &mu;_h) / max(&sigma;_h, 1e-4)</text>
+
+          <rect x="8" y="96" width="215" height="54" rx="8" fill="#f8fafc" stroke="#475569"/>
+          <text x="115" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">top2 Channel + Band Center</text>
+          <text x="115" y="134" text-anchor="middle" font-size="9.5" fill="#475569">clip[-4, 20] &rarr; subtract band median</text>
+
+          <rect x="245" y="96" width="227" height="54" rx="8" fill="#ccfbf1" stroke="#0d9488"/>
+          <text x="358" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#134e4a">2&times;BSF Parity + L2 Profile</text>
+          <text x="358" y="134" text-anchor="middle" font-size="9.5" fill="#0f766e">4 shares + 4 sums + 4 max + 8 + 24 L2</text>
+
+          <rect x="95" y="168" width="290" height="36" rx="8" fill="#134e4a"/>
+          <text x="240" y="190" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Output: shape_44 (N, 44), det_score (N,)</text>
+
+          <line x1="150" y1="40" x2="168" y2="40" stroke="#0f766e" stroke-width="1.5" marker-end="url(#a2)"/>
+          <line x1="317" y1="40" x2="335" y2="40" stroke="#0f766e" stroke-width="1.5" marker-end="url(#a2)"/>
+          <line x1="405" y1="66" x2="140" y2="94" stroke="#0f766e" stroke-width="1.5" marker-end="url(#a2)"/>
+          <line x1="223" y1="123" x2="241" y2="123" stroke="#0f766e" stroke-width="1.5" marker-end="url(#a2)"/>
+          <line x1="358" y1="150" x2="275" y2="166" stroke="#0f766e" stroke-width="1.5" marker-end="url(#a2)"/>
+        </svg>
+        <p style="font-size:12.5px;color:var(--muted);margin:0;">
+          Reproduces <code>extract_window_orders</code> + <code>build_shape44_features</code> in <code>zero_shot_typer.py</code>:
+          <code>ba_sum = max(1.5&middot;bsf_h2, top2(bsf_h1..3))</code> fixes Ball harmonic parity.
+        </p>
+      </div>
+
+      <!-- BOX 3 SUB-ARCHITECTURE -->
+      <div class="sub-arch">
+        <h3><span class="tag indigo">Box 3</span> ZeroShotFaultTyper</h3>
+        <svg viewBox="0 0 480 220" width="100%" style="display:block;margin-bottom:8px;">
+          <defs>
+            <marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#4338ca"/>
+            </marker>
+          </defs>
+          <!-- Top branch: CosineMLP -->
+          <rect x="8" y="12" width="142" height="62" rx="8" fill="#eef2ff" stroke="#4f46e5"/>
+          <text x="79" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">5-Seed CosineMLP</text>
+          <text x="79" y="47" text-anchor="middle" font-size="9.5" fill="#3730a3">LN(44)&rarr;64&rarr;64&rarr;32</text>
+          <text x="79" y="62" text-anchor="middle" font-size="9.5" fill="#4f46e5">GELU + Drop(0.15) + L2</text>
+
+          <rect x="172" y="12" width="142" height="62" rx="8" fill="#eef2ff" stroke="#4f46e5"/>
+          <text x="243" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">Learned Prototypes</text>
+          <text x="243" y="47" text-anchor="middle" font-size="9.5" fill="#3730a3">CE(ls=0.05) + 0.3 SupCon</text>
+          <text x="243" y="62" text-anchor="middle" font-size="9.5" fill="#4f46e5">P_cos = softmax(12&middot;z&middot;P_L)</text>
+
+          <!-- Bottom branch: Target-Adapted -->
+          <rect x="8" y="96" width="142" height="62" rx="8" fill="#f8fafc" stroke="#475569"/>
+          <text x="79" y="115" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Synthetic Adaptation</text>
+          <text x="79" y="131" text-anchor="middle" font-size="9.5" fill="#475569">128/cls: x_h + s&middot;x_src+</text>
+          <text x="79" y="146" text-anchor="middle" font-size="9.5" fill="#64748b">scale s ~ U(0.5, 1.5)</text>
+
+          <rect x="172" y="96" width="142" height="62" rx="8" fill="#e0e7ff" stroke="#4f46e5"/>
+          <text x="243" y="115" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">Target Prototypes</text>
+          <text x="243" y="131" text-anchor="middle" font-size="9.5" fill="#3730a3">P_T = L2(mean(z_syn))</text>
+          <text x="243" y="146" text-anchor="middle" font-size="9.5" fill="#4f46e5">P_adp = softmax(12&middot;z&middot;P_T)</text>
+
+          <!-- Blend -->
+          <rect x="340" y="54" width="132" height="64" rx="8" fill="#312e81"/>
+          <text x="406" y="80" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">50 / 50 Blend</text>
+          <text x="406" y="98" text-anchor="middle" font-size="10" fill="#c7d2fe">0.5 P_cos + 0.5 P_adp</text>
+
+          <rect x="95" y="174" width="290" height="34" rx="8" fill="#1e1b4b"/>
+          <text x="240" y="195" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Output: probs (N, 3) for [IR, OR, Ball]</text>
+
+          <line x1="150" y1="43" x2="168" y2="43" stroke="#4338ca" stroke-width="1.5" marker-end="url(#a3)"/>
+          <line x1="150" y1="127" x2="168" y2="127" stroke="#4338ca" stroke-width="1.5" marker-end="url(#a3)"/>
+          <line x1="314" y1="43" x2="337" y2="75" stroke="#4338ca" stroke-width="1.5" marker-end="url(#a3)"/>
+          <line x1="314" y1="127" x2="337" y2="96" stroke="#4338ca" stroke-width="1.5" marker-end="url(#a3)"/>
+          <line x1="406" y1="118" x2="290" y2="171" stroke="#4338ca" stroke-width="1.5" marker-end="url(#a3)"/>
+        </svg>
+        <p style="font-size:12.5px;color:var(--muted);margin:0;">
+          Group-balanced batching (16 samples/class/step, 500 epochs) + multiplicative/additive noise prevents source-rig memorization.
+        </p>
+      </div>
+
+      <!-- BOX 4 SUB-ARCHITECTURE -->
+      <div class="sub-arch">
+        <h3><span class="tag amber">Box 4</span> Decoupled Decision &amp; Rec Agg</h3>
+        <svg viewBox="0 0 480 220" width="100%" style="display:block;margin-bottom:8px;">
+          <defs>
+            <marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+            </marker>
+          </defs>
+          <rect x="8" y="14" width="145" height="44" rx="8" fill="#f1f5f9" stroke="#64748b"/>
+          <text x="80" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">is_faulty?</text>
+          <text x="80" y="49" text-anchor="middle" font-size="9.5" fill="#475569">p1_det | (order_snr &gt; 2.5)</text>
+
+          <rect x="195" y="14" width="275" height="36" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+          <text x="332" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">False &rarr; Healthy/Undetected</text>
+
+          <rect x="8" y="82" width="145" height="44" rx="8" fill="#fef3c7" stroke="#d97706"/>
+          <text x="80" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">order_snr &gt; 2.5?</text>
+          <text x="80" y="117" text-anchor="middle" font-size="9.5" fill="#78350f">type_eligible mask</text>
+
+          <rect x="195" y="82" width="275" height="36" rx="8" fill="#ffedd5" stroke="#ea580c"/>
+          <text x="332" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#9a3412">False &rarr; Fault (Unresolved Type)</text>
+
+          <rect x="8" y="150" width="180" height="54" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+          <text x="98" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">margin &ge; 0.15? (_rec_conf)</text>
+          <text x="98" y="189" text-anchor="middle" font-size="9.5" fill="#1d4ed8">Mean probs over confident windows</text>
+
+          <rect x="215" y="150" width="120" height="54" rx="8" fill="#0f172a"/>
+          <text x="275" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="#5eead4">True &rarr;</text>
+          <text x="275" y="191" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">IR / OR / Ball</text>
+
+          <rect x="350" y="150" width="120" height="54" rx="8" fill="#f1f5f9" stroke="#64748b"/>
+          <text x="410" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">False &rarr;</text>
+          <text x="410" y="191" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Abstain</text>
+
+          <line x1="153" y1="32" x2="191" y2="32" stroke="#475569" stroke-width="1.5" marker-end="url(#a4)"/>
+          <line x1="80" y1="58" x2="80" y2="78" stroke="#475569" stroke-width="1.5" marker-end="url(#a4)"/>
+          <line x1="153" y1="100" x2="191" y2="100" stroke="#475569" stroke-width="1.5" marker-end="url(#a4)"/>
+          <line x1="80" y1="126" x2="80" y2="146" stroke="#475569" stroke-width="1.5" marker-end="url(#a4)"/>
+          <line x1="188" y1="177" x2="211" y2="177" stroke="#475569" stroke-width="1.5" marker-end="url(#a4)"/>
+          <line x1="335" y1="177" x2="347" y2="177" stroke="#475569" stroke-width="1.5" marker-end="url(#a4)"/>
+        </svg>
+        <p style="font-size:12.5px;color:var(--muted);margin:0;">
+          Prevents weak-order anomalies from forcing a wrong fault-class prediction while preserving 100% anomaly-gate sensitivity.
+        </p>
+      </div>
     </div>
   </section>
 
-  <!-- SECTION 3 -->
+  <!-- SECTION 2: VISUAL BENCHMARK CHARTS -->
   <section>
-    <h2>3. Verification: Unified 13-Dataset Benchmark (<code>WP40</code>, <code>15,831</code> Windows)</h2>
+    <h2>2. Visual Performance Charts (<code>WP40</code> &mdash; 13 Datasets, 15,831 Windows)</h2>
+
+    <div class="grid-2">
+      <!-- CHART 1: PIPELINE PROGRESSION -->
+      <div class="card">
+        <h3>2.1 Accuracy Progression Across Pipeline Stages</h3>
+        <svg viewBox="0 0 490 255" width="100%" style="display:block;">
+          <g stroke="#e2e8f0" stroke-width="1">
+            <line x1="55" y1="210" x2="475" y2="210"/>
+            <line x1="55" y1="165" x2="475" y2="165"/>
+            <line x1="55" y1="120" x2="475" y2="120"/>
+            <line x1="55" y1="75"  x2="475" y2="75"/>
+            <line x1="55" y1="30"  x2="475" y2="30"/>
+          </g>
+          <g font-size="10.5" fill="#64748b" text-anchor="end">
+            <text x="48" y="214">0%</text>
+            <text x="48" y="169">25%</text>
+            <text x="48" y="124">50%</text>
+            <text x="48" y="79">75%</text>
+            <text x="48" y="34">100%</text>
+          </g>
+          <!-- Y scale: 0%=210, 100%=30 -> 1.8px per 1% -->
+          <!-- Group 1: Pure CNN (21.8%) -->
+          <rect x="70" y="170.8" width="28" height="39.2" rx="4" fill="#94a3b8"/>
+          <text x="84" y="165" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">21.8%</text>
+          <text x="84" y="228" text-anchor="middle" font-size="10" fill="#334155">Raw CNN</text>
+
+          <!-- Group 2: Window (SC 68.3, CG 66.5) -->
+          <rect x="135" y="87.1" width="24" height="122.9" rx="4" fill="#2563eb"/>
+          <rect x="162" y="90.3" width="24" height="119.7" rx="4" fill="#0d9488"/>
+          <text x="147" y="82" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">68.3</text>
+          <text x="174" y="85" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">66.5</text>
+          <text x="160" y="228" text-anchor="middle" font-size="10" fill="#334155">All Win</text>
+
+          <!-- Group 3: Detected (SC 71.7, CG 70.6) -->
+          <rect x="218" y="80.9" width="24" height="129.1" rx="4" fill="#2563eb"/>
+          <rect x="245" y="82.9" width="24" height="127.1" rx="4" fill="#0d9488"/>
+          <text x="230" y="76" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">71.7</text>
+          <text x="257" y="78" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">70.6</text>
+          <text x="243" y="228" text-anchor="middle" font-size="10" fill="#334155">Detected</text>
+
+          <!-- Group 4: Rec Conf (SC 73.4, CG 73.8) -->
+          <rect x="301" y="77.9" width="24" height="132.1" rx="4" fill="#2563eb"/>
+          <rect x="328" y="77.2" width="24" height="132.8" rx="4" fill="#0d9488"/>
+          <text x="313" y="73" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">73.4</text>
+          <text x="340" y="72" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">73.8</text>
+          <text x="326" y="228" text-anchor="middle" font-size="10" fill="#334155">Rec Conf</text>
+
+          <!-- Group 5: Gated 0.45 (SC 75.8, CG 76.8) -->
+          <rect x="384" y="73.6" width="24" height="136.4" rx="4" fill="#2563eb"/>
+          <rect x="411" y="71.8" width="24" height="138.2" rx="4" fill="#0d9488"/>
+          <text x="396" y="68" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">75.8</text>
+          <text x="423" y="67" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">76.8</text>
+          <text x="409" y="228" text-anchor="middle" font-size="10" fill="#334155">Gated 0.45</text>
+
+          <!-- Legend -->
+          <rect x="65" y="8" width="11" height="10" rx="2" fill="#2563eb"/>
+          <text x="80" y="17" font-size="10.5" fill="#334155">Same-Condition (SC)</text>
+          <rect x="210" y="8" width="11" height="10" rx="2" fill="#0d9488"/>
+          <text x="225" y="17" font-size="10.5" fill="#334155">Condition-Gap (CG)</text>
+        </svg>
+      </div>
+
+      <!-- CHART 2: CONFIDENCE GATING CURVE -->
+      <div class="card">
+        <h3>2.2 Confidence Gating Curve (<code>WP40 ens50_det</code>)</h3>
+        <svg viewBox="0 0 490 255" width="100%" style="display:block;">
+          <g stroke="#e2e8f0" stroke-width="1">
+            <line x1="55" y1="205" x2="470" y2="205"/>
+            <line x1="55" y1="165" x2="470" y2="165"/>
+            <line x1="55" y1="125" x2="470" y2="125"/>
+            <line x1="55" y1="85"  x2="470" y2="85"/>
+            <line x1="55" y1="45"  x2="470" y2="45"/>
+          </g>
+          <g font-size="10.5" fill="#64748b" text-anchor="end">
+            <text x="48" y="209">65%</text>
+            <text x="48" y="169">70%</text>
+            <text x="48" y="129">75%</text>
+            <text x="48" y="89">80%</text>
+            <text x="48" y="49">85%</text>
+          </g>
+          <!-- Y scale: 65%=205, 85%=45 -> 8px per 1% -->
+          <!-- X: 95 (0.00), 210 (0.15), 325 (0.30), 440 (0.45) -->
+          <!-- SC: 71.73 (151.2), 73.15 (139.8), 75.11 (124.1), 75.79 (118.7) -->
+          <polyline points="95,151.2 210,139.8 325,124.1 440,118.7" fill="none" stroke="#2563eb" stroke-width="3"/>
+          <g fill="#2563eb" font-size="9.5" font-weight="700" text-anchor="middle">
+            <circle cx="95" cy="151.2" r="4.5"/><text x="95" y="139">71.7% (100%)</text>
+            <circle cx="210" cy="139.8" r="4.5"/><text x="210" y="127">73.2% (90.4%)</text>
+            <circle cx="325" cy="124.1" r="4.5"/><text x="325" y="111">75.1% (78.6%)</text>
+            <circle cx="440" cy="118.7" r="4.5"/><text x="432" y="106">75.8% (62.6%)</text>
+          </g>
+          <!-- CG: 70.60 (160.2), 70.89 (157.9), 74.09 (132.3), 76.81 (110.5) -->
+          <polyline points="95,160.2 210,157.9 325,132.3 440,110.5" fill="none" stroke="#0d9488" stroke-width="3"/>
+          <g fill="#0d9488" font-size="9.5" font-weight="700" text-anchor="middle">
+            <circle cx="95" cy="160.2" r="4.5"/><text x="95" y="177">70.6% (100%)</text>
+            <circle cx="210" cy="157.9" r="4.5"/><text x="210" y="175">70.9% (91.3%)</text>
+            <circle cx="325" cy="132.3" r="4.5"/><text x="325" y="150">74.1% (79.2%)</text>
+            <circle cx="440" cy="110.5" r="4.5"/><text x="432" y="96">76.8% (68.2%)</text>
+          </g>
+          <g font-size="10.5" fill="#334155" text-anchor="middle">
+            <text x="95" y="230">margin &ge; 0.00</text>
+            <text x="210" y="230">margin &ge; 0.15</text>
+            <text x="325" y="230">margin &ge; 0.30</text>
+            <text x="440" y="230">margin &ge; 0.45</text>
+          </g>
+          <rect x="65" y="8" width="11" height="10" rx="2" fill="#2563eb"/>
+          <text x="80" y="17" font-size="10.5" fill="#334155">SC Acc (Cov)</text>
+          <rect x="195" y="8" width="11" height="10" rx="2" fill="#0d9488"/>
+          <text x="210" y="17" font-size="10.5" fill="#334155">CG Acc (Cov)</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- CHART 3: CLASS RECALLS + PER-GROUP BARS -->
+    <div class="grid-2">
+      <div class="card">
+        <h3>2.3 Per-Class Recall (<code>IR</code>, <code>OR</code>, <code>Ball</code>)</h3>
+        <svg viewBox="0 0 490 245" width="100%" style="display:block;">
+          <g stroke="#e2e8f0" stroke-width="1">
+            <line x1="50" y1="205" x2="475" y2="205"/>
+            <line x1="50" y1="160" x2="475" y2="160"/>
+            <line x1="50" y1="115" x2="475" y2="115"/>
+            <line x1="50" y1="70"  x2="475" y2="70"/>
+            <line x1="50" y1="25"  x2="475" y2="25"/>
+          </g>
+          <g font-size="10.5" fill="#64748b" text-anchor="end">
+            <text x="43" y="209">0%</text>
+            <text x="43" y="164">25%</text>
+            <text x="43" y="119">50%</text>
+            <text x="43" y="74">75%</text>
+            <text x="43" y="29">100%</text>
+          </g>
+          <!-- Y scale: 0%=205, 100%=25 -> 1.8px per 1% -->
+          <!-- IR: SC rec 79.4, CG rec 75.9, SC gate 85.8, CG gate 80.9 -->
+          <rect x="68"  y="62.1" width="22" height="142.9" rx="3" fill="#2563eb"/>
+          <rect x="93"  y="68.4" width="22" height="136.6" rx="3" fill="#0d9488"/>
+          <rect x="118" y="50.6" width="22" height="154.4" rx="3" fill="#60a5fa"/>
+          <rect x="143" y="59.4" width="22" height="145.6" rx="3" fill="#2dd4bf"/>
+          <text x="116" y="224" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Inner Race (IR)</text>
+
+          <!-- OR: SC rec 85.8, CG rec 81.4, SC gate 91.4, CG gate 87.3 -->
+          <rect x="206" y="50.6" width="22" height="154.4" rx="3" fill="#2563eb"/>
+          <rect x="231" y="58.5" width="22" height="146.5" rx="3" fill="#0d9488"/>
+          <rect x="256" y="40.5" width="22" height="164.5" rx="3" fill="#60a5fa"/>
+          <rect x="281" y="47.9" width="22" height="157.1" rx="3" fill="#2dd4bf"/>
+          <text x="254" y="224" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Outer Race (OR)</text>
+
+          <!-- Ball: SC rec 73.9, CG rec 79.4, SC gate 74.4, CG gate 76.0 -->
+          <rect x="344" y="72.0" width="22" height="133.0" rx="3" fill="#2563eb"/>
+          <rect x="369" y="62.1" width="22" height="142.9" rx="3" fill="#0d9488"/>
+          <rect x="394" y="71.1" width="22" height="133.9" rx="3" fill="#60a5fa"/>
+          <rect x="419" y="68.2" width="22" height="136.8" rx="3" fill="#2dd4bf"/>
+          <text x="392" y="224" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Ball (BSF)</text>
+
+          <!-- Value labels -->
+          <g font-size="8.5" font-weight="700" text-anchor="middle" fill="#334155">
+            <text x="79" y="57">79</text><text x="104" y="63">76</text><text x="129" y="45">86</text><text x="154" y="54">81</text>
+            <text x="217" y="45">86</text><text x="242" y="53">81</text><text x="267" y="35">91</text><text x="292" y="42">87</text>
+            <text x="355" y="67">74</text><text x="380" y="57">79</text><text x="405" y="66">74</text><text x="430" y="63">76</text>
+          </g>
+
+          <rect x="55" y="6" width="10" height="9" rx="2" fill="#2563eb"/><text x="69" y="14" font-size="9.5" fill="#334155">SC Rec</text>
+          <rect x="125" y="6" width="10" height="9" rx="2" fill="#0d9488"/><text x="139" y="14" font-size="9.5" fill="#334155">CG Rec</text>
+          <rect x="195" y="6" width="10" height="9" rx="2" fill="#60a5fa"/><text x="209" y="14" font-size="9.5" fill="#334155">SC Gated</text>
+          <rect x="275" y="6" width="10" height="9" rx="2" fill="#2dd4bf"/><text x="289" y="14" font-size="9.5" fill="#334155">CG Gated</text>
+        </svg>
+      </div>
+
+      <!-- CHART 4: PER-GROUP HORIZONTAL BARS -->
+      <div class="card">
+        <h3>2.4 Per-Group Condition-Gap Accuracy (<code>ens50_rec_conf</code>)</h3>
+        <svg viewBox="0 0 490 245" width="100%" style="display:block;">
+          <!-- 9 CG groups, y from 20 to 220 (step 22px), bar x0=135, width max=310 (100%) -->
+          <g font-size="10.5" fill="#334155" text-anchor="end">
+            <text x="128" y="32">G05_mfpt</text>
+            <text x="128" y="54">G16_jnu</text>
+            <text x="128" y="76">G18_upm</text>
+            <text x="128" y="98">G02_paderborn</text>
+            <text x="128" y="120">G15_sdust</text>
+            <text x="128" y="142">G17_nln_emp</text>
+            <text x="128" y="164">G07_xjtu</text>
+            <text x="128" y="186">G10_dirg</text>
+            <text x="128" y="208">G03_spectraq.</text>
+          </g>
+          <g fill="#0d9488">
+            <rect x="135" y="20"  width="310.0" height="14" rx="3"/>
+            <rect x="135" y="42"  width="310.0" height="14" rx="3"/>
+            <rect x="135" y="64"  width="310.0" height="14" rx="3"/>
+            <rect x="135" y="86"  width="291.6" height="14" rx="3"/>
+            <rect x="135" y="108" width="229.0" height="14" rx="3" fill="#2563eb"/>
+            <rect x="135" y="130" width="200.6" height="14" rx="3" fill="#2563eb"/>
+            <rect x="135" y="152" width="196.9" height="14" rx="3" fill="#2563eb"/>
+            <rect x="135" y="174" width="111.9" height="14" rx="3" fill="#d97706"/>
+            <rect x="135" y="196" width="98.6"  height="14" rx="3" fill="#e11d48"/>
+          </g>
+          <g font-size="10" font-weight="700" fill="#0f172a">
+            <text x="451" y="31">100.0%</text>
+            <text x="451" y="53">100.0%</text>
+            <text x="451" y="75">100.0%</text>
+            <text x="433" y="97">94.1%</text>
+            <text x="370" y="119">73.9%</text>
+            <text x="342" y="141">64.7%</text>
+            <text x="338" y="163">63.5%</text>
+            <text x="253" y="185">36.1%</text>
+            <text x="240" y="207">31.8%</text>
+          </g>
+          <line x1="363.7" y1="14" x2="363.7" y2="218" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <text x="363.7" y="232" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Mean: 73.8%</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: DETAILED VERIFICATION TABLES -->
+  <section>
+    <h2>3. Complete Verification Tables (13 Source Datasets + Sealed Exams)</h2>
 
     <div class="card">
-      <h3>3.1 Complete Non-Sealed Source Inventory (13 Verified Datasets, 11 Rig Groups)</h3>
-      <p>
-        <code>WP40</code> combines all 11 high-rate multi-channel datasets from <code>WP37</code> plus <code>sqv_hr</code>
-        (<code>G03_spectraquest</code>, <code>NSK 6203ZZ</code>) and <code>paderborn_ldm</code> (<code>G02_paderborn</code>,
-        2-channel run-to-failure <code>61806-2RS</code>), totaling <strong>15,831 windows across 13 datasets</strong>:
-      </p>
+      <h3>3.1 Dataset Inventory (<code>WP40_CACHE</code> &mdash; 15,831 Windows)</h3>
       <table>
         <thead>
           <tr>
             <th>Group ID</th>
-            <th>Dataset</th>
+            <th>Dataset(s)</th>
+            <th class="num">Windows</th>
             <th class="num">Sampling Rate</th>
             <th class="num">Channels</th>
             <th>Bearing(s)</th>
-            <th>Available Faults</th>
+            <th>Fault Classes</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td><code>G01_cwru</code></td><td>CWRU</td><td class="num">12 / 48 kHz</td><td class="num">1&ndash;2</td><td>SKF 6205 / 6203</td><td>IR, OR, Ball</td></tr>
-          <tr><td><code>G02_paderborn</code></td><td>Paderborn + LDM</td><td class="num">64 / 12 kHz</td><td class="num">1&ndash;2</td><td>6203 / 61806-2RS</td><td>IR, OR, Ball</td></tr>
-          <tr><td><code>G03_spectraquest</code></td><td>MAFAULDA + SQV HR</td><td class="num">50 / 51.2 kHz</td><td class="num">1&ndash;6</td><td>MB ER-16K / NSK 6203ZZ</td><td>IR, OR, Ball</td></tr>
-          <tr><td><code>G05_mfpt</code></td><td>MFPT</td><td class="num">48.8 / 97.6 kHz</td><td class="num">1</td><td>NICE</td><td>IR, OR</td></tr>
-          <tr><td><code>G07_xjtu</code></td><td>XJTU-SY</td><td class="num">25.6 kHz</td><td class="num">2</td><td>LDK UER204</td><td>IR, OR</td></tr>
-          <tr><td><code>G10_dirg</code></td><td>DIRG HR Full</td><td class="num">51.2 kHz</td><td class="num">6</td><td>Aero Roller</td><td>IR, Ball</td></tr>
-          <tr><td><code>G12_saarland</code></td><td>Saarland HR Full</td><td class="num">50 kHz</td><td class="num">6</td><td>6205 / NU204</td><td>IR (SC only*)</td></tr>
-          <tr><td><code>G15_sdust</code></td><td>SDUST HR Full</td><td class="num">25.6 kHz</td><td class="num">6</td><td>6205 (<code>Z=10</code>)</td><td>IR, OR, Ball</td></tr>
-          <tr><td><code>G16_jnu</code></td><td>JNU HR</td><td class="num">50 kHz</td><td class="num">1</td><td>N205 / NU205</td><td>IR, OR, Ball</td></tr>
-          <tr><td><code>G17_nln_emp</code></td><td>NLN-EMP</td><td class="num">20 kHz</td><td class="num">4</td><td>6205-2RS</td><td>IR, OR, Ball</td></tr>
-          <tr><td><code>G18_upm</code></td><td>UPM A/B/C HR</td><td class="num">25.6 kHz</td><td class="num">3</td><td>FAG 22205E1KC3</td><td>IR, OR, Ball</td></tr>
+          <tr><td><code>G01_cwru</code></td><td>CWRU</td><td class="num">640</td><td class="num">12 / 48 kHz</td><td class="num">1&ndash;2</td><td>SKF 6205 / 6203</td><td>Ball, Healthy</td></tr>
+          <tr><td><code>G02_paderborn</code></td><td>Paderborn + LDM</td><td class="num">1,871</td><td class="num">64 / 12 kHz</td><td class="num">1&ndash;2</td><td>6203 / 61806-2RS</td><td>IR, OR, Ball</td></tr>
+          <tr><td><code>G03_spectraquest</code></td><td>MAFAULDA + SQV HR</td><td class="num">4,684</td><td class="num">50 / 51.2 kHz</td><td class="num">1&ndash;6</td><td>MB ER-16K / NSK 6203ZZ</td><td>IR, OR, Ball</td></tr>
+          <tr><td><code>G05_mfpt</code></td><td>MFPT</td><td class="num">78</td><td class="num">48.8 / 97.6 kHz</td><td class="num">1</td><td>NICE</td><td>IR, OR</td></tr>
+          <tr><td><code>G07_xjtu</code></td><td>XJTU-SY</td><td class="num">650</td><td class="num">25.6 kHz</td><td class="num">2</td><td>LDK UER204</td><td>IR, OR</td></tr>
+          <tr><td><code>G10_dirg</code></td><td>DIRG HR Full</td><td class="num">476</td><td class="num">51.2 kHz</td><td class="num">6</td><td>DIRG B1 Roller</td><td>IR, Ball</td></tr>
+          <tr><td><code>G12_saarland</code></td><td>Saarland HR Full</td><td class="num">4,604</td><td class="num">50 kHz</td><td class="num">3&ndash;6</td><td>NU206-E-XL-TVP2</td><td>IR (SC only*)</td></tr>
+          <tr><td><code>G15_sdust</code></td><td>SDUST HR Full</td><td class="num">1,000</td><td class="num">25.6 kHz</td><td class="num">6</td><td>SDUST 6205 (<code>Z=10</code>)</td><td>IR, OR, Ball</td></tr>
+          <tr><td><code>G16_jnu</code></td><td>JNU HR</td><td class="num">48</td><td class="num">50 kHz</td><td class="num">1</td><td>JNU NU205</td><td>IR, OR, Ball</td></tr>
+          <tr><td><code>G17_nln_emp</code></td><td>NLN-EMP</td><td class="num">1,180</td><td class="num">20 kHz</td><td class="num">5</td><td>SKF 6308/6309</td><td>IR, OR, Ball</td></tr>
+          <tr><td><code>G18_upm</code></td><td>UPM A/B/C HR</td><td class="num">600</td><td class="num">25.6 kHz</td><td class="num">1</td><td>FAG 22205E1KC3</td><td>IR, OR, Ball</td></tr>
         </tbody>
       </table>
-      <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0;">
+      <p style="font-size:12px;color:var(--muted);margin:8px 0 0;">
         *Saarland&rsquo;s Condition-Gap split relocates the accelerometer across housing positions A &rarr; B/C, so it is evaluated under SC only.
       </p>
     </div>
 
     <div class="card">
-      <h3>3.2 Per-Group Leave-One-Group-Out (LOGO) Results (<code>ens50_rec_conf</code>)</h3>
-      <p>
-        Every row below holds out <strong>100% of the target machine group</strong> during training and trains only on the remaining 10 groups:
-      </p>
+      <h3>3.2 Per-Group Leave-One-Group-Out (LOGO) Metrics (<code>ens50_rec_conf</code>)</h3>
       <div class="grid-2">
         <div>
           <h3>Same-Condition (SC &mdash; 11 Groups)</h3>
@@ -407,7 +736,7 @@
               <tr><td><code>G02_paderborn</code></td><td class="num"><strong>0.9277</strong></td><td class="num">0.9020</td><td class="num">&mdash;</td><td class="num">0.9535</td></tr>
               <tr><td><code>G16_jnu</code></td><td class="num"><strong>0.8333</strong></td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">0.5000</td></tr>
               <tr><td><code>G15_sdust</code></td><td class="num"><strong>0.8128</strong></td><td class="num">0.4932</td><td class="num">1.0000</td><td class="num">0.9452</td></tr>
-              <tr><td><code>G17_nln_emp</code></td><td class="num"><strong>0.7528</strong></td><td class="num">1.0000</td><td class="num">0.5918</td><td class="num">0.6667</td></tr>
+              <tr><td><code>G17_nln_emp</code></td><td class="num">0.7528</td><td class="num">1.0000</td><td class="num">0.5918</td><td class="num">0.6667</td></tr>
               <tr><td><code>G07_xjtu</code></td><td class="num">0.6357</td><td class="num">0.9167</td><td class="num">0.9904</td><td class="num">&mdash;</td></tr>
               <tr><td><code>G03_spectraquest</code></td><td class="num">0.5234</td><td class="num">0.8333</td><td class="num">0.4242</td><td class="num">0.8361</td></tr>
               <tr><td><code>G10_dirg</code></td><td class="num">0.4625</td><td class="num">0.0714</td><td class="num">&mdash;</td><td class="num">0.8537</td></tr>
@@ -439,12 +768,6 @@
               </tr>
             </tbody>
           </table>
-          <div class="callout amber" style="margin-top:12px;">
-            <strong>Confidence-Gated Tradeoff (<code>WP40 ens50_det</code>):</strong><br>
-            <code>margin &ge; 0.15</code>: <code>73.15%</code> SC (<code>90.4%</code> cov) / <code>70.89%</code> CG (<code>91.3%</code> cov)<br>
-            <code>margin &ge; 0.30</code>: <code>75.11%</code> SC (<code>78.6%</code> cov) / <code>74.09%</code> CG (<code>79.2%</code> cov)<br>
-            <code>margin &ge; 0.45</code>: <strong><code>75.79%</code></strong> SC (<code>62.6%</code> cov) / <strong><code>76.81%</code></strong> CG (<code>68.2%</code> cov)
-          </div>
         </div>
       </div>
     </div>
@@ -454,14 +777,14 @@
       <table>
         <thead>
           <tr>
-            <th>Dataset / Case</th>
+            <th>Dataset / Bearing</th>
             <th>True Fault</th>
             <th>Mode</th>
             <th class="num">Det AUC</th>
             <th class="num">Det / 25</th>
             <th class="num">Conf / 25</th>
             <th><code>v2.0</code> (Union Gate)</th>
-            <th><code>v2.1</code> (Decoupled)</th>
+            <th><code>v2.1</code> (Final Decoupled)</th>
             <th><code>order_snr&gt;2.5</code></th>
           </tr>
         </thead>
@@ -471,11 +794,11 @@
             <td>IR (hidden)</td>
             <td><code>geometry_free_fallback</code></td>
             <td class="num"><strong>0.9173</strong></td>
-            <td>22 / 25</td>
+            <td class="num">22 / 25</td>
             <td class="num">&mdash;</td>
             <td>Fault (FA=1.000)</td>
             <td><strong>Fault (Unknown Geom)</strong> (FA=<strong>0.267</strong>)</td>
-            <td><span class="pill ok">Solved</span></td>
+            <td><span class="pill ok">Verified</span></td>
           </tr>
           <tr>
             <td><strong>NASA IMS <code>T1_B3</code></strong></td>
@@ -494,7 +817,7 @@
             <td><code>hybrid_typed</code></td>
             <td class="num"><strong>0.9376</strong></td>
             <td class="num">25 / 25</td>
-            <td class="num">24 / 25</td>
+            <td class="num">23 / 25</td>
             <td>Ball (1.000)</td>
             <td><strong>Ball</strong> (<code>1.000</code> conf acc)</td>
             <td><strong>Ball</strong> (1.00)</td>
@@ -524,26 +847,27 @@
         </tbody>
       </table>
       <div class="callout teal">
-        <strong>Decoupling Root Cause:</strong> Under <code>v2.0</code> (<code>gate_mode="union"</code>), <code>Path1TopK5Detector</code>
-        admitted 25/25 windows on <code>T2_B1</code> and <code>T3_B3</code>, forcing <code>ZeroShotFaultTyper</code> to classify 23&ndash;24
-        early/weak windows where <code>order_snr &le; 2.5</code>. Decoupling typing to <code>order_snr &gt; 2.5</code> eliminated all
-        misclassifications in <code>v2.1</code> and achieved <strong>4 / 4</strong> on IMS.
+        <strong>Why <code>v2.1</code> eliminated IMS misclassifications:</strong> Under <code>v2.0</code> (<code>gate_mode="union"</code>),
+        <code>Path1TopK5Detector</code> admitted 25/25 windows on <code>T2_B1</code> and <code>T3_B3</code>, forcing <code>ZeroShotFaultTyper</code>
+        to classify 23&ndash;24 weak windows where <code>order_snr &le; 2.5</code>. Decoupling typing to <code>order_snr &gt; 2.5</code> achieved
+        <strong>0 wrong fault types</strong> in <code>v2.1</code> and <strong>4 / 4</strong> on <code>order_snr &gt; 2.5</code>.
       </div>
     </div>
   </section>
 
-  <!-- SECTION 4 -->
+  <!-- SECTION 4: ARCHITECTURE COMPARISON & PRODUCTION CLI -->
   <section>
-    <h2>4. Architecture Comparison &amp; Ablation Summary</h2>
+    <h2>4. Architecture Selection &amp; Production Deployment</h2>
     <div class="card">
+      <h3>4.1 Architecture Comparison Across Studies</h3>
       <table>
         <thead>
           <tr>
-            <th>Architecture / Experiment</th>
+            <th>Architecture</th>
             <th class="num">SC bAcc</th>
             <th class="num">CG bAcc</th>
             <th class="num">Sealed IMS</th>
-            <th>Outcome</th>
+            <th>Status</th>
           </tr>
         </thead>
         <tbody>
@@ -555,65 +879,56 @@
             <td>Rejected (overfits housing transfer functions)</td>
           </tr>
           <tr>
-            <td><code>WP32 v17</code> (<code>shape_44</code>, <code>SC_CACHE</code>)</td>
-            <td class="num"><strong>73.82%</strong> (79.4% gated)</td>
-            <td class="num">66.73% (72.8% gated)</td>
-            <td class="num">3.5&ndash;4 / 4</td>
-            <td>Strong baseline across older cache mix</td>
-          </tr>
-          <tr style="background:#eff6ff;">
-            <td><strong><code>v2.1</code> (<code>WP40 13-ds shape_44 + _rec_conf + decoupled</code>)</strong></td>
-            <td class="num"><strong>73.37%</strong> (75.8% gated)</td>
-            <td class="num"><strong>73.79%</strong> (76.8% gated)</td>
-            <td class="num"><strong>4 / 4</strong> (<code>0</code> wrong)</td>
-            <td><strong>Selected Production Default</strong></td>
-          </tr>
-          <tr>
-            <td><code>WP37 shape_54</code> (+10 extra ratios)</td>
+            <td><code>shape_54</code> (+10 extra ratios)</td>
             <td class="num">68.78%</td>
             <td class="num">62.95%</td>
             <td class="num">&mdash;</td>
-            <td>Rejected (extra ratios hurt generalization)</td>
+            <td>Rejected (extra ratios degraded generalization)</td>
           </tr>
           <tr>
-            <td><code>WP36 v2</code> / <code>WP39</code> <code>BandInvariantStripNet</code></td>
+            <td><code>BandInvariantStripNet</code> (2D Strip-CNN + Cross-Attn)</td>
             <td class="num">55.65%&ndash;62.39%</td>
-            <td class="num">67.43%&ndash;<strong>68.64%</strong></td>
+            <td class="num">67.43%&ndash;68.64%</td>
             <td class="num">3 / 4</td>
-            <td>Preserved as CG / <code>IR</code> &amp; 4-class <code>+Cage</code> research module</td>
+            <td>Preserved as Condition-Gap / <code>IR</code> &amp; 4-class <code>+Cage</code> research module</td>
           </tr>
           <tr>
-            <td><code>WP39</code> Margin-Weighted / Max-Margin Routing</td>
+            <td>Confidence-Margin Routing (<code>StripNet + Shape44</code>)</td>
             <td class="num">58.95%&ndash;59.37%</td>
             <td class="num">63.91%&ndash;65.72%</td>
             <td class="num">3 / 4</td>
             <td>Rejected (did not beat <code>Shape44</code> on SC or IMS)</td>
           </tr>
+          <tr style="background:#eff6ff;">
+            <td><strong><code>HybridDiagnosisPipeline v2.1</code> (<code>WP40</code>, 13 datasets)</strong></td>
+            <td class="num"><strong>73.37%</strong> (75.8% gated)</td>
+            <td class="num"><strong>73.79%</strong> (76.8% gated)</td>
+            <td class="num"><strong>4 / 4</strong> (<code>0</code> wrong)</td>
+            <td><strong>Production Default</strong></td>
+          </tr>
         </tbody>
       </table>
     </div>
-  </section>
 
-  <!-- SECTION 5 -->
-  <section>
-    <h2>5. Production Deployment &amp; Known Physical Edge Cases</h2>
     <div class="grid-2">
       <div class="card">
-        <h3>Production CLI</h3>
-        <p>Frozen checkpoint: <code>outputs/checkpoints/hybrid_v21_typer.pt</code> (<code>1.4 MB</code>, 13 datasets / 11 groups).</p>
+        <h3>4.2 Reproducible Production CLI</h3>
+        <p style="font-size:13.5px;">
+          Checkpoint: <code>outputs/checkpoints/hybrid_v21_typer.pt</code> (<code>1.4 MB</code>, 5,509 fault windows across 13 datasets).
+        </p>
         <pre>python scripts/predict_bearing.py \
   --healthy path/to/healthy_windows.npy \
   --target  path/to/target_windows.npy \
   --fs 20000 --rpm 1800 \
   --bearing "SKF 6205-2RS JEM"</pre>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:0;">
-          Omit <code>--bearing</code> to invoke <code>geometry_free_fallback</code>. Verified by <code>pytest</code> (<code>2 passed</code>) and CLI smoke test.
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:0;">
+          Omit <code>--bearing</code> to run automatic <code>geometry_free_fallback</code>. Verified with <code>pytest</code> (<code>2 passed</code>).
         </p>
       </div>
       <div class="card">
-        <h3>Known Physical Edge Cases</h3>
-        <ul style="margin:0;padding-left:18px;font-size:13.5px;">
-          <li><strong>CWRU Ball (<code>G01_cwru</code>):</strong> Ball-fault recordings physically exhibit strong <code>BPFO</code> peaks (<code>4.06&times;</code>) and weak <code>2&times;BSF</code> (<code>1.14&times;</code>), documented in Smith &amp; Randall (MSSP 2015).</li>
+        <h3>4.3 Known Physical Edge Cases</h3>
+        <ul style="margin:0;padding-left:18px;font-size:13px;">
+          <li><strong>CWRU Ball (<code>G01_cwru</code>):</strong> Ball-fault recordings physically exhibit strong <code>BPFO</code> peaks (<code>4.06&times;</code>) and weak <code>2&times;BSF</code> (<code>1.14&times;</code>) (Smith &amp; Randall, MSSP 2015).</li>
           <li><strong>Cage (<code>FTF</code>) scarcity:</strong> Limited public Cage samples yield ~<code>21%</code> 4-class Cage recall; production <code>v2.1</code> targets <code>IR / OR / Ball</code>.</li>
           <li><strong>Sensor relocation:</strong> Moving accelerometers across housing locations (e.g., Saarland CG) alters transfer paths beyond order-normalization.</li>
         </ul>
@@ -625,7 +940,7 @@
     Generated 2026-12-31 &bull; Branch <code>phase4-data-bank</code> &bull;
     Pipeline: <code>src/domain_adaptation/hybrid_pipeline.py</code> (<code>v2.1</code>) &amp; <code>scripts/predict_bearing.py</code> &bull;
     Tests: <code>tests/test_zero_shot_typer.py</code> &amp; <code>tests/test_hybrid_pipeline.py</code> (<code>2 passed</code>) &bull;
-    Notes: <code>notes/41</code>&ndash;<code>notes/60</code>.
+    Notes: <code>notes/41</code>&ndash;<code>notes/61</code>.
   </footer>
 
 </main>
