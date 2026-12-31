@@ -107,6 +107,20 @@
     .tag.teal { background: #ccfbf1; color: #0f766e; }
     .tag.indigo { background: #e0e7ff; color: #3730a3; }
     .tag.amber { background: #fef3c7; color: #92400e; }
+    .sub-spec {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .sub-item {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 10px 13px;
+      font-size: 13px;
+    }
+    .sub-item strong { color: var(--slate); display: block; margin-bottom: 3px; }
     .callout {
       border-radius: 10px;
       padding: 14px 18px;
@@ -309,6 +323,28 @@
         <line x1="939" y1="104" x2="360" y2="145" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a1)"/>
         <line x1="500" y1="189" x2="565" y2="189" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a1)"/>
       </svg>
+      <div class="sub-spec">
+        <div class="sub-item">
+          <strong>1. Multi-Band Filtering</strong>
+          Zero-phase bandpass filtering across 6 frequency bands (Full spectrum, 0.5&ndash;2, 2&ndash;4, 4&ndash;6.5, 6.5&ndash;16, and 16&ndash;48 kHz), automatically skipping any band whose upper edge exceeds half the sampling rate (Nyquist limit).
+        </div>
+        <div class="sub-item">
+          <strong>2. Whitened Envelope</strong>
+          Flattens stationary background gear/shaft tones via spectral whitening, then computes the squared Hilbert analytic envelope and its magnitude FFT so impulsive bearing impacts stand out cleanly.
+        </div>
+        <div class="sub-item">
+          <strong>3. Order-Bin Spectrum</strong>
+          Maps the envelope frequency axis onto shaft orders (frequency &divide; shaft rotation Hz), linearly interpolates 135 uniform order bins per active band, and takes the maximum response across all available vibration sensors.
+        </div>
+        <div class="sub-item">
+          <strong>4. Top-5 Z-Score</strong>
+          Standardizes each active order bin against the target machine&rsquo;s healthy baseline mean and standard deviation (ignoring constant/zero-variance bins), then averages the 5 highest Z-scores in the window.
+        </div>
+        <div class="sub-item">
+          <strong>5. 5-Fold Cross-Fitted Healthy Calibration</strong>
+          Splits healthy reference windows into 5 folds; each fold&rsquo;s reference score is computed using the mean and standard deviation of the other 4 folds. The alarm threshold is set at the 90th-percentile conformal bound (10% false-alarm target, capped at the maximum healthy score for small baselines).
+        </div>
+      </div>
     </div>
 
     <div class="sub-arch">
@@ -354,6 +390,28 @@
         <line x1="942" y1="108" x2="360" y2="149" stroke="#0f766e" stroke-width="2" marker-end="url(#a2)"/>
         <line x1="510" y1="195" x2="570" y2="195" stroke="#0f766e" stroke-width="2" marker-end="url(#a2)"/>
       </svg>
+      <div class="sub-spec">
+        <div class="sub-item">
+          <strong>1. Multi-Band Filtering</strong>
+          Isolates 4 resonance bands per sensor (Full spectrum, 0.5&ndash;2, 2&ndash;4, and 4&ndash;6.5 kHz, skipping bands above Nyquist) so structural resonances at different frequencies are captured independently.
+        </div>
+        <div class="sub-item">
+          <strong>2. Whitened Envelope &amp; Order Spectrum</strong>
+          Applies spectral whitening and squared Hilbert demodulation to each filtered band, then transforms to the shaft-order spectrum (frequency &divide; shaft rotation Hz) so fault peaks align regardless of speed.
+        </div>
+        <div class="sub-item">
+          <strong>3. Masked Local Log-SNR</strong>
+          Reads 48 kinematic order lines (harmonics of Outer Race, Inner Race &plusmn; 1&times; shaft sidebands, Ball Spin, Cage, and shaft speed). For each line, neighboring fault lines are masked out before computing the local median background, yielding <code>log(1 + peak / background)</code>.
+        </div>
+        <div class="sub-item">
+          <strong>4. Reference Z-Scoring &amp; Band-Median Centering</strong>
+          Z-scores each target window against the healthy baseline per sensor and band, selects the 2nd-strongest sensor (suppressing single-sensor glitches while keeping multi-sensor consensus), clips to [&minus;4, 20], and subtracts each band&rsquo;s median SNR to cancel global loudness shifts across speeds/loads.
+        </div>
+        <div class="sub-item">
+          <strong>5. Scale-Invariant 44-Feature Assembly</strong>
+          Combines Ball 2&times; harmonic parity scaling (1.5&times; weighting on 2&times; Ball Spin) into 4 family shares, 4 harmonic sums, 4 family peaks, 4 pairwise contrasts, 4 sideband/shaft ratios, and 24 unit-norm (L2-normalized) positive order intensities.
+        </div>
+      </div>
     </div>
 
     <div class="sub-arch">
@@ -402,6 +460,28 @@
         <line x1="600" y1="192" x2="651" y2="142" stroke="#4338ca" stroke-width="2" marker-end="url(#a3)"/>
         <line x1="835" y1="126" x2="870" y2="126" stroke="#4338ca" stroke-width="2" marker-end="url(#a3)"/>
       </svg>
+      <div class="sub-spec">
+        <div class="sub-item">
+          <strong>1a. 5-Model Neural Ensemble</strong>
+          Five independently seeded multilayer perceptrons (LayerNorm(44) &rarr; 64 &rarr; GELU &rarr; Dropout(0.15) &rarr; 64 &rarr; GELU &rarr; Dropout(0.15) &rarr; 32) projecting each 44-feature signature onto a unit-hypersphere embedding, trained with machine-group-balanced batches and scale/noise augmentation.
+        </div>
+        <div class="sub-item">
+          <strong>2a. Learned Fault Prototypes</strong>
+          Each network maintains 3 learnable unit-norm class centers (Inner Race, Outer Race, Ball) scored via scaled cosine similarity (temperature scale 12.0). Trained jointly with label-smoothed cross-entropy (0.05) and supervised contrastive loss (weight 0.3, temperature 0.1).
+        </div>
+        <div class="sub-item">
+          <strong>1b. Target Healthy Synthesis</strong>
+          At inference time, 128 synthetic fault examples per class are generated specifically for the target machine by adding scaled positive source fault signatures (uniform scale 0.5&ndash;1.5) onto real healthy baseline windows from the target machine.
+        </div>
+        <div class="sub-item">
+          <strong>2b. Target-Adapted Prototypes</strong>
+          The synthetic target-fault pairs are passed through the trained encoder and averaged per class into 3 L2-normalized target-adapted prototypes, anchoring classification to what this exact machine sounds like when healthy.
+        </div>
+        <div class="sub-item">
+          <strong>3. 50 / 50 Probability Blend</strong>
+          Softmax probabilities from the learned prototypes and the target-adapted prototypes are averaged 50/50 within each model and then averaged across all 5 ensemble models to produce calibrated [IR, OR, Ball] probabilities.
+        </div>
+      </div>
     </div>
 
     <div class="sub-arch">
@@ -445,6 +525,20 @@
         <line x1="322" y1="213" x2="375" y2="213" stroke="#475569" stroke-width="1.8" marker-end="url(#a4)"/>
         <line x1="690" y1="213" x2="725" y2="213" stroke="#475569" stroke-width="1.8" marker-end="url(#a4)"/>
       </svg>
+      <div class="sub-spec">
+        <div class="sub-item">
+          <strong>Step 1: Broadband OR Order-Peak Anomaly Flag</strong>
+          A window triggers an anomaly alarm if either the Geometry-Free Broadband Gate (Box 1) exceeds its cross-fitted conformal threshold OR the Peak Bearing-Order SNR (Box 2) exceeds 2.5. If no window triggers, the recording is reported as Healthy / Undetected.
+        </div>
+        <div class="sub-item">
+          <strong>Step 2: Clear Bearing-Order Gate (SNR &gt; 2.5)</strong>
+          Fault typing is restricted strictly to windows where at least one bearing fault-order harmonic exceeds 2.5&sigma; above the healthy baseline. If an anomaly is flagged without clear bearing orders (e.g., imbalance, gear wear, or early broadband noise), the system reports Fault (Unresolved Type) rather than guessing.
+        </div>
+        <div class="sub-item">
+          <strong>Step 3: Confidence Margin &amp; Confident Recording Aggregation</strong>
+          On eligible windows, the confidence margin (top-1 probability minus top-2 probability) must reach at least 15%. Probabilities are averaged only over confident eligible windows to produce the recording-level diagnosis (Inner Race, Outer Race, or Ball); if the margin remains below 15%, the system outputs Abstain.
+        </div>
+      </div>
     </div>
   </section>
 
