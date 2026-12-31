@@ -1,0 +1,5 @@
+case,true,n_det,s44_pred,s44_acc,strip_pred,strip_acc,blend_pred,blend_acc
+T1_B3,IR,3,IR,0.6667,IR,1.0000,IR,0.6667
+T1_B4,Ball,24,Ball,1.0000,Ball,1.0000,Ball,1.0000
+T2_B1,OR,2,OR,0.5000,Ball,0.5000,Ball,0.5000
+T3_B3,OR,1,OR,1.0000,OR,1.0000,OR,1.0000
