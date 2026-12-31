@@ -155,19 +155,19 @@
         <div class="kpi-sub">IR, Ball, OR, OR (<code>order_snr &gt; 2.5</code>) &bull; 0 misclassifications in v2.1</div>
       </div>
       <div class="kpi">
-        <div class="kpi-val">1.000 AUC</div>
+        <div class="kpi-val">0.917 AUC</div>
         <div class="kpi-lbl">Sealed Wind Turbine (97.6 kHz)</div>
-        <div class="kpi-sub">Geometry-free fallback &bull; Recall 1.000, FA 0.200</div>
+        <div class="kpi-sub">Geometry-free fallback &bull; Recall 88.0%, FA 26.7%</div>
       </div>
       <div class="kpi">
-        <div class="kpi-val">70.6% / 68.5%</div>
-        <div class="kpi-lbl">Unified 11-Rig Benchmark (SC / CG)</div>
-        <div class="kpi-sub">73.4% SC / 70.7% CG gated &bull; 79.4% / 72.8% on WP32 v17</div>
+        <div class="kpi-val">73.4% / 73.8%</div>
+        <div class="kpi-lbl">13-Dataset Benchmark (SC / CG)</div>
+        <div class="kpi-sub">75.8% SC / 76.8% CG gated (<code>WP40</code>, 15,831 windows)</div>
       </div>
       <div class="kpi">
         <div class="kpi-val">v2.1 Frozen</div>
         <div class="kpi-lbl">Production CLI &amp; Checkpoint</div>
-        <div class="kpi-sub"><code>scripts/predict_bearing.py</code> &bull; <code>1.3 MB</code> checkpoint</div>
+        <div class="kpi-sub"><code>scripts/predict_bearing.py</code> &bull; <code>1.4 MB</code> (13 datasets)</div>
       </div>
     </div>
   </div>
@@ -349,14 +349,14 @@
 
   <!-- SECTION 3 -->
   <section>
-    <h2>3. Verification: The Unified 11-Rig Benchmark (<code>WP37</code>)</h2>
+    <h2>3. Verification: Unified 13-Dataset Benchmark (<code>WP40</code>, <code>15,831</code> Windows)</h2>
 
     <div class="card">
-      <h3>3.1 What Makes the Unified 11-Rig Benchmark Harder</h3>
+      <h3>3.1 Complete Non-Sealed Source Inventory (13 Verified Datasets, 11 Rig Groups)</h3>
       <p>
-        Earlier development (<code>WP32 v17</code>) evaluated on <code>SC_CACHE</code> / <code>CG_CACHE</code> (which included <code>sqv_hr</code>
-        and <code>paderborn_ldm</code>). To test full-bandwidth, multi-channel generalization without dataset cherry-picking,
-        <code>WP37</code> rebuilt a unified cache from all <strong>11 complete high-rate multi-channel source groups</strong>:
+        <code>WP40</code> combines all 11 high-rate multi-channel datasets from <code>WP37</code> plus <code>sqv_hr</code>
+        (<code>G03_spectraquest</code>, <code>NSK 6203ZZ</code>) and <code>paderborn_ldm</code> (<code>G02_paderborn</code>,
+        2-channel run-to-failure <code>61806-2RS</code>), totaling <strong>15,831 windows across 13 datasets</strong>:
       </p>
       <table>
         <thead>
@@ -371,8 +371,8 @@
         </thead>
         <tbody>
           <tr><td><code>G01_cwru</code></td><td>CWRU</td><td class="num">12 / 48 kHz</td><td class="num">1&ndash;2</td><td>SKF 6205 / 6203</td><td>IR, OR, Ball</td></tr>
-          <tr><td><code>G02_paderborn</code></td><td>Paderborn</td><td class="num">64 kHz</td><td class="num">1</td><td>6203</td><td>IR, OR</td></tr>
-          <tr><td><code>G03_spectraquest</code></td><td>MAFAULDA HR</td><td class="num">50 kHz</td><td class="num">6</td><td>Rexnord MB ER-16K</td><td>OR, Ball</td></tr>
+          <tr><td><code>G02_paderborn</code></td><td>Paderborn + LDM</td><td class="num">64 / 12 kHz</td><td class="num">1&ndash;2</td><td>6203 / 61806-2RS</td><td>IR, OR, Ball</td></tr>
+          <tr><td><code>G03_spectraquest</code></td><td>MAFAULDA + SQV HR</td><td class="num">50 / 51.2 kHz</td><td class="num">1&ndash;6</td><td>MB ER-16K / NSK 6203ZZ</td><td>IR, OR, Ball</td></tr>
           <tr><td><code>G05_mfpt</code></td><td>MFPT</td><td class="num">48.8 / 97.6 kHz</td><td class="num">1</td><td>NICE</td><td>IR, OR</td></tr>
           <tr><td><code>G07_xjtu</code></td><td>XJTU-SY</td><td class="num">25.6 kHz</td><td class="num">2</td><td>LDK UER204</td><td>IR, OR</td></tr>
           <tr><td><code>G10_dirg</code></td><td>DIRG HR Full</td><td class="num">51.2 kHz</td><td class="num">6</td><td>Aero Roller</td><td>IR, Ball</td></tr>
@@ -395,7 +395,7 @@
       </p>
       <div class="grid-2">
         <div>
-          <h3>Same-Condition (SC &mdash; 10 Groups)</h3>
+          <h3>Same-Condition (SC &mdash; 11 Groups)</h3>
           <table>
             <thead>
               <tr><th>Group</th><th class="num">bAcc</th><th class="num">IR</th><th class="num">OR</th><th class="num">Ball</th></tr>
@@ -403,22 +403,23 @@
             <tbody>
               <tr><td><code>G05_mfpt</code></td><td class="num"><strong>1.0000</strong></td><td class="num">&mdash;</td><td class="num">1.0000</td><td class="num">&mdash;</td></tr>
               <tr><td><code>G18_upm</code></td><td class="num"><strong>0.9820</strong></td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">0.9459</td></tr>
-              <tr><td><code>G12_saarland</code></td><td class="num"><strong>0.8842</strong></td><td class="num">0.8842</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
-              <tr><td><code>G17_nln_emp</code></td><td class="num"><strong>0.8815</strong></td><td class="num">1.0000</td><td class="num">0.6444</td><td class="num">1.0000</td></tr>
+              <tr><td><code>G12_saarland</code></td><td class="num"><strong>0.9333</strong></td><td class="num">0.9333</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+              <tr><td><code>G02_paderborn</code></td><td class="num"><strong>0.9277</strong></td><td class="num">0.9020</td><td class="num">&mdash;</td><td class="num">0.9535</td></tr>
               <tr><td><code>G16_jnu</code></td><td class="num"><strong>0.8333</strong></td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">0.5000</td></tr>
-              <tr><td><code>G15_sdust</code></td><td class="num"><strong>0.7684</strong></td><td class="num">0.3333</td><td class="num">1.0000</td><td class="num">0.9718</td></tr>
-              <tr><td><code>G07_xjtu</code></td><td class="num">0.5967</td><td class="num">0.8182</td><td class="num">0.9720</td><td class="num">&mdash;</td></tr>
-              <tr><td><code>G10_dirg</code></td><td class="num">0.4789</td><td class="num">0.0741</td><td class="num">&mdash;</td><td class="num">0.8837</td></tr>
-              <tr><td><code>G03_spectraquest</code></td><td class="num">0.3913</td><td class="num">&mdash;</td><td class="num">0.3279</td><td class="num">0.8462</td></tr>
-              <tr><td><code>G01_cwru</code></td><td class="num">0.2414</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">0.2414</td></tr>
+              <tr><td><code>G15_sdust</code></td><td class="num"><strong>0.8128</strong></td><td class="num">0.4932</td><td class="num">1.0000</td><td class="num">0.9452</td></tr>
+              <tr><td><code>G17_nln_emp</code></td><td class="num"><strong>0.7528</strong></td><td class="num">1.0000</td><td class="num">0.5918</td><td class="num">0.6667</td></tr>
+              <tr><td><code>G07_xjtu</code></td><td class="num">0.6357</td><td class="num">0.9167</td><td class="num">0.9904</td><td class="num">&mdash;</td></tr>
+              <tr><td><code>G03_spectraquest</code></td><td class="num">0.5234</td><td class="num">0.8333</td><td class="num">0.4242</td><td class="num">0.8361</td></tr>
+              <tr><td><code>G10_dirg</code></td><td class="num">0.4625</td><td class="num">0.0714</td><td class="num">&mdash;</td><td class="num">0.8537</td></tr>
+              <tr><td><code>G01_cwru</code></td><td class="num">0.2069</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">0.2069</td></tr>
               <tr style="background:#eff6ff;font-weight:700;">
-                <td>Mean (10 Groups)</td><td class="num">0.7058</td><td class="num">0.7300</td><td class="num">0.8492</td><td class="num">0.7699</td>
+                <td>Mean (11 Groups)</td><td class="num">0.7337</td><td class="num">0.7944</td><td class="num">0.8581</td><td class="num">0.7385</td>
               </tr>
             </tbody>
           </table>
         </div>
         <div>
-          <h3>Condition-Gap (CG &mdash; 8 Groups)</h3>
+          <h3>Condition-Gap (CG &mdash; 9 Groups)</h3>
           <table>
             <thead>
               <tr><th>Group</th><th class="num">bAcc</th><th class="num">IR</th><th class="num">OR</th><th class="num">Ball</th></tr>
@@ -427,21 +428,22 @@
               <tr><td><code>G05_mfpt</code></td><td class="num"><strong>1.0000</strong></td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">&mdash;</td></tr>
               <tr><td><code>G16_jnu</code></td><td class="num"><strong>1.0000</strong></td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">1.0000</td></tr>
               <tr><td><code>G18_upm</code></td><td class="num"><strong>1.0000</strong></td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">1.0000</td></tr>
-              <tr><td><code>G15_sdust</code></td><td class="num">0.6717</td><td class="num">0.0317</td><td class="num">1.0000</td><td class="num">0.9833</td></tr>
-              <tr><td><code>G07_xjtu</code></td><td class="num">0.6304</td><td class="num">0.9000</td><td class="num">0.9912</td><td class="num">&mdash;</td></tr>
-              <tr><td><code>G17_nln_emp</code></td><td class="num">0.6250</td><td class="num">1.0000</td><td class="num">0.2500</td><td class="num">&mdash;</td></tr>
-              <tr><td><code>G10_dirg</code></td><td class="num">0.4118</td><td class="num">0.0000</td><td class="num">&mdash;</td><td class="num">0.8235</td></tr>
-              <tr><td><code>G03_spectraquest</code></td><td class="num">0.1412</td><td class="num">&mdash;</td><td class="num">0.4045</td><td class="num">0.0191</td></tr>
+              <tr><td><code>G02_paderborn</code></td><td class="num"><strong>0.9406</strong></td><td class="num">0.9038</td><td class="num">&mdash;</td><td class="num">0.9773</td></tr>
+              <tr><td><code>G15_sdust</code></td><td class="num">0.7386</td><td class="num">0.2321</td><td class="num">1.0000</td><td class="num">0.9836</td></tr>
+              <tr><td><code>G17_nln_emp</code></td><td class="num">0.6471</td><td class="num">1.0000</td><td class="num">0.2941</td><td class="num">&mdash;</td></tr>
+              <tr><td><code>G07_xjtu</code></td><td class="num">0.6352</td><td class="num">0.9231</td><td class="num">0.9825</td><td class="num">&mdash;</td></tr>
+              <tr><td><code>G10_dirg</code></td><td class="num">0.3611</td><td class="num">0.0000</td><td class="num">&mdash;</td><td class="num">0.7222</td></tr>
+              <tr><td><code>G03_spectraquest</code></td><td class="num">0.3182</td><td class="num">0.7692</td><td class="num">0.4236</td><td class="num">0.0798</td></tr>
               <tr style="background:#f0fdfa;font-weight:700;">
-                <td>Mean (8 Groups)</td><td class="num">0.6850</td><td class="num">0.7045</td><td class="num">0.8065</td><td class="num">0.7652</td>
+                <td>Mean (9 Groups)</td><td class="num">0.7379</td><td class="num">0.7587</td><td class="num">0.8143</td><td class="num">0.7938</td>
               </tr>
             </tbody>
           </table>
           <div class="callout amber" style="margin-top:12px;">
-            <strong>Confidence-Gated Tradeoff (<code>ens50_det</code>):</strong><br>
-            <code>margin &ge; 0.15</code>: <code>71.18%</code> SC (<code>90.7%</code> cov) / <code>65.94%</code> CG (<code>92.5%</code> cov)<br>
-            <code>margin &ge; 0.30</code>: <code>71.25%</code> SC (<code>79.3%</code> cov) / <code>68.31%</code> CG (<code>81.2%</code> cov)<br>
-            <code>margin &ge; 0.45</code>: <strong><code>73.35%</code></strong> SC (<code>62.7%</code> cov) / <strong><code>70.68%</code></strong> CG (<code>63.4%</code> cov)
+            <strong>Confidence-Gated Tradeoff (<code>WP40 ens50_det</code>):</strong><br>
+            <code>margin &ge; 0.15</code>: <code>73.15%</code> SC (<code>90.4%</code> cov) / <code>70.89%</code> CG (<code>91.3%</code> cov)<br>
+            <code>margin &ge; 0.30</code>: <code>75.11%</code> SC (<code>78.6%</code> cov) / <code>74.09%</code> CG (<code>79.2%</code> cov)<br>
+            <code>margin &ge; 0.45</code>: <strong><code>75.79%</code></strong> SC (<code>62.6%</code> cov) / <strong><code>76.81%</code></strong> CG (<code>68.2%</code> cov)
           </div>
         </div>
       </div>
@@ -468,11 +470,11 @@
             <td><strong>Wind Turbine</strong> (<code>97.6 kHz</code>)</td>
             <td>IR (hidden)</td>
             <td><code>geometry_free_fallback</code></td>
-            <td class="num"><strong>1.0000</strong></td>
-            <td class="num">25 / 25</td>
+            <td class="num"><strong>0.9173</strong></td>
+            <td>22 / 25</td>
             <td class="num">&mdash;</td>
             <td>Fault (FA=1.000)</td>
-            <td><strong>Fault (Unknown Geom)</strong> (FA=<strong>0.200</strong>)</td>
+            <td><strong>Fault (Unknown Geom)</strong> (FA=<strong>0.267</strong>)</td>
             <td><span class="pill ok">Solved</span></td>
           </tr>
           <tr>
@@ -560,9 +562,9 @@
             <td>Strong baseline across older cache mix</td>
           </tr>
           <tr style="background:#eff6ff;">
-            <td><strong><code>v2.1</code> (<code>WP37 shape_44 + _rec_conf + decoupled</code>)</strong></td>
-            <td class="num"><strong>70.58%</strong> (73.4% gated)</td>
-            <td class="num"><strong>68.50%</strong> (70.7% gated)</td>
+            <td><strong><code>v2.1</code> (<code>WP40 13-ds shape_44 + _rec_conf + decoupled</code>)</strong></td>
+            <td class="num"><strong>73.37%</strong> (75.8% gated)</td>
+            <td class="num"><strong>73.79%</strong> (76.8% gated)</td>
             <td class="num"><strong>4 / 4</strong> (<code>0</code> wrong)</td>
             <td><strong>Selected Production Default</strong></td>
           </tr>
@@ -598,7 +600,7 @@
     <div class="grid-2">
       <div class="card">
         <h3>Production CLI</h3>
-        <p>Frozen checkpoint: <code>outputs/checkpoints/hybrid_v21_typer.pt</code> (<code>1.3 MB</code>, 10 source groups).</p>
+        <p>Frozen checkpoint: <code>outputs/checkpoints/hybrid_v21_typer.pt</code> (<code>1.4 MB</code>, 13 datasets / 11 groups).</p>
         <pre>python scripts/predict_bearing.py \
   --healthy path/to/healthy_windows.npy \
   --target  path/to/target_windows.npy \
