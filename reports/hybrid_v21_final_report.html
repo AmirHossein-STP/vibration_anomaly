@@ -209,6 +209,32 @@
         </p>
       </div>
     </div>
+    <div class="card">
+      <h3>3.3 Two Common Questions Explained Clearly</h3>
+      <div class="grid-2">
+        <div class="callout blue" style="margin:0;">
+          <strong>1. What does <code>AUC = 1.000</code> mean when False Alarm = <code>0.200</code>?</strong>
+          <p style="margin:6px 0 0;">
+            <strong>AUC (Area Under the ROC Curve) measures <em>ranking</em>, while False Alarm / Recall measure <em>one fixed cutoff</em>.</strong><br>
+            On Wind Turbine, <code>AUC = 1.000</code> means <em>every single faulty recording scored strictly higher than every single healthy recording</em>
+            &mdash; 100% separation! However, the automatic conformal threshold is computed purely from the small 10-window healthy reference split
+            (with zero fault data), so it landed slightly below the top 20% of held-out healthy windows (<code>FA = 0.200</code>).
+            In deployment, collecting a larger healthy baseline (e.g., 50&ndash;100 windows across a day) tightens that cutoff without changing the model.
+          </p>
+        </div>
+        <div class="callout amber" style="margin:0;">
+          <strong>2. Why did <code>WP37</code> show <code>70.6%</code> SC when <code>WP32 v17</code> showed <code>73.8%</code> (<code>79.4%</code> gated)?</strong>
+          <p style="margin:6px 0 0;">
+            <strong>The model did not get worse &mdash; the benchmark got harder:</strong><br>
+            <code>WP32 v17</code> used the earlier <code>SC_CACHE</code> (which included <code>sqv_hr</code> and <code>paderborn_ldm</code>).
+            <code>WP37</code> rebuilt a unified full-rate, full-channel benchmark (<code>dirg_hr_full</code>, <code>sdust_hr_full</code>,
+            <code>saarland_hr_full</code>, <code>mafaulda_hr</code>, <code>upm_ac_hr</code>, <code>nln_emp</code>, <code>jnu_hr</code>).
+            Even on that tougher 11-rig mix, <code>WP37</code>&rsquo;s recording aggregation (<strong><code>68.50%</code> CG</strong>) actually
+            <strong>beat</strong> <code>WP32 v17</code>&rsquo;s ungated Condition-Gap score (<code>66.73%</code>).
+          </p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- SECTION 2 -->
@@ -271,30 +297,78 @@
       </svg>
 
       <div class="step-box">
-        <strong>Step 1 &mdash; Cross-Fitted Geometry-Free Anomaly Gate (<code>Path1TopK5Detector</code>):</strong>
-        Each vibration window is whitened and turned into an envelope spectrum across up to 6 frequency bands (all the way up to 48 kHz).
-        We compare the top-5 highest-energy order bins against the target machine&rsquo;s healthy baseline using <strong>5-fold cross-fitting</strong>
-        (fitting healthy mean/std on 4/5 of healthy windows and scoring the held-out 1/5) so the alarm threshold reflects true out-of-sample variation.
+        <strong>Step 1 &mdash; Geometry-Free Anomaly Gate (<code>Path1TopK5Detector</code>):</strong><br>
+        <em>In plain language:</em> Before worrying about <em>which</em> bearing part is broken, we first ask:
+        &ldquo;Is this machine vibrating unusually compared to its own healthy baseline?&rdquo; This step does
+        <strong>not</strong> need bearing dimensions, so it works on any machine (even at <code>97.6 kHz</code>).<br>
+        <em>Technical detail:</em> For each window and channel, we compute the whitened squared Hilbert envelope
+        (<code>time_envelope(..., whiten=True, squared=True)</code>) across up to 6 frequency bands
+        (<code>Full</code>, <code>0.5&ndash;2</code>, <code>2&ndash;4</code>, <code>4&ndash;6.5</code>, <code>6.5&ndash;16</code>, <code>16&ndash;48 kHz</code>, skipping bands above Nyquist),
+        read <code>135</code> interpolated shaft-order bins per active band, and take the channel-wise max. Each target window is Z-scored
+        against the healthy mean/std and summarized by its <code>top-5</code> highest-Z bins. Crucially, the alarm threshold uses
+        <strong>5-fold cross-fitting</strong> on the healthy windows (fitting <code>&mu;, &sigma;</code> on 4/5 and scoring the held-out 1/5)
+        with finite conformal calibration (<code>&alpha; = 0.10</code>), eliminating in-sample variance shrinkage.
       </div>
       <div class="step-box teal">
-        <strong>Step 2 &mdash; Physics-Aligned <code>shape_44</code> Features:</strong>
-        When bearing geometry is known, we compute the bearing&rsquo;s 4 physical fault orders (<code>BPFO</code> for Outer Race, <code>BPFI</code> for Inner Race,
-        <code>BSF</code> for Ball, <code>FTF</code> for Cage) and measure local signal-to-noise ratios at their harmonics and shaft sidebands across 4 frequency bands.
-        We apply <code>top2</code> channel consensus, cross-order centering (removing global Condition-Gap volume jumps), <code>2&times;BSF</code> ball-parity scaling,
-        and L2-normalize the 24-order profile so mild and severe faults share the same shape.
+        <strong>Step 2 &mdash; Physics-Aligned Order Spectrum (<code>shape_44</code>):</strong><br>
+        <em>In plain language:</em> Different bearings spin at different speeds and have different numbers of balls, so a broken
+        Outer Race shows up at a completely different Hz on a wind turbine than on a lab motor. Using the bearing&rsquo;s geometry
+        and RPM, we translate Hz into <strong>shaft orders</strong> so every machine&rsquo;s Outer Race, Inner Race, Ball, and Cage lines
+        sit at the exact same positions.<br>
+        <em>Technical detail:</em> Across 4 envelope bands (<code>Full</code>, <code>0.5&ndash;2</code>, <code>2&ndash;4</code>, <code>4&ndash;6.5 kHz</code>),
+        we extract 48 order-masked local log-SNR values around harmonics of <code>BPFO</code>, <code>BPFI</code> (&plusmn; shaft sidebands),
+        <code>BSF</code>, <code>FTF</code>, and shaft speed. We apply <code>top2</code> channel consensus, clip to <code>[-4, 20]</code>,
+        subtract per-band medians (canceling global Condition-Gap loudness shifts), apply <code>2&times;BSF</code> ball-parity scaling
+        (<code>max(1.5&middot;bsf_h2, top2(bsf_h1..3))</code>), and build a <strong>44-D scale-invariant vector</strong>:
+        <code>4</code> family shares + <code>4</code> family sums + <code>4</code> family maxima + <code>4</code> pairwise contrasts +
+        <code>4</code> harmonic ratios + <code>24</code> L2-normalized positive order-SNR profile.
       </div>
       <div class="step-box teal">
-        <strong>Step 3 &mdash; Zero-Shot Typer with Target-Adapted Prototypes:</strong>
-        A 5-seed <code>CosineMLP</code> ensemble trained on 10 other bearing machines classifies the window. At test time, it also creates
-        <strong>Target-Adapted Prototypes</strong> by blending the target machine&rsquo;s own healthy windows with fault shapes learned from other machines,
-        so the classifier knows what <em>this</em> machine sounds like with each fault.
+        <strong>Step 3 &mdash; Zero-Shot Typer &amp; Target-Adapted Healthy Prototypes:</strong><br>
+        <em>In plain language:</em> A 5-model ensemble trained on 10 other machines learns the universal &ldquo;fingerprint&rdquo;
+        of Inner Race, Outer Race, and Ball faults. Then, at test time, it adapts to <em>your</em> specific machine by mixing
+        your machine&rsquo;s own healthy recordings with those learned fault fingerprints.<br>
+        <em>Technical detail:</em> Each ensemble member is a <code>CosineMLP</code> (<code>LayerNorm(44) &rarr; 64 &rarr; GELU &rarr; Dropout(0.15) &rarr; 64 &rarr; GELU &rarr; Dropout(0.15) &rarr; Linear(32)</code>, L2-normalized),
+        scoring cosine similarity against 3 unit-norm class prototypes (<code>scale = 12.0</code>), trained with
+        <code>label_smoothing=0.05</code> Cross-Entropy + <code>0.3&middot;SupCon(&tau;=0.1)</code> and scale/noise augmentation.
+        At inference, we also synthesize <code>128</code> target-adapted samples per class (<code>x_target_healthy + scale &middot; clamp(x_source_fault, 0)</code>),
+        average their embeddings into target-adapted prototypes, and blend their probabilities <code>50/50</code> with the learned prototypes.
       </div>
       <div class="step-box amber" style="margin-bottom:0;">
-        <strong>Step 4 &mdash; Decoupled Gate &amp; Confident Recording Aggregation (<code>v2.1</code> Key Fix):</strong>
-        Detection and typing are intentionally decoupled: <code>Path1TopK5Detector</code> flags any anomaly (even unknown-geometry or non-bearing faults),
-        while <code>ZeroShotFaultTyper</code> <strong>only types windows where bearing order peaks are clear (<code>order_snr &gt; 2.5</code>)</strong>.
-        Confident windows (<code>margin &ge; 0.15</code>) are averaged for the final recording decision; anomalies without clear bearing orders are honestly labeled
-        <code>Fault (Unresolved Type)</code> instead of forcing a wrong guess.
+        <strong>Step 4 &mdash; Decoupled Gate &amp; Filtered Confident Recording Aggregation (<code>v2.1</code>):</strong><br>
+        <em>In plain language:</em> Not every broken window has a loud enough bearing-order pattern yet, and not every anomaly is a bearing fault.
+        So we let the sensitive Anomaly Gate sound the alarm, but we only ask the Fault Typer to name <em>IR / OR / Ball</em> on windows where
+        the bearing order peaks are clear. Confident windows are then averaged into one recording-level verdict.<br>
+        <em>Technical detail:</em> <code>is_faulty = p1_det | order_det</code>, whereas typing only runs on <code>type_eligible = (order_snr &gt; 2.5)</code>.
+        Recording probabilities average only windows with <code>type_eligible &amp; (p_top1 - p_top2 &ge; 0.15)</code>. Output states are:
+        <code>Healthy/Undetected</code>, <code>Fault (Unknown Geometry)</code> (<code>geom=None</code>),
+        <code>Fault (Unresolved Type)</code> (anomaly without clear bearing orders), <code>Abstain</code> (low margin), or <code>IR / OR / Ball</code>.
+      </div>
+    </div>
+    <div class="card">
+      <h3>3.3 Two Common Questions Explained Clearly</h3>
+      <div class="grid-2">
+        <div class="callout blue" style="margin:0;">
+          <strong>1. What does <code>AUC = 1.000</code> mean when False Alarm = <code>0.200</code>?</strong>
+          <p style="margin:6px 0 0;">
+            <strong>AUC (Area Under the ROC Curve) measures <em>ranking</em>, while False Alarm / Recall measure <em>one fixed cutoff</em>.</strong><br>
+            On Wind Turbine, <code>AUC = 1.000</code> means <em>every single faulty recording scored strictly higher than every single healthy recording</em>
+            &mdash; 100% separation! However, the automatic conformal threshold is computed purely from the small 10-window healthy reference split
+            (with zero fault data), so it landed slightly below the top 20% of held-out healthy windows (<code>FA = 0.200</code>).
+            In deployment, collecting a larger healthy baseline (e.g., 50&ndash;100 windows across a day) tightens that cutoff without changing the model.
+          </p>
+        </div>
+        <div class="callout amber" style="margin:0;">
+          <strong>2. Why did <code>WP37</code> show <code>70.6%</code> SC when <code>WP32 v17</code> showed <code>73.8%</code> (<code>79.4%</code> gated)?</strong>
+          <p style="margin:6px 0 0;">
+            <strong>The model did not get worse &mdash; the benchmark got harder:</strong><br>
+            <code>WP32 v17</code> used the earlier <code>SC_CACHE</code> (which included <code>sqv_hr</code> and <code>paderborn_ldm</code>).
+            <code>WP37</code> rebuilt a unified full-rate, full-channel benchmark (<code>dirg_hr_full</code>, <code>sdust_hr_full</code>,
+            <code>saarland_hr_full</code>, <code>mafaulda_hr</code>, <code>upm_ac_hr</code>, <code>nln_emp</code>, <code>jnu_hr</code>).
+            Even on that tougher 11-rig mix, <code>WP37</code>&rsquo;s recording aggregation (<strong><code>68.50%</code> CG</strong>) actually
+            <strong>beat</strong> <code>WP32 v17</code>&rsquo;s ungated Condition-Gap score (<code>66.73%</code>).
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -423,6 +497,32 @@
         </tbody>
       </table>
     </div>
+    <div class="card">
+      <h3>3.3 Two Common Questions Explained Clearly</h3>
+      <div class="grid-2">
+        <div class="callout blue" style="margin:0;">
+          <strong>1. What does <code>AUC = 1.000</code> mean when False Alarm = <code>0.200</code>?</strong>
+          <p style="margin:6px 0 0;">
+            <strong>AUC (Area Under the ROC Curve) measures <em>ranking</em>, while False Alarm / Recall measure <em>one fixed cutoff</em>.</strong><br>
+            On Wind Turbine, <code>AUC = 1.000</code> means <em>every single faulty recording scored strictly higher than every single healthy recording</em>
+            &mdash; 100% separation! However, the automatic conformal threshold is computed purely from the small 10-window healthy reference split
+            (with zero fault data), so it landed slightly below the top 20% of held-out healthy windows (<code>FA = 0.200</code>).
+            In deployment, collecting a larger healthy baseline (e.g., 50&ndash;100 windows across a day) tightens that cutoff without changing the model.
+          </p>
+        </div>
+        <div class="callout amber" style="margin:0;">
+          <strong>2. Why did <code>WP37</code> show <code>70.6%</code> SC when <code>WP32 v17</code> showed <code>73.8%</code> (<code>79.4%</code> gated)?</strong>
+          <p style="margin:6px 0 0;">
+            <strong>The model did not get worse &mdash; the benchmark got harder:</strong><br>
+            <code>WP32 v17</code> used the earlier <code>SC_CACHE</code> (which included <code>sqv_hr</code> and <code>paderborn_ldm</code>).
+            <code>WP37</code> rebuilt a unified full-rate, full-channel benchmark (<code>dirg_hr_full</code>, <code>sdust_hr_full</code>,
+            <code>saarland_hr_full</code>, <code>mafaulda_hr</code>, <code>upm_ac_hr</code>, <code>nln_emp</code>, <code>jnu_hr</code>).
+            Even on that tougher 11-rig mix, <code>WP37</code>&rsquo;s recording aggregation (<strong><code>68.50%</code> CG</strong>) actually
+            <strong>beat</strong> <code>WP32 v17</code>&rsquo;s ungated Condition-Gap score (<code>66.73%</code>).
+          </p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- SECTION 4 -->
@@ -449,6 +549,32 @@
         </ul>
       </div>
     </div>
+    <div class="card">
+      <h3>3.3 Two Common Questions Explained Clearly</h3>
+      <div class="grid-2">
+        <div class="callout blue" style="margin:0;">
+          <strong>1. What does <code>AUC = 1.000</code> mean when False Alarm = <code>0.200</code>?</strong>
+          <p style="margin:6px 0 0;">
+            <strong>AUC (Area Under the ROC Curve) measures <em>ranking</em>, while False Alarm / Recall measure <em>one fixed cutoff</em>.</strong><br>
+            On Wind Turbine, <code>AUC = 1.000</code> means <em>every single faulty recording scored strictly higher than every single healthy recording</em>
+            &mdash; 100% separation! However, the automatic conformal threshold is computed purely from the small 10-window healthy reference split
+            (with zero fault data), so it landed slightly below the top 20% of held-out healthy windows (<code>FA = 0.200</code>).
+            In deployment, collecting a larger healthy baseline (e.g., 50&ndash;100 windows across a day) tightens that cutoff without changing the model.
+          </p>
+        </div>
+        <div class="callout amber" style="margin:0;">
+          <strong>2. Why did <code>WP37</code> show <code>70.6%</code> SC when <code>WP32 v17</code> showed <code>73.8%</code> (<code>79.4%</code> gated)?</strong>
+          <p style="margin:6px 0 0;">
+            <strong>The model did not get worse &mdash; the benchmark got harder:</strong><br>
+            <code>WP32 v17</code> used the earlier <code>SC_CACHE</code> (which included <code>sqv_hr</code> and <code>paderborn_ldm</code>).
+            <code>WP37</code> rebuilt a unified full-rate, full-channel benchmark (<code>dirg_hr_full</code>, <code>sdust_hr_full</code>,
+            <code>saarland_hr_full</code>, <code>mafaulda_hr</code>, <code>upm_ac_hr</code>, <code>nln_emp</code>, <code>jnu_hr</code>).
+            Even on that tougher 11-rig mix, <code>WP37</code>&rsquo;s recording aggregation (<strong><code>68.50%</code> CG</strong>) actually
+            <strong>beat</strong> <code>WP32 v17</code>&rsquo;s ungated Condition-Gap score (<code>66.73%</code>).
+          </p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- SECTION 5 -->
@@ -467,6 +593,32 @@
       <p style="margin-bottom:0;color:var(--muted);font-size:13.5px;">
         Omit <code>--bearing</code> if geometry is unknown to run automatic <code>geometry_free_fallback</code> mode.
       </p>
+    </div>
+    <div class="card">
+      <h3>3.3 Two Common Questions Explained Clearly</h3>
+      <div class="grid-2">
+        <div class="callout blue" style="margin:0;">
+          <strong>1. What does <code>AUC = 1.000</code> mean when False Alarm = <code>0.200</code>?</strong>
+          <p style="margin:6px 0 0;">
+            <strong>AUC (Area Under the ROC Curve) measures <em>ranking</em>, while False Alarm / Recall measure <em>one fixed cutoff</em>.</strong><br>
+            On Wind Turbine, <code>AUC = 1.000</code> means <em>every single faulty recording scored strictly higher than every single healthy recording</em>
+            &mdash; 100% separation! However, the automatic conformal threshold is computed purely from the small 10-window healthy reference split
+            (with zero fault data), so it landed slightly below the top 20% of held-out healthy windows (<code>FA = 0.200</code>).
+            In deployment, collecting a larger healthy baseline (e.g., 50&ndash;100 windows across a day) tightens that cutoff without changing the model.
+          </p>
+        </div>
+        <div class="callout amber" style="margin:0;">
+          <strong>2. Why did <code>WP37</code> show <code>70.6%</code> SC when <code>WP32 v17</code> showed <code>73.8%</code> (<code>79.4%</code> gated)?</strong>
+          <p style="margin:6px 0 0;">
+            <strong>The model did not get worse &mdash; the benchmark got harder:</strong><br>
+            <code>WP32 v17</code> used the earlier <code>SC_CACHE</code> (which included <code>sqv_hr</code> and <code>paderborn_ldm</code>).
+            <code>WP37</code> rebuilt a unified full-rate, full-channel benchmark (<code>dirg_hr_full</code>, <code>sdust_hr_full</code>,
+            <code>saarland_hr_full</code>, <code>mafaulda_hr</code>, <code>upm_ac_hr</code>, <code>nln_emp</code>, <code>jnu_hr</code>).
+            Even on that tougher 11-rig mix, <code>WP37</code>&rsquo;s recording aggregation (<strong><code>68.50%</code> CG</strong>) actually
+            <strong>beat</strong> <code>WP32 v17</code>&rsquo;s ungated Condition-Gap score (<code>66.73%</code>).
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 
